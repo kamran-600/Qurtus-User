@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="project_color">#FF6600</color>
+    <color name="heading_color">#323135</color>
+    <color name="gray">#A6A2A2</color>
+    <color name="signup_text_color">#7A7A7A</color>
+    <color name="gray_">#E9DEDE</color>
+    <color name="yellow">#EBD40B</color>
+    <color name="red">#DE1135</color>
+</resources>

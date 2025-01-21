@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    tools:context=".fragments.signup.CreateAccountFragment">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/tv_create_account"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_15sdp"
+            android:layout_marginTop="@dimen/_50sdp"
+            android:fontFamily="@font/outfit_medium"
+            android:text="@string/create_your_account"
+            android:textColor="@color/black"
+            android:textFontWeight="500"
+            android:textSize="@dimen/_19ssp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_enter_number"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_15sdp"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:fontFamily="@font/roboto_light"
+            android:gravity="center"
+            android:text="@string/fill_your_information_below_to_register_your_account"
+            android:textColor="@color/black"
+            android:textFontWeight="400"
+            android:textSize="@dimen/_11ssp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_create_account" />
+
+
+        <TextView
+            android:id="@+id/label_full_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_40sdp"
+            android:gravity="center"
+            android:text="@string/full_name"
+            android:textColor="@color/heading_color"
+            android:textFontWeight="400"
+            android:textSize="@dimen/_11ssp"
+            app:layout_constraintStart_toStartOf="@+id/et_full_name"
+            app:layout_constraintTop_toBottomOf="@id/tv_enter_number" />
+
+        <EditText
+            android:id="@+id/et_full_name"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginHorizontal="@dimen/_20sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:autofillHints="creditCardNumber"
+            android:background="@drawable/rounded_border_gray"
+            android:gravity="start|center"
+            android:hint="@string/enter_full_name"
+            android:inputType="text"
+            android:paddingHorizontal="@dimen/_15sdp"
+            android:textColor="@color/heading_color"
+            android:textSize="@dimen/_11ssp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/label_full_name" />
+
+
+        <TextView
+            android:id="@+id/label_business_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:gravity="center"
+            android:text="@string/business_name"
+            android:textColor="@color/heading_color"
+            android:textFontWeight="400"
+            android:textSize="@dimen/_11ssp"
+            app:layout_constraintStart_toStartOf="@+id/et_full_name"
+            app:layout_constraintTop_toBottomOf="@id/et_full_name" />
+
+        <EditText
+            android:id="@+id/et_business_name"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginHorizontal="@dimen/_20sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:autofillHints="creditCardNumber"
+            android:background="@drawable/rounded_border_gray"
+            android:gravity="start|center"
+            android:hint="@string/enter_complete_business_name"
+            android:inputType="text"
+            android:paddingHorizontal="@dimen/_15sdp"
+            android:textColor="@color/heading_color"
+            android:textSize="@dimen/_11ssp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/label_business_name" />
+
+        <TextView
+            android:id="@+id/label_mobile_number"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:gravity="center"
+            android:text="@string/mobile_number"
+            android:textColor="@color/heading_color"
+            android:textFontWeight="400"
+            android:textSize="@dimen/_11ssp"
+            app:layout_constraintStart_toStartOf="@+id/et_full_name"
+            app:layout_constraintTop_toBottomOf="@id/et_business_name" />
+
+        <EditText
+            android:id="@+id/et_enter_mobile_number"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginHorizontal="@dimen/_20sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:autofillHints="creditCardNumber"
+            android:background="@drawable/rounded_border_gray"
+            android:gravity="start|center"
+            android:hint="@string/enter_mobile_number"
+            android:inputType="number"
+            android:paddingHorizontal="@dimen/_15sdp"
+            android:textColor="@color/heading_color"
+            android:textSize="@dimen/_11ssp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/label_mobile_number" />
+
+
+        <TextView
+            android:id="@+id/label_email_id"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:gravity="center"
+            android:text="@string/email_id"
+            android:textColor="@color/heading_color"
+            android:textFontWeight="400"
+            android:textSize="@dimen/_11ssp"
+            app:layout_constraintStart_toStartOf="@+id/et_full_name"
+            app:layout_constraintTop_toBottomOf="@id/et_enter_mobile_number" />
+
+        <EditText
+            android:id="@+id/et_enter_email_id"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginHorizontal="@dimen/_20sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:autofillHints="creditCardNumber"
+            android:background="@drawable/rounded_border_gray"
+            android:gravity="start|center"
+            android:hint="@string/enter_email_id"
+            android:inputType="textEmailAddress"
+            android:paddingHorizontal="@dimen/_15sdp"
+            android:textColor="@color/heading_color"
+            android:textSize="@dimen/_11ssp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/label_email_id" />
+
+        <TextView
+            android:id="@+id/label_upload_business_documents"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:gravity="center"
+            android:text="@string/upload_business_documents"
+            android:textColor="@color/heading_color"
+            android:textFontWeight="400"
+            android:textSize="@dimen/_11ssp"
+            app:layout_constraintStart_toStartOf="@+id/et_full_name"
+            app:layout_constraintTop_toBottomOf="@id/et_enter_email_id" />
+
+        <TextView
+            android:id="@+id/upload_business_documents"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_60sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:background="@drawable/rounded_border_gray_"
+            android:drawableStart="@drawable/upload_business_docs_icon"
+            android:drawablePadding="@dimen/_10sdp"
+            android:gravity="start|center"
+            android:paddingStart="@dimen/_20sdp"
+            android:text="@string/upload_your_file"
+            android:textColor="@color/heading_color"
+            android:textFontWeight="400"
+            android:textSize="@dimen/_11ssp"
+            app:layout_constraintEnd_toEndOf="@+id/et_enter_email_id"
+            app:layout_constraintStart_toStartOf="@+id/et_full_name"
+            app:layout_constraintTop_toBottomOf="@id/label_upload_business_documents" />
+
+        <CheckBox
+            android:id="@+id/checkbox_whatsapp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/upload_business_documents" />
+
+        <TextView
+            android:id="@+id/tv_get_update_on_whatsapp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/number_is_also_available_on_whatsapp_get_latest_updates"
+            android:textSize="@dimen/_9ssp"
+            app:layout_constraintBottom_toBottomOf="@id/checkbox_whatsapp"
+            app:layout_constraintEnd_toEndOf="@id/upload_business_documents"
+            app:layout_constraintTop_toTopOf="@+id/checkbox_whatsapp" />
+
+        <CheckBox
+            android:id="@+id/checkbox_terms_condition"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/checkbox_whatsapp" />
+
+        <TextView
+            android:id="@+id/accept_the_terms_condition"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/accept_the_terms_conditions"
+            android:textSize="@dimen/_9ssp"
+            app:layout_constraintBottom_toBottomOf="@id/checkbox_terms_condition"
+            app:layout_constraintStart_toEndOf="@id/checkbox_terms_condition"
+            app:layout_constraintTop_toTopOf="@+id/checkbox_terms_condition" />
+
+        <Button
+            android:id="@+id/btn_continue"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_45sdp"
+            android:layout_marginTop="@dimen/_30sdp"
+            android:backgroundTint="@color/project_color"
+            android:text="@string/text_continue"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_15ssp"
+            app:layout_constraintEnd_toEndOf="@+id/upload_business_documents"
+            app:layout_constraintStart_toStartOf="@+id/upload_business_documents"
+            app:layout_constraintTop_toBottomOf="@id/accept_the_terms_condition" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_1sdp"
+            android:layout_marginHorizontal="@dimen/_10sdp"
+            android:background="@color/signup_text_color"
+            app:layout_constraintBottom_toBottomOf="@id/tv_signup"
+            app:layout_constraintEnd_toStartOf="@id/tv_signup"
+            app:layout_constraintStart_toStartOf="@id/btn_continue"
+            app:layout_constraintTop_toTopOf="@id/tv_signup" />
+
+        <TextView
+            android:id="@+id/tv_signup"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_30sdp"
+            android:text="@string/or_sign_up_with"
+            android:textColor="@color/signup_text_color"
+            android:textSize="@dimen/_11ssp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/btn_continue" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_1sdp"
+            android:layout_marginHorizontal="@dimen/_10sdp"
+            android:background="@color/signup_text_color"
+            app:layout_constraintBottom_toBottomOf="@id/tv_signup"
+            app:layout_constraintEnd_toEndOf="@id/btn_continue"
+            app:layout_constraintStart_toEndOf="@id/tv_signup"
+            app:layout_constraintTop_toTopOf="@id/tv_signup" />
+
+        <LinearLayout
+            android:id="@+id/ll_google"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_30sdp"
+            android:background="@drawable/ellipse_50"
+            android:gravity="center"
+            app:layout_constraintEnd_toEndOf="@id/guideline_1"
+            app:layout_constraintTop_toBottomOf="@+id/tv_signup">
+
+            <ImageView
+                android:id="@+id/iv_google"
+                android:layout_width="@dimen/_25sdp"
+                android:layout_height="@dimen/_25sdp"
+                android:background="@drawable/google_logo"
+                android:contentDescription="@string/app_name"
+                android:gravity="center" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll_facebook"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_30sdp"
+            android:background="@drawable/ellipse_50"
+            android:gravity="center"
+            app:layout_constraintEnd_toEndOf="@id/guideline_2"
+            app:layout_constraintStart_toEndOf="@id/guideline_1"
+            app:layout_constraintTop_toBottomOf="@+id/tv_signup">
+
+            <ImageView
+                android:id="@+id/iv_facebook"
+                android:layout_width="@dimen/_25sdp"
+                android:layout_height="@dimen/_25sdp"
+                android:background="@drawable/facebook_logo"
+                android:contentDescription="@string/app_name"
+                android:gravity="center" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll_apple"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_30sdp"
+            android:background="@drawable/ellipse_50"
+            android:gravity="center"
+            app:layout_constraintStart_toEndOf="@id/guideline_2"
+            app:layout_constraintTop_toBottomOf="@+id/tv_signup">
+
+            <ImageView
+                android:id="@+id/iv_apple"
+                android:layout_width="@dimen/_25sdp"
+                android:layout_height="@dimen/_25sdp"
+                android:background="@drawable/apple_logo"
+                android:contentDescription="@string/app_name" />
+
+        </LinearLayout>
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideline_1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.33" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideline_2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.66" />
+
+        <TextView
+            android:id="@+id/tv_already_have_account_signup"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:layout_marginBottom="@dimen/_50sdp"
+            android:text="@string/already_have_an_account_sign_up"
+            android:textColor="@color/signup_text_color"
+            android:textSize="@dimen/_11ssp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/ll_apple" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.core.widget.NestedScrollView>

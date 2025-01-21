@@ -1,0 +1,89 @@
+package com.qurtas.b2b.fragments.myprofile
+
+import android.annotation.SuppressLint
+import android.content.Intent
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import com.qurtas.b2b.R
+import com.qurtas.b2b.activity.LoginActivity
+import com.qurtas.b2b.adapter.MyProfileAdapter
+import com.qurtas.b2b.databinding.FragmentMyProfileBinding
+import com.qurtas.b2b.dataclass.MyProfileItemDataClass
+import com.qurtas.b2b.utils.QurtasConstants
+
+class MyProfileFragment : Fragment() {
+
+    private var _binding: FragmentMyProfileBinding? = null
+    private val binding get() = _binding!!
+    private lateinit var myProfileAdapter: MyProfileAdapter
+    private val viewModel: MyProfileViewModel by viewModels()
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentMyProfileBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    @SuppressLint("UseCompatLoadingForDrawables")
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        binding.apply {
+
+        }
+
+        val profileItems = listOf(
+            MyProfileItemDataClass(
+                getString(R.string.wallet), resources.getDrawable(R.drawable.my_wallet)
+            ),
+            MyProfileItemDataClass(
+                getString(R.string.my_credits), resources.getDrawable(R.drawable.my_credits)
+            ),
+            MyProfileItemDataClass(
+                getString(R.string.terms_conditions),
+                resources.getDrawable(R.drawable.terms_condition)
+            ),
+            MyProfileItemDataClass(
+                getString(R.string.return_policy),
+                resources.getDrawable(R.drawable.return_policy)
+            ),
+            MyProfileItemDataClass(
+                getString(R.string.about_us),
+                resources.getDrawable(R.drawable.about_us)
+            ),
+            MyProfileItemDataClass(
+                getString(R.string.change_language),
+                resources.getDrawable(R.drawable.change_language)
+            ),
+            MyProfileItemDataClass(
+                getString(R.string.contact_us),
+                resources.getDrawable(R.drawable.contact_us)
+            ),
+            MyProfileItemDataClass(
+                getString(R.string.logout),
+                resources.getDrawable(R.drawable.logout)
+            ),
+        )
+        myProfileAdapter = MyProfileAdapter(requireContext(), profileItems) { item ->
+            val flag = when (item.itemName) {
+                getString(R.string.wallet) -> QurtasConstants.WALLET
+                else -> null
+            }
+            flag?.let {
+                startActivity(Intent(requireContext(), LoginActivity::class.java).apply {
+                    putExtra(QurtasConstants.FLAG, it)
+                })
+            }
+        }
+        binding.rvItems.adapter = myProfileAdapter
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        _binding = null
+    }
+}
