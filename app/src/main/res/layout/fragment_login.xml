@@ -70,6 +70,7 @@
         android:autofillHints="creditCardNumber"
         android:background="@drawable/rounded_border_black"
         android:gravity="start|center"
+        android:text="9968280923"
         android:hint="@string/enter_mobile_number"
         android:inputType="number"
         android:paddingHorizontal="@dimen/_10sdp"

@@ -2,17 +2,21 @@ package com.qurtas.b2b.fragments.verifyotp
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.CountDownTimer
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import com.pixplicity.easyprefs.library.Prefs
 import com.qurtas.b2b.R
 import com.qurtas.b2b.activity.MainActivity
 import com.qurtas.b2b.databinding.FragmentVerifyOtpBinding
-import com.qurtas.b2b.fragments.login.LoginFragment
+import com.qurtas.b2b.dataclass.VerifyOtpRequest
+import com.qurtas.b2b.utils.ApiResult
+import com.qurtas.b2b.utils.QurtasConstants
 import com.qurtas.b2b.utils.Utils
-import com.qurtas.b2b.utils.moveToPreviousPage
+import com.qurtas.b2b.utils.showToast
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -32,6 +36,11 @@ class VerifyOtpFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.apply {
+
+            observeVerifyOtpResponse()
+            observeResendOtpResponse()
+            startTimer()
+
             tvResendOtp.text = Utils.getColoredSpannable(
                 requireContext(),
                 getString(R.string.did_not_receive_otp_resend_otp_in_90_seconds),
@@ -41,19 +50,100 @@ class VerifyOtpFragment : Fragment() {
                 true
             )
             btnSubmit.setOnClickListener {
-//                if (otpView.text.toString().length < 6) {
-//                    showToast(getString(R.string.please_enter_6_digit_otp))
-//                } else {
-                startActivity(Intent(requireActivity(), MainActivity::class.java))
-                //}
+                if (otpView.text.toString().length < 6) {
+                    showToast(getString(R.string.please_enter_6_digit_otp))
+                } else {
+                    val verifyOtpRequest = VerifyOtpRequest(
+                        Prefs.getString(QurtasConstants.ID, ""), otpView.text.toString()
+                    )
+                    verifyOtpViewModel.verifyOtp(verifyOtpRequest)
+                }
             }
         }
-        //  On back press move to previous page
-        moveToPreviousPage(LoginFragment())
     }
 
     override fun onDestroy() {
         super.onDestroy()
         _binding = null
+    }
+
+    private fun observeVerifyOtpResponse() {
+        verifyOtpViewModel.verifyOtpResponse.observe(viewLifecycleOwner) {
+            when (it) {
+                is ApiResult.Success -> {
+                    showToast(it.data.message)
+                    startActivity(Intent(requireContext(), MainActivity::class.java))
+                    requireActivity().finish()
+                    showLoading(false)
+                }
+
+                is ApiResult.APIError -> {
+                    showToast(it.string)
+                    showLoading(false)
+                }
+
+                is ApiResult.Error -> {
+                    showLoading(false)
+                    showToast(it.exception.message.toString())
+                }
+
+                is ApiResult.Loading -> {
+                    showLoading(true)
+                }
+            }
+        }
+    }
+
+    private fun showLoading(showLoading: Boolean) {
+        binding.apply {
+            if (showLoading) {
+                btnSubmit.visibility = View.INVISIBLE
+                progressBar.visibility = View.VISIBLE
+            } else {
+                btnSubmit.visibility = View.GONE
+                progressBar.visibility = View.GONE
+            }
+        }
+    }
+
+    private fun observeResendOtpResponse() {
+        verifyOtpViewModel.resendOtp.observe(viewLifecycleOwner) {
+            when (it) {
+                is ApiResult.Success -> {
+                    showToast(it.data.message)
+                    showLoading(false)
+                }
+
+                is ApiResult.APIError -> {
+                    showToast(it.string)
+                    showLoading(false)
+                }
+
+                is ApiResult.Error -> {
+                    showLoading(false)
+                    showToast(it.exception.message.toString())
+                }
+
+                is ApiResult.Loading -> {
+
+                }
+            }
+        }
+    }
+
+    private fun startTimer() {
+        val timer = object : CountDownTimer(90000, 1000) {
+            override fun onTick(millisUntilFinished: Long) {
+                val secondsRemaining = millisUntilFinished / 1000
+                binding.tvResendOtpInTime.text =
+                    getString(R.string.resend_otp_in_90_seconds, secondsRemaining.toString())
+                println("Seconds remaining: $secondsRemaining")
+            }
+
+            override fun onFinish() {
+                println("Timer finished!")
+            }
+        }
+        timer.start()
     }
 }

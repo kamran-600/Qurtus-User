@@ -13,8 +13,9 @@ import com.qurtas.b2b.fragments.category.CategoryFragment
 import com.qurtas.b2b.fragments.home.HomeFragment
 import com.qurtas.b2b.fragments.myorder.MyOrderFragment
 import com.qurtas.b2b.fragments.myprofile.MyProfileFragment
+import dagger.hilt.android.AndroidEntryPoint
 
-
+@AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding

@@ -74,4 +74,5 @@ dependencies {
     // Logging interceptor
     implementation(libs.okhttp)
     implementation(libs.circle.image.view)
+    implementation(libs.glide)
 }

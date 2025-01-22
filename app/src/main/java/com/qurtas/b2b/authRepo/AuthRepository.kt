@@ -1,6 +1,10 @@
 package com.qurtas.b2b.authRepo
 
+import com.qurtas.b2b.dataclass.LoginRequest
 import com.qurtas.b2b.dataclass.LoginResponseDataClass
+import com.qurtas.b2b.dataclass.ResendOtpResponseDataClass
+import com.qurtas.b2b.dataclass.VerifyOtpRequest
+import com.qurtas.b2b.dataclass.VerifyOtpResponseDataClass
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ApiService
 import com.qurtas.b2b.utils.NetworkConnectionInterceptor
@@ -17,10 +21,30 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
     ).create(ApiService::class.java)
 
     suspend fun login(
-        username: String
+        loginRequest: LoginRequest
     ): ApiResult<LoginResponseDataClass> {
         return safeApiCall({
-            service.login(username)
+            service.login(loginRequest)
+        }, "")
+    }
+
+    suspend fun verifyOtp(
+        verifyOtpRequest: VerifyOtpRequest
+    ): ApiResult<VerifyOtpResponseDataClass> {
+        return safeApiCall({
+            service.verifyOtp(
+                verifyOtpRequest
+            )
+        }, "")
+    }
+
+    suspend fun resendOtp(
+        loginRequest: LoginRequest
+    ): ApiResult<ResendOtpResponseDataClass> {
+        return safeApiCall({
+            service.resendOtp(
+                loginRequest
+            )
         }, "")
     }
 }

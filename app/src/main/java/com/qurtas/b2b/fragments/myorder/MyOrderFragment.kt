@@ -6,26 +6,34 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import com.qurtas.b2b.R
+import com.qurtas.b2b.adapter.MyOrderDetailsAdapter
+import com.qurtas.b2b.databinding.FragmentMyOrderBinding
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MyOrderFragment : Fragment() {
 
-    companion object {
-        fun newInstance() = MyOrderFragment()
-    }
-
+    private var _binding: FragmentMyOrderBinding? = null
+    private val binding get() = _binding!!
+    private lateinit var myOrderDetailsAdapter: MyOrderDetailsAdapter
     private val viewModel: MyOrderViewModel by viewModels()
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-        // TODO: Use the ViewModel
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentMyOrderBinding.inflate(inflater, container, false)
+        return binding.root
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        return inflater.inflate(R.layout.fragment_my_order, container, false)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        binding.apply {
+
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        _binding = null
     }
 }

@@ -6,4 +6,5 @@ object QurtasConstants {
     const val CHANGE_LANGUAGE = "changeLanguage"
     const val LOGOUT = "logout"
     const val WALLET = "wallet"
+    const val ID = "id"
 }

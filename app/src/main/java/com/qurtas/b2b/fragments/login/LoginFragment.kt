@@ -6,12 +6,17 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import com.pixplicity.easyprefs.library.Prefs
 import com.qurtas.b2b.R
 import com.qurtas.b2b.databinding.FragmentLoginBinding
+import com.qurtas.b2b.dataclass.LoginRequest
 import com.qurtas.b2b.fragments.signup.CreateAccountFragment
 import com.qurtas.b2b.fragments.verifyotp.VerifyOtpFragment
+import com.qurtas.b2b.utils.ApiResult
+import com.qurtas.b2b.utils.QurtasConstants
 import com.qurtas.b2b.utils.Utils
 import com.qurtas.b2b.utils.replaceFragment
+import com.qurtas.b2b.utils.showToast
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -31,6 +36,8 @@ class LoginFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.apply {
+
+            observeLoginResponse()
             tvRegisterUser.setOnClickListener {
                 replaceFragment(CreateAccountFragment())
             }
@@ -43,30 +50,70 @@ class LoginFragment : Fragment() {
                 true
             )
             btnContinue.setOnClickListener {
-//                if (etEnterMobileNumber.text.toString().length < 10) {
-//                    showToast(getString(R.string.please_enter_a_valid_mobile_number))
-//                } else if (ccp.selectedCountryCodeWithPlus.isEmpty()) {
-//                    showToast(getString(R.string.please_select_a_country_code))
-//                } else {
-//                    loginViewModel.phoneNumber.value = etEnterMobileNumber.text.toString()
-//                    loginViewModel.countryCode.value = ccp.selectedCountryCodeWithPlus
-                replaceFragment(VerifyOtpFragment())
-                //}
+                if (etEnterMobileNumber.text.toString().length < 10) {
+                    showToast(getString(R.string.please_enter_a_valid_mobile_number))
+                } else if (ccp.selectedCountryCodeWithPlus.isEmpty()) {
+                    showToast(getString(R.string.please_select_a_country_code))
+                } else {
+                    val loginRequest = LoginRequest(
+                        ccp.selectedCountryCodeWithPlus,
+                        etEnterMobileNumber.text.toString()
+                    )
+                    loginViewModel.login(loginRequest)
+                }
             }
-            Utils.showPermissionDialog(requireContext(),
-                onPermissionGranted = {
 
-                }, onPermissionDenied = {
+//            Utils.showPermissionDialog(requireContext(), onPermissionGranted = {
+//
+//            }, onPermissionDenied = {
+//
+//            }, false
+//            )
+//            Utils.showPermissionDialog(requireContext(), onPermissionGranted = {
+//
+//            }, onPermissionDenied = {
+//
+//            }, true
+//            )
+        }
+    }
 
-                }, false
-            )
-            Utils.showPermissionDialog(requireContext(),
-                onPermissionGranted = {
+    private fun observeLoginResponse() {
+        loginViewModel.loginResponse.observe(viewLifecycleOwner) {
+            when (it) {
+                is ApiResult.Success -> {
+                    showToast(it.data.message)
+                    Prefs.putString(QurtasConstants.ID, it.data.data.id.toString())
+                    replaceFragment(VerifyOtpFragment())
+                    showLoading(false)
+                }
 
-                }, onPermissionDenied = {
+                is ApiResult.APIError -> {
+                    showToast(it.string)
+                    showLoading(false)
+                }
 
-                }, true
-            )
+                is ApiResult.Error -> {
+                    showLoading(false)
+                    showToast(it.exception.message.toString())
+                }
+
+                is ApiResult.Loading -> {
+                    showLoading(true)
+                }
+            }
+        }
+    }
+
+    private fun showLoading(showLoading: Boolean) {
+        binding.apply {
+            if (showLoading) {
+                btnContinue.visibility = View.INVISIBLE
+                progressBar.visibility = View.VISIBLE
+            } else {
+                btnContinue.visibility = View.GONE
+                progressBar.visibility = View.GONE
+            }
         }
     }
 

@@ -29,8 +29,8 @@
     <string name="or_sign_up_with">Or Sign up with</string>
     <string name="already_have_an_account_sign_up">Already have an account? Sign Up</string>
     <string name="sign_up">Sign Up</string>
-    <string name="did_not_receive_otp_resend_otp_in_90_seconds">Did not receive OTP?\nResend OTP in 90 seconds</string>
-    <string name="resend_otp_in_90_seconds">Resend OTP in 90 seconds</string>
+    <string name="did_not_receive_otp_resend_otp_in_90_seconds">Did not receive OTP?</string>
+    <string name="resend_otp_in_90_seconds">Resend OTP in %1$s seconds</string>
     <string name="submit">Submit</string>
     <string name="congratulations">Congratulations!</string>
     <string name="your_account_has_been_created_successfully">Your Account Has Been Created\nSuccessfully, Please Wait For The\nAdmin Approval, Until The Account\nStatus Is Pending For Approval You Can\nBrowse The Products. We Will Inform\nYou Via An Email About The Account\nVerification.</string>
@@ -75,4 +75,11 @@
     <string name="contact_us">Contact Us</string>
     <string name="logout">Logout</string>
     <string name="category">Category</string>
+    <string name="my_orders">My Orders</string>
+    <string name="track_order">Track order</string>
+    <string name="cancel_order">Cancel order</string>
+    <string name="rate_now">Rate Now</string>
+    <string name="personal_information">Personal Information</string>
+    <string name="business_documents">Business Documents</string>
+    <string name="edit_information">Edit Information</string>
 </resources>
