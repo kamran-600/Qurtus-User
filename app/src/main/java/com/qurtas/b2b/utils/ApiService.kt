@@ -2,27 +2,51 @@ package com.qurtas.b2b.utils
 
 import com.qurtas.b2b.dataclass.LoginRequest
 import com.qurtas.b2b.dataclass.LoginResponseDataClass
+import com.qurtas.b2b.dataclass.RegisterUserRequest
+import com.qurtas.b2b.dataclass.RegisterUserResponseDataClass
 import com.qurtas.b2b.dataclass.ResendOtpResponseDataClass
+import com.qurtas.b2b.dataclass.SocialSignUpRequest
+import com.qurtas.b2b.dataclass.SocialSignUpResponseDataClass
+import com.qurtas.b2b.dataclass.UploadImageResponseDataClass
 import com.qurtas.b2b.dataclass.VerifyOtpRequest
 import com.qurtas.b2b.dataclass.VerifyOtpResponseDataClass
+import okhttp3.MultipartBody
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.Multipart
 import retrofit2.http.POST
+import retrofit2.http.Part
 
 interface ApiService {
 
-    @POST("/api/login")
+    @POST(QurtasConstants.LOGIN)
     suspend fun login(
         @Body loginRequest: LoginRequest
     ): Response<LoginResponseDataClass>
 
-    @POST("/api/otpVerify")
+    @POST(QurtasConstants.VERIFY_OTP)
     suspend fun verifyOtp(
         @Body verifyOtpRequest: VerifyOtpRequest
     ): Response<VerifyOtpResponseDataClass>
 
-    @POST("/api/resendotp")
+    @POST(QurtasConstants.RESEND_OTP)
     suspend fun resendOtp(
         @Body loginRequest: LoginRequest
     ): Response<ResendOtpResponseDataClass>
+
+    @POST(QurtasConstants.REGISTER)
+    suspend fun registerUser(
+        @Body registerUserRequest: RegisterUserRequest
+    ): Response<RegisterUserResponseDataClass>
+
+    @Multipart
+    @POST(QurtasConstants.UPLOAD_IMAGES_TO_DB)
+    suspend fun uploadBusinessDocumentsToDB(
+        @Part files: List<MultipartBody.Part>
+    ): Response<UploadImageResponseDataClass>
+
+    @POST(QurtasConstants.SOCIAL_SIGNUP)
+    suspend fun socialSignup(
+        @Body socialSignUpRequest: SocialSignUpRequest
+    ): Response<SocialSignUpResponseDataClass>
 }

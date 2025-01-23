@@ -82,4 +82,10 @@
     <string name="personal_information">Personal Information</string>
     <string name="business_documents">Business Documents</string>
     <string name="edit_information">Edit Information</string>
+    <string name="resend_otp">Resend OTP</string>
+    <string name="no_file_selected">No file selected</string>
+    <string name="please_upload_business_documents">Please Upload Business Documents</string>
+    <string name="document_upload_failed">Document upload failed</string>
+    <string name="some_error_occurred">Some error occurred</string>
+    <string name="files_selected">Files Selected: %1$s</string>
 </resources>

@@ -75,4 +75,11 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.circle.image.view)
     implementation(libs.glide)
+    // Google Sign-In dependency
+    implementation(libs.play.services.auth)
+    // Facebook Sign-In dependency
+    implementation(libs.facebook.login)
+    // Firebase
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
 }

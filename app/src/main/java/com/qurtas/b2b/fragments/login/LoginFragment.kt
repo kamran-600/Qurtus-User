@@ -10,7 +10,7 @@ import com.pixplicity.easyprefs.library.Prefs
 import com.qurtas.b2b.R
 import com.qurtas.b2b.databinding.FragmentLoginBinding
 import com.qurtas.b2b.dataclass.LoginRequest
-import com.qurtas.b2b.fragments.signup.CreateAccountFragment
+import com.qurtas.b2b.fragments.signup.RegisterUserFragment
 import com.qurtas.b2b.fragments.verifyotp.VerifyOtpFragment
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.QurtasConstants
@@ -25,6 +25,8 @@ class LoginFragment : Fragment() {
     private var _binding: FragmentLoginBinding? = null
     private val binding get() = _binding!!
     private val loginViewModel: LoginViewModel by viewModels()
+    private var countryCode: String = ""
+    private var mobileNumber: String = ""
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -39,7 +41,7 @@ class LoginFragment : Fragment() {
 
             observeLoginResponse()
             tvRegisterUser.setOnClickListener {
-                replaceFragment(CreateAccountFragment())
+                replaceFragment(RegisterUserFragment())
             }
             tvRegisterUser.text = Utils.getColoredSpannable(
                 requireContext(),
@@ -55,10 +57,9 @@ class LoginFragment : Fragment() {
                 } else if (ccp.selectedCountryCodeWithPlus.isEmpty()) {
                     showToast(getString(R.string.please_select_a_country_code))
                 } else {
-                    val loginRequest = LoginRequest(
-                        ccp.selectedCountryCodeWithPlus,
-                        etEnterMobileNumber.text.toString()
-                    )
+                    countryCode = ccp.selectedCountryCodeWithPlus
+                    mobileNumber = etEnterMobileNumber.text.toString()
+                    val loginRequest = LoginRequest(countryCode, mobileNumber)
                     loginViewModel.login(loginRequest)
                 }
             }
@@ -84,7 +85,12 @@ class LoginFragment : Fragment() {
                 is ApiResult.Success -> {
                     showToast(it.data.message)
                     Prefs.putString(QurtasConstants.ID, it.data.data.id.toString())
-                    replaceFragment(VerifyOtpFragment())
+                    val verifyOtpFragment = VerifyOtpFragment()
+                    val bundle = Bundle()
+                    bundle.putString(QurtasConstants.COUNTRY_CODE, countryCode)
+                    bundle.putString(QurtasConstants.MOBILE_NUMBER, mobileNumber)
+                    verifyOtpFragment.arguments = bundle
+                    replaceFragment(verifyOtpFragment)
                     showLoading(false)
                 }
 
@@ -111,7 +117,7 @@ class LoginFragment : Fragment() {
                 btnContinue.visibility = View.INVISIBLE
                 progressBar.visibility = View.VISIBLE
             } else {
-                btnContinue.visibility = View.GONE
+                btnContinue.visibility = View.VISIBLE
                 progressBar.visibility = View.GONE
             }
         }

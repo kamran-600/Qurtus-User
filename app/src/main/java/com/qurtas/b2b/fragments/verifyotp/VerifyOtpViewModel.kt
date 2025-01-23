@@ -22,6 +22,7 @@ class VerifyOtpViewModel @Inject constructor(private val authRepository: AuthRep
         MutableLiveData()
     val verifyOtpResponse: LiveData<ApiResult<VerifyOtpResponseDataClass>> = _verifyOtpResponse
 
+
     private val _resendOtp: MutableLiveData<ApiResult<ResendOtpResponseDataClass>> =
         MutableLiveData()
     val resendOtp: LiveData<ApiResult<ResendOtpResponseDataClass>> = _resendOtp

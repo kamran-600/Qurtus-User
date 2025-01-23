@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    tools:context=".fragments.signup.CreateAccountFragment">
+    tools:context=".fragments.signup.RegisterUserFragment">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -120,12 +120,26 @@
             app:layout_constraintStart_toStartOf="@+id/et_full_name"
             app:layout_constraintTop_toBottomOf="@id/et_business_name" />
 
+
+        <com.hbb20.CountryCodePicker
+            android:id="@+id/ccp"
+            android:layout_width="@dimen/_60sdp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginHorizontal="@dimen/_20sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:background="@drawable/rounded_border_gray"
+            android:gravity="center"
+            app:ccp_showFlag="false"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/label_mobile_number" />
+
         <EditText
             android:id="@+id/et_enter_mobile_number"
             android:layout_width="0dp"
             android:layout_height="@dimen/_40sdp"
-            android:layout_marginHorizontal="@dimen/_20sdp"
+            android:layout_marginStart="@dimen/_10sdp"
             android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_20sdp"
             android:autofillHints="creditCardNumber"
             android:background="@drawable/rounded_border_gray"
             android:gravity="start|center"
@@ -135,7 +149,7 @@
             android:textColor="@color/heading_color"
             android:textSize="@dimen/_11ssp"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/ccp"
             app:layout_constraintTop_toBottomOf="@id/label_mobile_number" />
 
 
@@ -249,6 +263,16 @@
             app:layout_constraintEnd_toEndOf="@+id/upload_business_documents"
             app:layout_constraintStart_toStartOf="@+id/upload_business_documents"
             app:layout_constraintTop_toBottomOf="@id/accept_the_terms_condition" />
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_continue"
+            app:layout_constraintEnd_toEndOf="@+id/btn_continue"
+            app:layout_constraintStart_toStartOf="@+id/btn_continue"
+            app:layout_constraintTop_toTopOf="@+id/btn_continue" />
 
         <View
             android:layout_width="0dp"

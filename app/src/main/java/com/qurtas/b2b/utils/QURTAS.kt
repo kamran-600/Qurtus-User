@@ -1,10 +1,21 @@
 package com.qurtas.b2b.utils
 
 object QurtasConstants {
+    const val API = "/api"
     const val IS_LANGUAGE_SELECTED = "isLanguageSelected"
     const val FLAG = "flag"
     const val CHANGE_LANGUAGE = "changeLanguage"
     const val LOGOUT = "logout"
     const val WALLET = "wallet"
     const val ID = "id"
+    const val COUNTRY_CODE = "countryCode"
+    const val MOBILE_NUMBER = "mobileNumber"
+
+    // API END POINTS
+    const val LOGIN = "$API/login"
+    const val VERIFY_OTP = "$API/otpVerify"
+    const val RESEND_OTP = "$API/resendotp"
+    const val REGISTER = "$API/register"
+    const val UPLOAD_IMAGES_TO_DB = "$API/uploadimages"
+    const val SOCIAL_SIGNUP = "$API/socialSignup"
 }

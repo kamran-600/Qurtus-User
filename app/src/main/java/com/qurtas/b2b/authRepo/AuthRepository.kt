@@ -1,8 +1,14 @@
 package com.qurtas.b2b.authRepo
 
+import android.util.Log
 import com.qurtas.b2b.dataclass.LoginRequest
 import com.qurtas.b2b.dataclass.LoginResponseDataClass
+import com.qurtas.b2b.dataclass.RegisterUserRequest
+import com.qurtas.b2b.dataclass.RegisterUserResponseDataClass
 import com.qurtas.b2b.dataclass.ResendOtpResponseDataClass
+import com.qurtas.b2b.dataclass.SocialSignUpRequest
+import com.qurtas.b2b.dataclass.SocialSignUpResponseDataClass
+import com.qurtas.b2b.dataclass.UploadImageResponseDataClass
 import com.qurtas.b2b.dataclass.VerifyOtpRequest
 import com.qurtas.b2b.dataclass.VerifyOtpResponseDataClass
 import com.qurtas.b2b.utils.ApiResult
@@ -11,6 +17,7 @@ import com.qurtas.b2b.utils.NetworkConnectionInterceptor
 import com.qurtas.b2b.utils.RetrofitInstance
 import com.qurtas.b2b.utils.SafeApiCall
 import com.qurtas.b2b.utils.URLs
+import okhttp3.MultipartBody
 import javax.inject.Inject
 
 class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkConnectionInterceptor) :
@@ -45,6 +52,32 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
             service.resendOtp(
                 loginRequest
             )
+        }, "")
+    }
+
+    suspend fun registerUser(
+        registerUserRequest: RegisterUserRequest
+    ): ApiResult<RegisterUserResponseDataClass> {
+        return safeApiCall({
+            service.registerUser(
+                registerUserRequest
+            )
+        }, "")
+    }
+
+    suspend fun uploadBusinessDocumentsToDB(
+        fileParts: List<MultipartBody.Part>
+    ): ApiResult<UploadImageResponseDataClass> {
+        return safeApiCall({
+            service.uploadBusinessDocumentsToDB(fileParts)
+        }, "")
+    }
+
+    suspend fun socialSignup(
+        socialSignUpRequest: SocialSignUpRequest
+    ): ApiResult<SocialSignUpResponseDataClass> {
+        return safeApiCall({
+            service.socialSignup(socialSignUpRequest)
         }, "")
     }
 }

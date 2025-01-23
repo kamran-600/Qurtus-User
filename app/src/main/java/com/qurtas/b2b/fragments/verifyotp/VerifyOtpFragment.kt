@@ -12,6 +12,7 @@ import com.pixplicity.easyprefs.library.Prefs
 import com.qurtas.b2b.R
 import com.qurtas.b2b.activity.MainActivity
 import com.qurtas.b2b.databinding.FragmentVerifyOtpBinding
+import com.qurtas.b2b.dataclass.LoginRequest
 import com.qurtas.b2b.dataclass.VerifyOtpRequest
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.QurtasConstants
@@ -21,16 +22,26 @@ import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class VerifyOtpFragment : Fragment() {
-
     private var _binding: FragmentVerifyOtpBinding? = null
     private val binding get() = _binding!!
     private val verifyOtpViewModel: VerifyOtpViewModel by viewModels()
+    private var countryCode: String? = null
+    private var mobileNumber: String? = null
+    private var timer: CountDownTimer? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
         _binding = FragmentVerifyOtpBinding.inflate(inflater, container, false)
         return binding.root
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        arguments?.let {
+            countryCode = it.getString(QurtasConstants.COUNTRY_CODE)
+            mobileNumber = it.getString(QurtasConstants.MOBILE_NUMBER)
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -40,6 +51,15 @@ class VerifyOtpFragment : Fragment() {
             observeVerifyOtpResponse()
             observeResendOtpResponse()
             startTimer()
+
+            if (tvResendOtpInTime.isEnabled) {
+                tvResendOtpInTime.setOnClickListener {
+                    if (!countryCode.isNullOrEmpty() && !mobileNumber.isNullOrEmpty()) {
+                        val loginRequest = LoginRequest(countryCode!!, mobileNumber!!)
+                        verifyOtpViewModel.resendOtp(loginRequest)
+                    }
+                }
+            }
 
             tvResendOtp.text = Utils.getColoredSpannable(
                 requireContext(),
@@ -64,6 +84,7 @@ class VerifyOtpFragment : Fragment() {
 
     override fun onDestroy() {
         super.onDestroy()
+        timer?.cancel()
         _binding = null
     }
 
@@ -100,7 +121,7 @@ class VerifyOtpFragment : Fragment() {
                 btnSubmit.visibility = View.INVISIBLE
                 progressBar.visibility = View.VISIBLE
             } else {
-                btnSubmit.visibility = View.GONE
+                btnSubmit.visibility = View.VISIBLE
                 progressBar.visibility = View.GONE
             }
         }
@@ -112,6 +133,7 @@ class VerifyOtpFragment : Fragment() {
                 is ApiResult.Success -> {
                     showToast(it.data.message)
                     showLoading(false)
+                    startTimer()
                 }
 
                 is ApiResult.APIError -> {
@@ -125,25 +147,30 @@ class VerifyOtpFragment : Fragment() {
                 }
 
                 is ApiResult.Loading -> {
-
+                    showLoading(true)
                 }
             }
         }
     }
 
     private fun startTimer() {
-        val timer = object : CountDownTimer(90000, 1000) {
+        timer = object : CountDownTimer(30000, 1000) {
             override fun onTick(millisUntilFinished: Long) {
                 val secondsRemaining = millisUntilFinished / 1000
-                binding.tvResendOtpInTime.text =
-                    getString(R.string.resend_otp_in_90_seconds, secondsRemaining.toString())
-                println("Seconds remaining: $secondsRemaining")
+                binding.apply {
+                    tvResendOtpInTime.isEnabled = false
+                    tvResendOtpInTime.text =
+                        getString(R.string.resend_otp_in_90_seconds, secondsRemaining.toString())
+                }
             }
 
             override fun onFinish() {
-                println("Timer finished!")
+                binding.apply {
+                    tvResendOtpInTime.isEnabled = true
+                    tvResendOtpInTime.text = getString(R.string.resend_otp)
+                }
             }
         }
-        timer.start()
+        timer?.start()
     }
 }
