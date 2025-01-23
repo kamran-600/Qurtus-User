@@ -14,7 +14,9 @@ import com.qurtas.b2b.adapter.MyProfileAdapter
 import com.qurtas.b2b.databinding.FragmentMyProfileBinding
 import com.qurtas.b2b.dataclass.MyProfileItemDataClass
 import com.qurtas.b2b.utils.QurtasConstants
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MyProfileFragment : Fragment() {
 
     private var _binding: FragmentMyProfileBinding? = null
@@ -77,6 +79,9 @@ class MyProfileFragment : Fragment() {
                 startActivity(Intent(requireContext(), LoginActivity::class.java).apply {
                     putExtra(QurtasConstants.FLAG, it)
                 })
+            }
+            if (item.itemName == getString(R.string.logout)) {
+
             }
         }
         binding.rvItems.adapter = myProfileAdapter

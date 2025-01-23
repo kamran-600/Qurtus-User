@@ -93,6 +93,7 @@ class VerifyOtpFragment : Fragment() {
             when (it) {
                 is ApiResult.Success -> {
                     showToast(it.data.message)
+                    Prefs.putString(QurtasConstants.ACCESS_TOKEN, it.data.data.access_token)
                     startActivity(Intent(requireContext(), MainActivity::class.java))
                     requireActivity().finish()
                     showLoading(false)

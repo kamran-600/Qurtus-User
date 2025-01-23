@@ -10,6 +10,7 @@ object QurtasConstants {
     const val ID = "id"
     const val COUNTRY_CODE = "countryCode"
     const val MOBILE_NUMBER = "mobileNumber"
+    const val ACCESS_TOKEN = "access_token"
 
     // API END POINTS
     const val LOGIN = "$API/login"
@@ -18,4 +19,5 @@ object QurtasConstants {
     const val REGISTER = "$API/register"
     const val UPLOAD_IMAGES_TO_DB = "$API/uploadimages"
     const val SOCIAL_SIGNUP = "$API/socialSignup"
+    const val LOGOUT_USER = "$API/logout"
 }

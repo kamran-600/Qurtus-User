@@ -2,6 +2,7 @@ package com.qurtas.b2b.utils
 
 import com.qurtas.b2b.dataclass.LoginRequest
 import com.qurtas.b2b.dataclass.LoginResponseDataClass
+import com.qurtas.b2b.dataclass.LogoutResponseDataClass
 import com.qurtas.b2b.dataclass.RegisterUserRequest
 import com.qurtas.b2b.dataclass.RegisterUserResponseDataClass
 import com.qurtas.b2b.dataclass.ResendOtpResponseDataClass
@@ -13,6 +14,7 @@ import com.qurtas.b2b.dataclass.VerifyOtpResponseDataClass
 import okhttp3.MultipartBody
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.Header
 import retrofit2.http.Multipart
 import retrofit2.http.POST
 import retrofit2.http.Part
@@ -49,4 +51,9 @@ interface ApiService {
     suspend fun socialSignup(
         @Body socialSignUpRequest: SocialSignUpRequest
     ): Response<SocialSignUpResponseDataClass>
+
+    @POST(QurtasConstants.LOGIN)
+    suspend fun logoutUser(
+        @Header("Authorization") token: String
+    ): Response<LogoutResponseDataClass>
 }

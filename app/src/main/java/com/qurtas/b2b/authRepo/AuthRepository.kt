@@ -1,8 +1,8 @@
 package com.qurtas.b2b.authRepo
 
-import android.util.Log
 import com.qurtas.b2b.dataclass.LoginRequest
 import com.qurtas.b2b.dataclass.LoginResponseDataClass
+import com.qurtas.b2b.dataclass.LogoutResponseDataClass
 import com.qurtas.b2b.dataclass.RegisterUserRequest
 import com.qurtas.b2b.dataclass.RegisterUserResponseDataClass
 import com.qurtas.b2b.dataclass.ResendOtpResponseDataClass
@@ -78,6 +78,14 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
     ): ApiResult<SocialSignUpResponseDataClass> {
         return safeApiCall({
             service.socialSignup(socialSignUpRequest)
+        }, "")
+    }
+
+    suspend fun logoutUser(
+        accessToken: String
+    ): ApiResult<LogoutResponseDataClass> {
+        return safeApiCall({
+            service.logoutUser(accessToken)
         }, "")
     }
 }

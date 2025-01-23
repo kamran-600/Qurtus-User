@@ -7,7 +7,6 @@ import androidx.lifecycle.viewModelScope
 import com.qurtas.b2b.authRepo.AuthRepository
 import com.qurtas.b2b.dataclass.LoginRequest
 import com.qurtas.b2b.dataclass.LoginResponseDataClass
-import com.qurtas.b2b.dataclass.ResendOtpResponseDataClass
 import com.qurtas.b2b.utils.ApiResult
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch

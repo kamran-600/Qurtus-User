@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/parent_view"
     android:layout_width="@dimen/_80sdp"
     android:layout_height="wrap_content"
-    android:id="@+id/parent_view"
     android:layout_margin="@dimen/_2sdp"
     android:minHeight="@dimen/_60sdp">
 

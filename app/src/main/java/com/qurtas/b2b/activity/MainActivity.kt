@@ -59,16 +59,18 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateSelection(selectedView: View) {
-        binding.ivHome.setImageResource(R.drawable.home_unselected)
-        binding.ivCategory.setImageResource(R.drawable.category_unselected)
-        binding.ivMyOrder.setImageResource(R.drawable.my_order_unselected)
-        binding.ivProfile.setImageResource(R.drawable.profile_unselected)
+        binding.apply {
+            ivHome.setImageResource(R.drawable.home_unselected)
+            ivCategory.setImageResource(R.drawable.category_unselected)
+            ivMyOrder.setImageResource(R.drawable.my_order_unselected)
+            ivProfile.setImageResource(R.drawable.profile_unselected)
 
-        when (selectedView) {
-            binding.ivHome -> binding.ivHome.setImageResource(R.drawable.home_selected)
-            binding.ivCategory -> binding.ivCategory.setImageResource(R.drawable.category_selected)
-            binding.ivMyOrder -> binding.ivMyOrder.setImageResource(R.drawable.my_order_selected)
-            binding.ivProfile -> binding.ivProfile.setImageResource(R.drawable.my_profile_selected)
+            when (selectedView) {
+                ivHome -> ivHome.setImageResource(R.drawable.home_selected)
+                ivCategory -> ivCategory.setImageResource(R.drawable.category_selected)
+                ivMyOrder -> ivMyOrder.setImageResource(R.drawable.my_order_selected)
+                ivProfile -> ivProfile.setImageResource(R.drawable.my_profile_selected)
+            }
         }
     }
 }
