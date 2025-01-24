@@ -13,7 +13,9 @@ import com.qurtas.b2b.activity.LoginActivity
 import com.qurtas.b2b.adapter.MyProfileAdapter
 import com.qurtas.b2b.databinding.FragmentMyProfileBinding
 import com.qurtas.b2b.dataclass.MyProfileItemDataClass
+import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.QurtasConstants
+import com.qurtas.b2b.utils.showToast
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -22,7 +24,7 @@ class MyProfileFragment : Fragment() {
     private var _binding: FragmentMyProfileBinding? = null
     private val binding get() = _binding!!
     private lateinit var myProfileAdapter: MyProfileAdapter
-    private val viewModel: MyProfileViewModel by viewModels()
+    private val myProfileViewModel: MyProfileViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -35,7 +37,7 @@ class MyProfileFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.apply {
-
+            observeLogoutResponse()
         }
 
         val profileItems = listOf(
@@ -50,24 +52,20 @@ class MyProfileFragment : Fragment() {
                 resources.getDrawable(R.drawable.terms_condition)
             ),
             MyProfileItemDataClass(
-                getString(R.string.return_policy),
-                resources.getDrawable(R.drawable.return_policy)
+                getString(R.string.return_policy), resources.getDrawable(R.drawable.return_policy)
             ),
             MyProfileItemDataClass(
-                getString(R.string.about_us),
-                resources.getDrawable(R.drawable.about_us)
+                getString(R.string.about_us), resources.getDrawable(R.drawable.about_us)
             ),
             MyProfileItemDataClass(
                 getString(R.string.change_language),
                 resources.getDrawable(R.drawable.change_language)
             ),
             MyProfileItemDataClass(
-                getString(R.string.contact_us),
-                resources.getDrawable(R.drawable.contact_us)
+                getString(R.string.contact_us), resources.getDrawable(R.drawable.contact_us)
             ),
             MyProfileItemDataClass(
-                getString(R.string.logout),
-                resources.getDrawable(R.drawable.logout)
+                getString(R.string.logout), resources.getDrawable(R.drawable.logout)
             ),
         )
         myProfileAdapter = MyProfileAdapter(requireContext(), profileItems) { item ->
@@ -81,7 +79,7 @@ class MyProfileFragment : Fragment() {
                 })
             }
             if (item.itemName == getString(R.string.logout)) {
-
+                myProfileViewModel.logoutUser()
             }
         }
         binding.rvItems.adapter = myProfileAdapter
@@ -90,5 +88,27 @@ class MyProfileFragment : Fragment() {
     override fun onDestroy() {
         super.onDestroy()
         _binding = null
+    }
+
+    private fun observeLogoutResponse() {
+        myProfileViewModel.logoutResponse.observe(viewLifecycleOwner) {
+            when (it) {
+                is ApiResult.Loading -> {
+                }
+
+                is ApiResult.Success -> {
+                    showToast(it.data.message)
+                    startActivity(Intent(requireContext(), LoginActivity::class.java))
+                }
+
+                is ApiResult.Error -> {
+                    showToast(it.exception.message.toString())
+                }
+
+                is ApiResult.APIError -> {
+                    showToast(it.string)
+                }
+            }
+        }
     }
 }

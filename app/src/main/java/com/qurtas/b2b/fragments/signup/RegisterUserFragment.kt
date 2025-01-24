@@ -60,6 +60,7 @@ class RegisterUserFragment : Fragment() {
     private lateinit var registerUserRequest: RegisterUserRequest
     private var mGoogleSignInClient: GoogleSignInClient? = null
     private var callbackManager: CallbackManager? = null
+    private var uploadedDocumentData: String? = null
 
     private val filePickerLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
@@ -155,7 +156,14 @@ class RegisterUserFragment : Fragment() {
                         file.joinToString(","),
                         numberInWhatsapp
                     )
-                    registerUserViewModel.uploadFileToDb(file)
+                    if (uploadedDocumentData!!.isEmpty() ||
+                        uploadedDocumentData.isNullOrBlank()
+                    ) {
+                        registerUserViewModel.uploadFileToDb(
+                            file
+                        )
+                    }
+                    registerUserViewModel.registerUser(registerUserRequest)
                 }
             }
 
@@ -280,14 +288,16 @@ class RegisterUserFragment : Fragment() {
             when (it) {
                 is ApiResult.Success -> {
                     showLoading(false)
-                    registerUserViewModel.registerUser(registerUserRequest)
+                    uploadedDocumentData = it.data.data
                 }
 
                 is ApiResult.APIError -> {
+                    registerUserViewModel.uploadFileToDb(selectedFilePaths)
                     showLoading(false)
                 }
 
                 is ApiResult.Error -> {
+                    registerUserViewModel.uploadFileToDb(selectedFilePaths)
                     showLoading(false)
                 }
 

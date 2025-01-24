@@ -19,5 +19,5 @@ object QurtasConstants {
     const val REGISTER = "$API/register"
     const val UPLOAD_IMAGES_TO_DB = "$API/uploadimages"
     const val SOCIAL_SIGNUP = "$API/socialSignup"
-    const val LOGOUT_USER = "$API/logout"
+    const val LOGOUT_USER = "$API/user/logout"
 }
