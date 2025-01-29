@@ -11,6 +11,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.qurtas.b2b.R
 import com.qurtas.b2b.databinding.ActivityDemoBinding
+import com.qurtas.b2b.fragments.login.LoginFragment
 import com.qurtas.b2b.utils.SharedPreference
 
 class DemoActivity : AppCompatActivity() {
@@ -50,7 +51,9 @@ class DemoActivity : AppCompatActivity() {
         //In M2 u can use main activity
         binding.logout.setOnClickListener {
             sharedPreference.isLongedIn = "0"
-            startActivity(Intent(this, LoginActivity::class.java))
+            val intent = Intent(this, LoginActivity::class.java)
+            intent.putExtra("fromHome", "fromHome")
+            startActivity(intent)
             finish()
         }
 

@@ -164,7 +164,7 @@ class RegisterUserFragment : Fragment() {
                 if (validateFields()) {
                     val name = etFullName.text.toString()
                     val businessName = etBusinessName.text.toString()
-                    val countryCode = ccp.selectedCountryCodeWithPlus
+                    val countryCode = ccp.text.toString()
                     val mobileNumber = etEnterMobileNumber.text.toString()
                     val emailId = etEnterEmailId.text.toString()
                     val file = selectedFilePath

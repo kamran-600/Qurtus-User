@@ -38,10 +38,22 @@ class LoginActivity : AppCompatActivity() {
         setContentView(binding.root)
         sharedPreference = SharedPreference.get(this)
 
+
+
+        if (intent.getStringExtra("fromHome") == "fromHome") {
+            supportFragmentManager.beginTransaction()
+                .replace(R.id.fragment_container, LoginFragment()).commit()
+            return
+        } else {
+            supportFragmentManager.beginTransaction()
+                .replace(R.id.fragment_container, SplashFragment()).commit()
+        }
+
         if (sharedPreference.isLongedIn == "1") {
             startActivity(Intent(this, DemoActivity::class.java))
             finishAffinity()
         }
+
 
         if (intent.getStringExtra(QurtasConstants.FLAG) != null) {
             val flag = intent.getStringExtra(QurtasConstants.FLAG)

@@ -119,44 +119,75 @@
             app:layout_constraintStart_toStartOf="@+id/et_full_name"
             app:layout_constraintTop_toBottomOf="@id/et_business_name" />
 
+        <!--
+                <com.hbb20.CountryCodePicker
+                    android:id="@+id/ccp"
+                    android:layout_width="@dimen/_60sdp"
+                    android:layout_height="@dimen/_40sdp"
+                    android:layout_marginHorizontal="@dimen/_20sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="@drawable/rounded_border_gray"
+                    android:gravity="center"
+                    app:ccp_clickable="false"
+                    app:ccp_defaultPhoneCode="964"
+                    app:ccp_showArrow="false"
+                    app:ccp_showFlag="false"
+                    app:ccp_showNameCode="false"
+                    app:ccp_textSize="14sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/label_mobile_number" />-->
 
-        <com.hbb20.CountryCodePicker
-            android:id="@+id/ccp"
-            android:layout_width="@dimen/_60sdp"
-            android:layout_height="@dimen/_40sdp"
-            android:layout_marginHorizontal="@dimen/_20sdp"
-            android:layout_marginTop="@dimen/_10sdp"
-            android:background="@drawable/rounded_border_gray"
-            android:gravity="center"
-            app:ccp_clickable="false"
-            app:ccp_defaultPhoneCode="964"
-            app:ccp_showArrow="false"
-            app:ccp_showFlag="false"
-            app:ccp_showNameCode="false"
-            app:ccp_textSize="14sp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/label_mobile_number" />
-
-        <EditText
-            android:id="@+id/et_enter_mobile_number"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/_40sdp"
-            android:layout_marginStart="@dimen/_10sdp"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/clMobile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_20sdp"
             android:layout_marginTop="@dimen/_10sdp"
             android:layout_marginEnd="@dimen/_20sdp"
-            android:autofillHints="creditCardNumber"
             android:background="@drawable/rounded_border_gray"
-            android:gravity="start|center"
-            android:hint="@string/enter_mobile_number"
-            android:inputType="number"
-            android:maxLength="15"
-            android:paddingHorizontal="@dimen/_15sdp"
-            android:textColor="@color/heading_color"
-            android:textSize="@dimen/_11ssp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/ccp"
-            app:layout_constraintTop_toBottomOf="@id/label_mobile_number" />
+            app:layout_constraintTop_toBottomOf="@id/label_mobile_number">
 
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/ccp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="15dp"
+                android:text="+964"
+                android:textColor="@color/heading_color"
+                android:textSize="16sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/et_enter_mobile_number"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <View
+                android:id="@+id/vLine"
+                android:layout_width="1dp"
+                android:layout_height="0dp"
+                android:layout_marginStart="8dp"
+                android:background="@color/gray"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toEndOf="@id/ccp"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <EditText
+                android:id="@+id/et_enter_mobile_number"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_40sdp"
+                android:autofillHints="creditCardNumber"
+                android:background="@null"
+                android:gravity="start|center"
+                android:hint="@string/enter_mobile_number"
+                android:inputType="number"
+                android:maxLength="15"
+                android:paddingHorizontal="@dimen/_15sdp"
+                android:textColor="@color/heading_color"
+                android:textSize="@dimen/_11ssp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/vLine"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <TextView
             android:id="@+id/label_email_id"
@@ -169,7 +200,7 @@
             android:textFontWeight="400"
             android:textSize="@dimen/_11ssp"
             app:layout_constraintStart_toStartOf="@+id/et_full_name"
-            app:layout_constraintTop_toBottomOf="@id/et_enter_mobile_number" />
+            app:layout_constraintTop_toBottomOf="@id/clMobile" />
 
         <EditText
             android:id="@+id/et_enter_email_id"
@@ -232,12 +263,12 @@
             android:id="@+id/tv_get_update_on_whatsapp"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="@string/number_is_also_available_on_whatsapp_get_latest_updates"
             android:fontFamily="@font/outfit_regular"
+            android:text="@string/number_is_also_available_on_whatsapp_get_latest_updates"
             android:textSize="13sp"
+            app:layout_constraintBottom_toBottomOf="@id/checkbox_whatsapp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/checkbox_whatsapp"
-            app:layout_constraintBottom_toBottomOf="@id/checkbox_whatsapp"
             app:layout_constraintTop_toTopOf="@+id/checkbox_whatsapp" />
 
         <CheckBox
@@ -252,8 +283,8 @@
             android:id="@+id/accept_the_terms_condition"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/accept_the_terms_conditions"
             android:fontFamily="@font/outfit_regular"
+            android:text="@string/accept_the_terms_conditions"
             android:textSize="13sp"
             app:layout_constraintBottom_toBottomOf="@id/checkbox_terms_condition"
             app:layout_constraintStart_toEndOf="@id/checkbox_terms_condition"

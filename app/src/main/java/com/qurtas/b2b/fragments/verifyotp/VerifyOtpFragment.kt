@@ -1,21 +1,32 @@
 package com.qurtas.b2b.fragments.verifyotp
 
+import android.app.Dialog
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.os.CountDownTimer
+import android.os.Handler
+import android.os.Looper
 import android.text.Spannable
 import android.text.SpannableString
 import android.text.style.UnderlineSpan
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
+import androidx.appcompat.widget.AppCompatButton
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.replace
 import androidx.fragment.app.viewModels
 import com.pixplicity.easyprefs.library.Prefs
 import com.qurtas.b2b.R
 import com.qurtas.b2b.activity.DemoActivity
+import com.qurtas.b2b.databinding.DialogLocationPermissionBinding
 import com.qurtas.b2b.databinding.FragmentVerifyOtpBinding
+import com.qurtas.b2b.databinding.SuccessDialogBinding
 import com.qurtas.b2b.dataclass.LoginRequest
 import com.qurtas.b2b.dataclass.VerifyOtpRequest
 import com.qurtas.b2b.fragments.login.LoginFragment
@@ -36,8 +47,7 @@ class VerifyOtpFragment : Fragment() {
     private var mobileNumber: String? = null
     private var key: String? = null
     private var timer: CountDownTimer? = null
-    private var backPressedTime: Long = 0
-    private val backPressInterval = 2000
+
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -49,22 +59,15 @@ class VerifyOtpFragment : Fragment() {
 
     private val callback = object : OnBackPressedCallback(true) {
         override fun handleOnBackPressed() {
-            val currentTime = System.currentTimeMillis()
+            when (key) {
+                "login" -> requireActivity().supportFragmentManager.beginTransaction()
+                    .replace(R.id.fragment_container, LoginFragment()).commit()
 
-//            if (currentTime - backPressedTime < backPressInterval) {
-                when (key) {
-                    "login" -> requireActivity().supportFragmentManager.beginTransaction()
-                        .replace(R.id.fragment_container, LoginFragment()).commit()
+                "signup" -> requireActivity().supportFragmentManager.beginTransaction()
+                    .replace(R.id.fragment_container, RegisterUserFragment()).commit()
 
-                    "signup" -> requireActivity().supportFragmentManager.beginTransaction()
-                        .replace(R.id.fragment_container, RegisterUserFragment()).commit()
-
-                    else -> requireActivity().supportFragmentManager.popBackStack()
-                }
-//            } else {
-//                backPressedTime = currentTime
-//                showToast("Press back again to go to the previous page")
-//            }
+                else -> requireActivity().supportFragmentManager.popBackStack()
+            }
         }
     }
 
@@ -128,13 +131,18 @@ class VerifyOtpFragment : Fragment() {
         verifyOtpViewModel.verifyOtpResponse.observe(viewLifecycleOwner) {
             when (it) {
                 is ApiResult.Success -> {
-                    showToast(it.data.message)
                     Prefs.putString(QurtasConstants.ACCESS_TOKEN, it.data.data.access_token)
-
-                    startActivity(Intent(requireContext(), DemoActivity::class.java))
-//                    startActivity(Intent(requireContext(), MainActivity::class.java))
-                    requireActivity().finish()
                     showLoading(false)
+                    when (key) {
+                        "login" -> {
+                            startActivity(Intent(requireContext(), DemoActivity::class.java))
+                            requireActivity().finish()
+                        }
+                        "signup" -> openSuccessDialog()
+                        else -> {}
+                    }
+
+
                 }
 
                 is ApiResult.APIError -> {
@@ -217,4 +225,21 @@ class VerifyOtpFragment : Fragment() {
         }
         timer?.start()
     }
+
+
+    private fun openSuccessDialog() {
+        val dialogBinding = SuccessDialogBinding.inflate(LayoutInflater.from(context))
+        val dialog = Dialog(requireContext())
+        dialog.setContentView(dialogBinding.root)
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        dialogBinding.tvMsg.isVisible = true
+        dialog.show()
+        Handler(Looper.getMainLooper()).postDelayed({
+            dialog.dismiss()
+            requireActivity().supportFragmentManager.beginTransaction()
+                .replace(R.id.fragment_container, LoginFragment()).commit()
+        }, 3000)
+    }
+
+
 }

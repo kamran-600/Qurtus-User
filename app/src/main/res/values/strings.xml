@@ -58,7 +58,7 @@
     <string name="stationery">Stationery</string>
     <string name="uniforms">Uniforms</string>
     <string name="location_permission_required">Location Permission Required</string>
-    <string name="we_will_need_your_location_to_give_you_better_experience">We will need your location to give\nyou better experience</string>
+    <string name="we_will_need_your_location_to_give_you_better_experience">App would like to access location permission</string>
     <string name="recommended_products">Recommended Products</string>
     <string name="s_make_sure_you_have_an_active_data_connection">Make Sure You Have An Active Internet Connection.</string>
     <string name="notification_permission_required">Notification Permission Required</string>

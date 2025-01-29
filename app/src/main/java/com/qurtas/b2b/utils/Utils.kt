@@ -7,11 +7,15 @@ import android.text.SpannableString
 import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
 import android.text.style.UnderlineSpan
+import android.view.LayoutInflater
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.widget.AppCompatButton
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.qurtas.b2b.R
+import com.qurtas.b2b.databinding.DialogLocationPermissionBinding
 
 object Utils {
 
@@ -58,15 +62,15 @@ object Utils {
         onPermissionDenied: () -> Unit,
         isNotification: Boolean
     ) {
+        val dialogBinding = DialogLocationPermissionBinding.inflate(LayoutInflater.from(context))
         val dialog = Dialog(context)
-        dialog.setContentView(R.layout.dialog_location_permission)
-        dialog.setCancelable(false)
+        dialog.setContentView(dialogBinding.root)
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
-        val btnAllow = dialog.findViewById<AppCompatButton>(R.id.allow_button)
-        val btnDeny = dialog.findViewById<TextView>(R.id.cancel_button)
-        val icon = dialog.findViewById<ImageView>(R.id.iv_location_icon)
-        val title = dialog.findViewById<TextView>(R.id.title)
-        val description = dialog.findViewById<TextView>(R.id.description)
+        val btnAllow = dialogBinding.allowButton
+        val btnDeny = dialogBinding.cancelButton
+        val icon = dialogBinding.ivLocationIcon
+        val title = dialogBinding.title
+        val description = dialogBinding.description
 
         if (!isNotification) {
             icon.setImageResource(R.drawable.location_icon)
