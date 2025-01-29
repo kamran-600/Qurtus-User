@@ -13,6 +13,7 @@ import com.qurtas.b2b.fragments.category.CategoryFragment
 import com.qurtas.b2b.fragments.home.HomeFragment
 import com.qurtas.b2b.fragments.myorder.MyOrderFragment
 import com.qurtas.b2b.fragments.myprofile.MyProfileFragment
+import com.qurtas.b2b.utils.statusBarTransparent
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -22,9 +23,11 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+
+
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        statusBarTransparent()
 
         binding.apply {
             // Make it default selected
@@ -54,8 +57,7 @@ class MainActivity : AppCompatActivity() {
         val fragmentManager: FragmentManager = supportFragmentManager
         val transaction: FragmentTransaction = fragmentManager.beginTransaction()
         transaction.replace(R.id.fragment_container_main, fragment)
-        transaction.addToBackStack(null)
-        transaction.commit()
+        transaction.addToBackStack(null).commit()
     }
 
     private fun updateSelection(selectedView: View) {

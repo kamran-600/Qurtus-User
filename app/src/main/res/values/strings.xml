@@ -1,7 +1,11 @@
 <resources>
-    <string name="app_name">QURTAS B2B</string>
+    <string name="app_name">QURTAS</string>
+
+    <string name="facebook_client_token">eee05d3743792294cd146eb4f13b7fe5</string>
+    <string name="facebook_app_id">868349572120664</string>
+
     <string name="select_language">Select Language</string>
-    <string name="select_and_confirm_to_experience_the_app_in_your_preferred_language">Select And Confirm To Experience The App In Your\nPreferred Language</string>
+    <string name="select_and_confirm_to_experience_the_app_in_your_preferred_language">Select and confirm to experience the App in your\npreferred language</string>
     <string name="text_continue">Continue</string>
     <string name="text_english">English</string>
     <string name="text_arabic">Arabic</string>
@@ -27,10 +31,10 @@
     <string name="accept_the_terms_conditions"><![CDATA[Accept the Terms & Conditions]]></string>
     <string name="terms_conditions"><![CDATA[Terms & Conditions]]></string>
     <string name="or_sign_up_with">Or Sign up with</string>
-    <string name="already_have_an_account_sign_up">Already have an account? Sign Up</string>
+    <string name="already_have_an_account_sign_up">Already have an account? <font color="#FF6600"><b><u>Sign In</u></b></font></string>
     <string name="sign_up">Sign Up</string>
     <string name="did_not_receive_otp_resend_otp_in_90_seconds">Did not receive OTP?</string>
-    <string name="resend_otp_in_90_seconds">Resend OTP in %1$s seconds</string>
+    <string name="resend_otp_in_90_seconds"><u>Resend OTP in %1$s Seconds</u></string>
     <string name="submit">Submit</string>
     <string name="congratulations">Congratulations!</string>
     <string name="your_account_has_been_created_successfully">Your Account Has Been Created\nSuccessfully, Please Wait For The\nAdmin Approval, Until The Account\nStatus Is Pending For Approval You Can\nBrowse The Products. We Will Inform\nYou Via An Email About The Account\nVerification.</string>
@@ -38,11 +42,12 @@
     <string name="please_enter_business_name">Please enter business name</string>
     <string name="please_enter_mobile_number">Please enter mobile number</string>
     <string name="please_enter_email_id">Please enter email id</string>
+    <string name="please_enter_valid_email_id">Please enter valid email id</string>
     <string name="please_accept_terms_and_conditions">Please accept terms and conditions</string>
     <string name="upload_your_file">Upload your file</string>
-    <string name="please_enter_a_valid_mobile_number">Please enter a valid mobile number.</string>
+    <string name="please_enter_a_valid_mobile_number">Please enter mobile number between 5 to 10 digits.</string>
     <string name="please_select_a_country_code">Please select a country code.</string>
-    <string name="please_enter_6_digit_otp">Please enter 6 digit OTP</string>
+    <string name="please_enter_otp">Please enter OTP</string>
     <string name="urtas">URTAS</string>
     <string name="allow">Allow</string>
     <string name="not_now">Not Now</string>

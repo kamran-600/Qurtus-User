@@ -16,7 +16,7 @@ open class SafeApiCall {
             } else {
                 val error = response.code().toString() + " " + response.message()
                 ApiResult.APIError(
-                    "$error-" + errorResponse(
+                    errorResponse(
                         JSONObject(
                             response.errorBody()?.string() ?: ""
                         )

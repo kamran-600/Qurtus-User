@@ -15,6 +15,7 @@ import com.qurtas.b2b.utils.FileUtils
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import okhttp3.MultipartBody
 import javax.inject.Inject
 
 @HiltViewModel
@@ -36,10 +37,18 @@ class RegisterUserViewModel @Inject constructor(private val authRepository: Auth
     val socialSignupResponse: LiveData<ApiResult<SocialSignUpResponseDataClass>> =
         _socialSignupResponse
 
-    fun uploadFileToDb(filePaths: List<String>) {
+    fun uploadFileToDb(filePaths: String) {
         val fileParts = FileUtils.createFileParts(filePaths)
         viewModelScope.launch(Dispatchers.IO) {
             val response = authRepository.uploadBusinessDocumentsToDB(fileParts)
+            _uploadDocumentsResponse.postValue(response)
+        }
+    }
+
+    fun uploadFileApi(filePart : MultipartBody.Part) {
+
+        viewModelScope.launch(Dispatchers.IO) {
+            val response = authRepository.uploadBusinessDocumentsToDB(filePart)
             _uploadDocumentsResponse.postValue(response)
         }
     }

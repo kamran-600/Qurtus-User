@@ -34,15 +34,13 @@ object FileUtils {
         }
     }
 
-    fun createFileParts(filePaths: List<String>): List<MultipartBody.Part> {
-        return filePaths.map { filePath ->
-            val file = File(filePath)
-            val mimeType = when (file.extension.lowercase()) {
-                "pdf" -> "application/pdf"
-                else -> "image/*" // Default to image MIME type
-            }
-            val requestFile = file.asRequestBody(mimeType.toMediaTypeOrNull())
-            MultipartBody.Part.createFormData("file", file.name, requestFile)
+    fun createFileParts(filePath: String): MultipartBody.Part {
+        val file = File(filePath)
+        val mimeType = when (file.extension.lowercase()) {
+            "pdf" -> "application/pdf"
+            else -> "image/*" // Default to image MIME type
         }
+        val requestFile = file.asRequestBody(mimeType.toMediaTypeOrNull())
+        return MultipartBody.Part.createFormData("file", file.name, requestFile)
     }
 }

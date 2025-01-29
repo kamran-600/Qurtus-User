@@ -9,8 +9,8 @@
 
     <ImageView
         android:id="@+id/imageView"
-        android:layout_width="@dimen/_180sdp"
-        android:layout_height="@dimen/_50sdp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_40sdp"
         android:background="@drawable/logo"
         android:contentDescription="@string/app_name"
@@ -28,7 +28,7 @@
         android:text="@string/select_language"
         android:textColor="@color/heading_color"
         android:textFontWeight="500"
-        android:textSize="@dimen/_18ssp"
+        android:textSize="@dimen/_22sdp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/imageView" />
 
@@ -39,7 +39,7 @@
         android:layout_marginTop="@dimen/_10sdp"
         android:text="@string/select_and_confirm_to_experience_the_app_in_your_preferred_language"
         android:textFontWeight="400"
-        android:textSize="@dimen/_11ssp"
+        android:textSize="@dimen/_12ssp"
         app:layout_constraintStart_toStartOf="@id/tv_select_lng"
         app:layout_constraintTop_toBottomOf="@+id/tv_select_lng" />
 
@@ -48,7 +48,7 @@
         android:layout_width="0dp"
         android:layout_height="@dimen/_40sdp"
         android:layout_marginTop="@dimen/_30sdp"
-        android:layout_marginEnd="@dimen/_30sdp"
+        android:layout_marginEnd="@dimen/_20sdp"
         android:background="@drawable/rounded_border_black"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="@id/tv_select_confirm"
@@ -157,13 +157,14 @@
         android:id="@+id/btn_continue"
         android:layout_width="0dp"
         android:layout_height="@dimen/_45sdp"
+        android:layout_marginHorizontal="20dp"
         android:backgroundTint="@color/project_color"
         android:text="@string/text_continue"
         android:textColor="@color/white"
         android:textSize="@dimen/_15ssp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="@+id/arabic"
-        app:layout_constraintStart_toStartOf="@+id/arabic"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/arabic" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

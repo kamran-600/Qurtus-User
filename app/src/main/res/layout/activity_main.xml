@@ -20,7 +20,6 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/_45sdp"
         android:layout_marginHorizontal="@dimen/_10sdp"
-        android:layout_marginBottom="@dimen/_15sdp"
         android:background="@drawable/button_background"
         android:backgroundTint="@color/black"
         app:layout_constraintBottom_toBottomOf="parent"

@@ -8,8 +8,8 @@
 
     <ImageView
         android:id="@+id/imageView"
-        android:layout_width="@dimen/_180sdp"
-        android:layout_height="@dimen/_50sdp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_50sdp"
         android:background="@drawable/logo"
         android:contentDescription="@string/app_name"
@@ -21,11 +21,11 @@
         android:id="@+id/tv_enter_number"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_40sdp"
+        android:layout_marginTop="@dimen/_30sdp"
         android:fontFamily="@font/roboto_regular"
         android:gravity="center"
         android:text="@string/enter_the_6_digit_verification_code_sent_on_your_registered_mobile_number"
-        android:textColor="@color/gray"
+        android:textColor="#262525"
         android:textFontWeight="500"
         android:textSize="@dimen/_10ssp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -44,8 +44,8 @@
         android:textFontWeight="500"
         android:textSize="@dimen/_13ssp"
         android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="@id/tv_enter_number"
-        app:layout_constraintStart_toStartOf="@id/tv_enter_number"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tv_enter_number" />
 
     <com.mukeshsolanki.OtpView
@@ -57,13 +57,19 @@
         android:focusable="true"
         android:focusableInTouchMode="true"
         android:inputType="number"
-        android:itemBackground="@drawable/rounded_border_black_"
         android:textAllCaps="true"
+        android:textSize="25sp"
         app:OtpItemCount="6"
-        app:OtpItemSpacing="6dp"
+        app:OtpItemHeight="55dp"
+        app:OtpItemRadius="10dp"
+        app:OtpItemSpacing="12dp"
+        app:OtpItemWidth="45dp"
+        app:OtpLineColor="@color/gray"
+        app:OtpLineWidth="1dp"
         app:OtpState_filled="true"
-        app:layout_constraintEnd_toEndOf="@id/tv_enter_number"
-        app:layout_constraintStart_toStartOf="@id/tv_enter_number"
+        app:OtpViewType="rectangle"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tv_enter_otp" />
 
     <TextView
@@ -71,15 +77,15 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_15sdp"
-        android:layout_marginTop="@dimen/_30sdp"
+        android:layout_marginTop="20dp"
         android:gravity="center"
         android:text="@string/did_not_receive_otp_resend_otp_in_90_seconds"
         android:textColor="@color/black"
         android:textFontWeight="500"
         android:textSize="@dimen/_11ssp"
         android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="@id/tv_enter_number"
-        app:layout_constraintStart_toStartOf="@id/tv_enter_number"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/otp_view" />
 
 
@@ -101,14 +107,15 @@
     <Button
         android:id="@+id/btn_submit"
         android:layout_width="0dp"
-        android:layout_height="@dimen/_40sdp"
+        android:layout_height="@dimen/_48sdp"
+        android:layout_marginHorizontal="20dp"
         android:layout_marginTop="@dimen/_40sdp"
         android:backgroundTint="@color/project_color"
         android:text="@string/submit"
         android:textColor="@color/white"
         android:textSize="@dimen/_15ssp"
-        app:layout_constraintEnd_toEndOf="@+id/otp_view"
-        app:layout_constraintStart_toStartOf="@+id/otp_view"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tv_resend_otp" />
 
     <ProgressBar

@@ -79,7 +79,9 @@ class MyProfileFragment : Fragment() {
                 })
             }
             if (item.itemName == getString(R.string.logout)) {
-                myProfileViewModel.logoutUser()
+//                myProfileViewModel.logoutUser()
+                startActivity(Intent(requireContext(), LoginActivity::class.java))
+                requireActivity().finish()
             }
         }
         binding.rvItems.adapter = myProfileAdapter

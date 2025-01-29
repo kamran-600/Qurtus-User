@@ -42,20 +42,20 @@ class SelectLanguageFragment : Fragment() {
                 checkUk.setBackgroundResource(R.drawable.baseline_check_24_orange)
                 checkIraq.setBackgroundResource(R.drawable.baseline_check_24)
             }
-            arabic.setOnClickListener {
+            clEnglish.performClick()
+         /*   arabic.setOnClickListener {
                 isIraqSelected = true
                 clEnglish.setBackgroundResource(R.drawable.rounded_border_black)
                 arabic.setBackgroundResource(R.drawable.rounded_border_orange)
                 checkIraq.setBackgroundResource(R.drawable.baseline_check_24_orange)
                 checkUk.setBackgroundResource(R.drawable.baseline_check_24)
-            }
+            }*/
             btnContinue.setOnClickListener {
-                if (!isIraqSelected || !isEnglishSelected) {
-                    showToast("Please select language first.")
-                } else {
+                if (isEnglishSelected||isIraqSelected) {
                     replaceFragment(LoginFragment())
                     Prefs.putBoolean(QurtasConstants.IS_LANGUAGE_SELECTED, true)
                 }
+
             }
         }
     }

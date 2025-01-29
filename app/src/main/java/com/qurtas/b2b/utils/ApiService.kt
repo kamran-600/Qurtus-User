@@ -44,7 +44,7 @@ interface ApiService {
     @Multipart
     @POST(QurtasConstants.UPLOAD_IMAGES_TO_DB)
     suspend fun uploadBusinessDocumentsToDB(
-        @Part files: List<MultipartBody.Part>
+        @Part files: MultipartBody.Part
     ): Response<UploadImageResponseDataClass>
 
     @POST(QurtasConstants.SOCIAL_SIGNUP)

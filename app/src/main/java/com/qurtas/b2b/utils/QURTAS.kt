@@ -11,6 +11,7 @@ object QurtasConstants {
     const val COUNTRY_CODE = "countryCode"
     const val MOBILE_NUMBER = "mobileNumber"
     const val ACCESS_TOKEN = "access_token"
+    const val KEY = "key"
 
     // API END POINTS
     const val LOGIN = "$API/login"

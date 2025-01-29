@@ -1,29 +1,184 @@
 package com.qurtas.b2b.utils
 
+import android.content.ContentResolver
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.graphics.Color
+import android.net.Uri
+import android.provider.OpenableColumns
+import android.provider.Settings
+import android.text.InputFilter
+import android.util.Log
+import android.util.Patterns
+import android.view.View
+import android.view.WindowManager
+import android.webkit.MimeTypeMap
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat.getString
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentTransaction
+import androidx.fragment.app.replace
 import com.qurtas.b2b.R
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.MultipartBody
+import okhttp3.RequestBody.Companion.asRequestBody
+import java.io.File
 
 fun Fragment.showToast(message: String) {
     Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
 }
 
+
+fun String.isValidEmail(): Boolean =
+    this.isNotEmpty() && Patterns.EMAIL_ADDRESS.matcher(this).matches()
+
+
 fun Fragment.replaceFragment(fragment: Fragment) {
-    val fragmentManager: FragmentManager = requireActivity().supportFragmentManager
+    requireActivity().supportFragmentManager.beginTransaction()
+        .replace(R.id.fragment_container, fragment).addToBackStack(null).commit()
+}
+
+fun AppCompatActivity.replaceFragment(fragment: Fragment) {
+    supportFragmentManager.beginTransaction().replace(R.id.fragment_container, fragment)
+        .addToBackStack(null).commit()
+}
+
+fun Context.showToast(message: String) {
+    Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+}
+
+
+
+
+fun hasPermissionInManifest(context: Context, permissionName: String): Boolean {
+    val packageName = context.packageName
+    try {
+        val packageInfo =
+            context.packageManager.getPackageInfo(packageName, PackageManager.GET_PERMISSIONS)
+        val declaredPermissions = packageInfo.requestedPermissions
+        if (!declaredPermissions.isNullOrEmpty()) {
+            return declaredPermissions.contains(permissionName)
+        }
+    } catch (e: PackageManager.NameNotFoundException) {
+        return false
+    }
+    return false
+}
+
+
+
+fun getFileSize(context: Context, uri: Uri): Long {
+    var fileSize: Long = -1
+    context.contentResolver.query(uri, arrayOf(OpenableColumns.SIZE), null, null, null)
+        ?.use { cursor ->
+            if (cursor.moveToFirst()) {
+                val sizeIndex = cursor.getColumnIndex(OpenableColumns.SIZE)
+                if (sizeIndex != -1) {
+                    fileSize = cursor.getLong(sizeIndex)
+                }
+            }
+        }
+    Log.d("TAG", "file size $fileSize")
+    return fileSize
+}
+
+
+suspend fun getFileMultiPart(
+    context: Context,
+    contentResolver: ContentResolver,
+    fileUri: Uri,
+    key: String,
+): MultipartBody.Part? {
+
+    val file = createLocalFileFromUri(context, contentResolver, fileUri) ?: return null
+
+    val fileType = contentResolver.getType(fileUri)
+
+    val fileRequestBody = file.asRequestBody(fileType?.toMediaTypeOrNull())
+    val filePart = MultipartBody.Part.createFormData(
+        key, file.name, fileRequestBody
+    )
+    return filePart
+}
+
+suspend fun createLocalFileFromUri(
+    context: Context, contentResolver: ContentResolver, fileUri: Uri
+): File? {
+
+    val mimeType = contentResolver.getType(fileUri)
+    val fileTypeExtension = MimeTypeMap.getSingleton().getExtensionFromMimeType(mimeType)
+    Log.d("TAG---", fileTypeExtension.toString())
+
+
+    val file = File(
+        context.getExternalFilesDir(null),
+        "${getString(context, R.string.app_name)} ${System.currentTimeMillis()}.$fileTypeExtension"
+    )
+
+
+    try {
+
+        val fileSize = getFileSize(context, fileUri)
+
+        if (fileSize < 1024 * 1024L) {
+            // Open an InputStream for the selected/captured file Uri
+            contentResolver.openInputStream(fileUri).use { inputStream ->
+                file.outputStream().use {
+                    inputStream?.copyTo(it)
+                }
+            }
+
+        } else {
+            val imageCompressor = ImageCompressor(context)
+
+            val compressedBytes = imageCompressor.compressImage(fileUri, 1024 * 1024L)
+            compressedBytes?.let { bytesArray ->
+                file.outputStream().use {
+                    it.write(bytesArray)
+                }
+            }
+
+            Log.d("TAG", "updated fileSize : ${file.length()}")
+
+        }
+
+    } catch (e: Exception) {
+        e.printStackTrace()
+        return null
+    }
+
+    return file
+}
+
+
+
+fun Context.openAppInfo() {
+    val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+    val uri = Uri.fromParts("package", this.packageName, null)
+    intent.data = uri
+    this.startActivity(intent)
+}
+
+fun Context.isPermissionGranted(permission: String): Boolean {
+    return checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
+}
+
+fun AppCompatActivity.addFragment(fragment: Fragment) {
+    val fragmentManager: FragmentManager = supportFragmentManager
     val transaction: FragmentTransaction = fragmentManager.beginTransaction()
-    transaction.replace(R.id.fragment_container, fragment)
+    transaction.add(R.id.fragment_container, fragment)
     transaction.addToBackStack(null)
     transaction.commit()
 }
 
-fun AppCompatActivity.replaceFragment(fragment: Fragment) {
-    val fragmentManager: FragmentManager = supportFragmentManager
+fun Fragment.addFragment(fragment: Fragment) {
+    val fragmentManager: FragmentManager = requireActivity().supportFragmentManager
     val transaction: FragmentTransaction = fragmentManager.beginTransaction()
-    transaction.replace(R.id.fragment_container, fragment)
+    transaction.add(R.id.fragment_container, fragment)
     transaction.addToBackStack(null)
     transaction.commit()
 }
@@ -32,8 +187,73 @@ fun Fragment.moveToPreviousPage(fragment: Fragment) {
     requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner,
         object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                parentFragmentManager.beginTransaction().replace(R.id.fragment_container, fragment)
-                    .addToBackStack(null).commit()
+                requireActivity().supportFragmentManager.beginTransaction().replace(R.id.fragment_container, fragment).commit()
             }
         })
 }
+
+fun AppCompatActivity.statusBarTransparent() {
+    window.apply {
+        statusBarColor = Color.TRANSPARENT
+        clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
+        addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
+        decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+    }
+}
+
+
+val nameInputFilter = InputFilter { source, start, _, dest, dStart, dEnd ->
+    // Check if the current text (dest) is empty and the new input starts with a space
+    if (dest.isEmpty() && source.startsWith(" ")) {
+        // Reject the input (don't allow space at the start)
+        return@InputFilter ""
+    }
+
+    if (dest.isNotEmpty() && dEnd > 0 && dest[dEnd - 1] == ' ' && source?.startsWith(" ") == true) {
+        //reject double space in between
+        return@InputFilter ""
+    }
+
+    if (dest.isNotEmpty() && start == dStart && source.startsWith(" ")) {
+        // Reject the input (don't allow space at the start)
+        return@InputFilter ""
+    }
+
+    // Allow only alphabetic characters (both uppercase and lowercase) and space
+    val allowedChars = Regex("^[a-zA-Z ]+$")
+
+    if (allowedChars.matches(source)) {
+        // Valid character
+        return@InputFilter null
+    }
+
+    // Reject invalid input
+    ""
+}
+
+val spaceInputFilter = InputFilter { source, _, _, _, _, _ ->
+
+    if (source != " ") {
+        // Valid character
+        return@InputFilter null
+    }
+
+    // Reject invalid input
+    ""
+}
+
+val emailInputFilter = InputFilter { source, _, _, dest, _, _ ->
+
+    // Allow only alphabetic characters (both uppercase and lowercase), number, @, ., _, -
+    // Allowed characters for an email address
+    val allowedChars = Regex("^[a-zA-Z0-9@._-]+$")
+
+    if (allowedChars.matches(source)) {
+        // Valid character
+        return@InputFilter null
+    }
+
+    // Reject invalid input
+    ""
+}
+

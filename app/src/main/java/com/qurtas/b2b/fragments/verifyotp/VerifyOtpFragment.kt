@@ -3,20 +3,27 @@ package com.qurtas.b2b.fragments.verifyotp
 import android.content.Intent
 import android.os.Bundle
 import android.os.CountDownTimer
+import android.text.Spannable
+import android.text.SpannableString
+import android.text.style.UnderlineSpan
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.OnBackPressedCallback
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.pixplicity.easyprefs.library.Prefs
 import com.qurtas.b2b.R
-import com.qurtas.b2b.activity.MainActivity
+import com.qurtas.b2b.activity.DemoActivity
 import com.qurtas.b2b.databinding.FragmentVerifyOtpBinding
 import com.qurtas.b2b.dataclass.LoginRequest
 import com.qurtas.b2b.dataclass.VerifyOtpRequest
+import com.qurtas.b2b.fragments.login.LoginFragment
+import com.qurtas.b2b.fragments.signup.RegisterUserFragment
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.QurtasConstants
 import com.qurtas.b2b.utils.Utils
+import com.qurtas.b2b.utils.moveToPreviousPage
 import com.qurtas.b2b.utils.showToast
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -27,7 +34,10 @@ class VerifyOtpFragment : Fragment() {
     private val verifyOtpViewModel: VerifyOtpViewModel by viewModels()
     private var countryCode: String? = null
     private var mobileNumber: String? = null
+    private var key: String? = null
     private var timer: CountDownTimer? = null
+    private var backPressedTime: Long = 0
+    private val backPressInterval = 2000
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -36,16 +46,41 @@ class VerifyOtpFragment : Fragment() {
         return binding.root
     }
 
+
+    private val callback = object : OnBackPressedCallback(true) {
+        override fun handleOnBackPressed() {
+            val currentTime = System.currentTimeMillis()
+
+//            if (currentTime - backPressedTime < backPressInterval) {
+                when (key) {
+                    "login" -> requireActivity().supportFragmentManager.beginTransaction()
+                        .replace(R.id.fragment_container, LoginFragment()).commit()
+
+                    "signup" -> requireActivity().supportFragmentManager.beginTransaction()
+                        .replace(R.id.fragment_container, RegisterUserFragment()).commit()
+
+                    else -> requireActivity().supportFragmentManager.popBackStack()
+                }
+//            } else {
+//                backPressedTime = currentTime
+//                showToast("Press back again to go to the previous page")
+//            }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         arguments?.let {
             countryCode = it.getString(QurtasConstants.COUNTRY_CODE)
+            key = it.getString(QurtasConstants.KEY)
             mobileNumber = it.getString(QurtasConstants.MOBILE_NUMBER)
         }
+        requireActivity().onBackPressedDispatcher.addCallback(this, callback)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
         binding.apply {
 
             observeVerifyOtpResponse()
@@ -71,7 +106,7 @@ class VerifyOtpFragment : Fragment() {
             )
             btnSubmit.setOnClickListener {
                 if (otpView.text.toString().length < 6) {
-                    showToast(getString(R.string.please_enter_6_digit_otp))
+                    showToast(getString(R.string.please_enter_otp))
                 } else {
                     val verifyOtpRequest = VerifyOtpRequest(
                         Prefs.getString(QurtasConstants.ID, ""), otpView.text.toString()
@@ -86,6 +121,7 @@ class VerifyOtpFragment : Fragment() {
         super.onDestroy()
         timer?.cancel()
         _binding = null
+        callback.remove()
     }
 
     private fun observeVerifyOtpResponse() {
@@ -94,7 +130,9 @@ class VerifyOtpFragment : Fragment() {
                 is ApiResult.Success -> {
                     showToast(it.data.message)
                     Prefs.putString(QurtasConstants.ACCESS_TOKEN, it.data.data.access_token)
-                    startActivity(Intent(requireContext(), MainActivity::class.java))
+
+                    startActivity(Intent(requireContext(), DemoActivity::class.java))
+//                    startActivity(Intent(requireContext(), MainActivity::class.java))
                     requireActivity().finish()
                     showLoading(false)
                 }
@@ -155,13 +193,18 @@ class VerifyOtpFragment : Fragment() {
     }
 
     private fun startTimer() {
-        timer = object : CountDownTimer(30000, 1000) {
+        timer = object : CountDownTimer(90000, 1000) {
             override fun onTick(millisUntilFinished: Long) {
                 val secondsRemaining = millisUntilFinished / 1000
                 binding.apply {
                     tvResendOtpInTime.isEnabled = false
-                    tvResendOtpInTime.text =
+                    val msg =
                         getString(R.string.resend_otp_in_90_seconds, secondsRemaining.toString())
+                    val spannableString = SpannableString(msg).apply {
+                        setSpan(UnderlineSpan(), 0, msg.length, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+                    }
+                    tvResendOtpInTime.text = spannableString
+
                 }
             }
 

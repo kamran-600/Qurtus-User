@@ -27,9 +27,7 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
         networkConnectionInterceptor, URLs.BASE_URL
     ).create(ApiService::class.java)
 
-    suspend fun login(
-        loginRequest: LoginRequest
-    ): ApiResult<LoginResponseDataClass> {
+    suspend fun login(loginRequest: LoginRequest): ApiResult<LoginResponseDataClass> {
         return safeApiCall({
             service.login(loginRequest)
         }, "")
@@ -66,7 +64,7 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
     }
 
     suspend fun uploadBusinessDocumentsToDB(
-        fileParts: List<MultipartBody.Part>
+        fileParts: MultipartBody.Part
     ): ApiResult<UploadImageResponseDataClass> {
         return safeApiCall({
             service.uploadBusinessDocumentsToDB(fileParts)
