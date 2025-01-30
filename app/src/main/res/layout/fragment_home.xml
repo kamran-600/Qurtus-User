@@ -18,8 +18,8 @@
 
         <ImageView
             android:id="@+id/iv_logo"
-            android:layout_width="@dimen/_45sdp"
-            android:layout_height="@dimen/_45sdp"
+            android:layout_width="41dp"
+            android:layout_height="41dp"
             android:layout_marginStart="@dimen/_20sdp"
             android:layout_marginTop="@dimen/_30sdp"
             android:background="@drawable/splash_logo_orange"
@@ -33,26 +33,27 @@
             android:layout_marginStart="@dimen/_5sdp"
             android:text="@string/urtas"
             android:textColor="@color/white"
-            android:textSize="@dimen/_25ssp"
+            android:textSize="@dimen/_22ssp"
             app:layout_constraintBottom_toBottomOf="@id/iv_logo"
             app:layout_constraintStart_toEndOf="@id/iv_logo"
             app:layout_constraintTop_toTopOf="@id/iv_logo" />
 
         <ImageView
             android:id="@+id/iv_notification"
-            android:layout_width="@dimen/_20sdp"
-            android:layout_height="@dimen/_22sdp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/_20sdp"
             android:background="@drawable/notification"
             android:contentDescription="@string/app_name"
-            app:layout_constraintBottom_toBottomOf="@+id/iv_logo"
+            android:padding="11dp"
+            app:layout_constraintBottom_toBottomOf="@+id/iv_cart"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/iv_logo" />
+            app:layout_constraintTop_toTopOf="@+id/iv_cart" />
 
         <ImageView
             android:id="@+id/iv_cart"
-            android:layout_width="@dimen/_22sdp"
-            android:layout_height="@dimen/_22sdp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/_20sdp"
             android:background="@drawable/mdi_light_cart"
             android:contentDescription="@string/app_name"
@@ -98,6 +99,15 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_15sdp">
 
+            <androidx.viewpager2.widget.ViewPager2
+                android:id="@+id/viewPager2"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:layout_marginHorizontal="15dp"
+                android:layout_marginTop="20dp"
+                android:background="@android:color/transparent"
+                app:layout_constraintTop_toTopOf="parent" />
+
             <TextView
                 android:id="@+id/featured_categories"
                 android:layout_width="wrap_content"
@@ -109,7 +119,7 @@
                 android:textColor="@color/black"
                 android:textSize="@dimen/_16ssp"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toBottomOf="@id/viewPager2" />
 
             <LinearLayout
                 android:id="@+id/ll_stationery"

@@ -50,7 +50,7 @@ class LoginActivity : AppCompatActivity() {
         }
 
         if (sharedPreference.isLongedIn == "1") {
-            startActivity(Intent(this, DemoActivity::class.java))
+            startActivity(Intent(this, MainActivity::class.java))
             finishAffinity()
         }
 

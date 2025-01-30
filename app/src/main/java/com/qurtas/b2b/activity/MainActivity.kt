@@ -13,6 +13,7 @@ import com.qurtas.b2b.fragments.category.CategoryFragment
 import com.qurtas.b2b.fragments.home.HomeFragment
 import com.qurtas.b2b.fragments.myorder.MyOrderFragment
 import com.qurtas.b2b.fragments.myprofile.MyProfileFragment
+import com.qurtas.b2b.utils.SharedPreference
 import com.qurtas.b2b.utils.statusBarTransparent
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -20,6 +21,8 @@ import dagger.hilt.android.AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
+    private lateinit var sharedPreference: SharedPreference
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,6 +30,9 @@ class MainActivity : AppCompatActivity() {
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        sharedPreference = SharedPreference.get(this)
+
+        sharedPreference.isLongedIn = "1"
         statusBarTransparent()
 
         binding.apply {

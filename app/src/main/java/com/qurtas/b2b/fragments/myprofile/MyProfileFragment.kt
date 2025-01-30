@@ -15,6 +15,7 @@ import com.qurtas.b2b.databinding.FragmentMyProfileBinding
 import com.qurtas.b2b.dataclass.MyProfileItemDataClass
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.QurtasConstants
+import com.qurtas.b2b.utils.SharedPreference
 import com.qurtas.b2b.utils.showToast
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -25,6 +26,7 @@ class MyProfileFragment : Fragment() {
     private val binding get() = _binding!!
     private lateinit var myProfileAdapter: MyProfileAdapter
     private val myProfileViewModel: MyProfileViewModel by viewModels()
+    private lateinit var sharedPreference: SharedPreference
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -36,6 +38,7 @@ class MyProfileFragment : Fragment() {
     @SuppressLint("UseCompatLoadingForDrawables")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        sharedPreference = SharedPreference.get(requireContext())
         binding.apply {
             observeLogoutResponse()
         }
@@ -79,8 +82,10 @@ class MyProfileFragment : Fragment() {
                 })
             }
             if (item.itemName == getString(R.string.logout)) {
-//                myProfileViewModel.logoutUser()
-                startActivity(Intent(requireContext(), LoginActivity::class.java))
+                sharedPreference.isLongedIn = "0"
+                val intent = Intent(requireContext(), LoginActivity::class.java)
+                intent.putExtra("fromHome", "fromHome")
+                startActivity(intent)
                 requireActivity().finish()
             }
         }

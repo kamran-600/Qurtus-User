@@ -9,6 +9,7 @@ import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.StaggeredGridLayoutManager
 import com.qurtas.b2b.adapter.HomeAdapter
+import com.qurtas.b2b.adapter.ViewPageAdapter
 import com.qurtas.b2b.databinding.FragmentHomeBinding
 import com.qurtas.b2b.dataclass.HomeResponseDataClass
 
@@ -50,9 +51,13 @@ class HomeFragment : Fragment() {
             )
             homeAdapter = HomeAdapter(list)
             rvHome.adapter = homeAdapter
+
+            viewPager2.adapter = ViewPageAdapter()
+
         }
     }
 
+    
     override fun onDestroy() {
         super.onDestroy()
         _binding = null

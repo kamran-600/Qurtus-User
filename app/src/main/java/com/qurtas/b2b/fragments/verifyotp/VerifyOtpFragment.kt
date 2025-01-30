@@ -24,6 +24,7 @@ import androidx.fragment.app.viewModels
 import com.pixplicity.easyprefs.library.Prefs
 import com.qurtas.b2b.R
 import com.qurtas.b2b.activity.DemoActivity
+import com.qurtas.b2b.activity.MainActivity
 import com.qurtas.b2b.databinding.DialogLocationPermissionBinding
 import com.qurtas.b2b.databinding.FragmentVerifyOtpBinding
 import com.qurtas.b2b.databinding.SuccessDialogBinding
@@ -135,7 +136,7 @@ class VerifyOtpFragment : Fragment() {
                     showLoading(false)
                     when (key) {
                         "login" -> {
-                            startActivity(Intent(requireContext(), DemoActivity::class.java))
+                            startActivity(Intent(requireContext(), MainActivity::class.java))
                             requireActivity().finish()
                         }
                         "signup" -> openSuccessDialog()

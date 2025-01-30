@@ -44,7 +44,6 @@ class DemoActivity : AppCompatActivity() {
         setContentView(binding.root)
         onBackPressedDispatcher.addCallback(this, callback)
         sharedPreference = SharedPreference.get(this)
-
         sharedPreference.isLongedIn = "1"
 
 
