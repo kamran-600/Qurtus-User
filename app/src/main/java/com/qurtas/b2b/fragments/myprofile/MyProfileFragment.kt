@@ -13,6 +13,7 @@ import com.qurtas.b2b.activity.LoginActivity
 import com.qurtas.b2b.adapter.MyProfileAdapter
 import com.qurtas.b2b.databinding.FragmentMyProfileBinding
 import com.qurtas.b2b.dataclass.MyProfileItemDataClass
+import com.qurtas.b2b.ui.wallet.WalletActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.QurtasConstants
 import com.qurtas.b2b.utils.SharedPreference
@@ -72,21 +73,21 @@ class MyProfileFragment : Fragment() {
             ),
         )
         myProfileAdapter = MyProfileAdapter(requireContext(), profileItems) { item ->
-            val flag = when (item.itemName) {
-                getString(R.string.wallet) -> QurtasConstants.WALLET
+            when (item.itemName) {
+                getString(R.string.wallet) -> {
+                    QurtasConstants.WALLET
+                    startActivity(Intent(requireContext(), WalletActivity::class.java))
+                }
+
+                getString(R.string.logout) -> {
+                    sharedPreference.isLongedIn = "0"
+                    val intent = Intent(requireContext(), LoginActivity::class.java)
+                    intent.putExtra("fromHome", "fromHome")
+                    startActivity(intent)
+                    requireActivity().finish()
+                }
+
                 else -> null
-            }
-            flag?.let {
-                startActivity(Intent(requireContext(), LoginActivity::class.java).apply {
-                    putExtra(QurtasConstants.FLAG, it)
-                })
-            }
-            if (item.itemName == getString(R.string.logout)) {
-                sharedPreference.isLongedIn = "0"
-                val intent = Intent(requireContext(), LoginActivity::class.java)
-                intent.putExtra("fromHome", "fromHome")
-                startActivity(intent)
-                requireActivity().finish()
             }
         }
         binding.rvItems.adapter = myProfileAdapter

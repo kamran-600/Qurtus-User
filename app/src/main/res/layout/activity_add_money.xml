@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".ui.wallet.AddMoneyActivity">
+
+
+    <ImageView
+        android:id="@+id/backBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="50dp"
+        android:padding="5dp"
+        android:src="@drawable/back_ic"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/black" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvWalletTxt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="20dp"
+        android:drawableStart="@drawable/my_wallet"
+        android:drawablePadding="8dp"
+        android:drawableTint="@color/project_color"
+        android:fontFamily="@font/outfit_regular"
+        android:text="@string/available_balance"
+        android:textColor="@color/project_color"
+        android:textSize="16sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/backBtn" />
+
+
+    <TextView
+        android:id="@+id/tvWalletBalance"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:fontFamily="@font/outfit_medium"
+        android:gravity="end"
+        android:text="280"
+        android:textColor="@color/project_color"
+        android:textSize="19sp"
+        app:layout_constraintBottom_toBottomOf="@+id/tvWalletTxt"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/tvWalletTxt"
+        app:layout_constraintTop_toTopOf="@id/tvWalletTxt" />
+
+    <TextView
+        android:id="@+id/tvAddMoney"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="60dp"
+        android:fontFamily="@font/outfit_medium"
+        android:text="Add Money"
+        android:textColor="@color/black"
+        android:textSize="16sp"
+        app:layout_constraintStart_toStartOf="@id/tvWalletTxt"
+        app:layout_constraintTop_toBottomOf="@id/tvWalletTxt" />
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/etAddMoney"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="15dp"
+        android:background="@drawable/rounded_border_black"
+        android:fontFamily="@font/outfit_regular"
+        android:hint="Enter amount"
+        android:paddingHorizontal="15dp"
+        android:paddingVertical="16dp"
+        android:textSize="14sp"
+        app:layout_constraintTop_toBottomOf="@id/tvAddMoney" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/addAmount500"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        app:cardBackgroundColor="#74D1D1D1"
+        app:cardCornerRadius="2dp"
+        app:contentPaddingBottom="8dp"
+        app:contentPaddingTop="8dp"
+        app:layout_constraintStart_toStartOf="@id/etAddMoney"
+        app:layout_constraintTop_toBottomOf="@id/etAddMoney"
+        app:strokeWidth="0dp">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawableStart="@drawable/add_money_ic"
+            android:drawablePadding="5dp"
+            android:fontFamily="@font/outfit_medium"
+            android:paddingHorizontal="8dp"
+            android:text="@string/_500"
+            android:textSize="12sp" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/addAmount1000"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="10dp"
+        app:cardBackgroundColor="#74D1D1D1"
+        app:cardCornerRadius="2dp"
+        app:contentPaddingBottom="8dp"
+        app:contentPaddingTop="8dp"
+        app:layout_constraintStart_toEndOf="@id/addAmount500"
+        app:layout_constraintTop_toBottomOf="@id/etAddMoney"
+        app:strokeWidth="0dp">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawableStart="@drawable/add_money_ic"
+            android:drawablePadding="5dp"
+            android:fontFamily="@font/outfit_medium"
+            android:paddingHorizontal="8dp"
+            android:text="@string/_1000"
+            android:textSize="12sp" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/addAmount1500"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="10dp"
+        app:cardBackgroundColor="#74D1D1D1"
+        app:cardCornerRadius="2dp"
+        app:contentPaddingBottom="8dp"
+        app:contentPaddingTop="8dp"
+        app:layout_constraintStart_toEndOf="@id/addAmount1000"
+        app:layout_constraintTop_toBottomOf="@id/etAddMoney"
+        app:strokeWidth="0dp">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawableStart="@drawable/add_money_ic"
+            android:drawablePadding="5dp"
+            android:fontFamily="@font/outfit_medium"
+            android:paddingHorizontal="8dp"
+            android:text="@string/_1500"
+            android:textSize="12sp" />
+    </com.google.android.material.card.MaterialCardView>
+
+
+    <Button
+        android:id="@+id/proceedBtn"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="70dp"
+        android:backgroundTint="@color/project_color"
+        android:fontFamily="@font/outfit_bold"
+        android:paddingVertical="14dp"
+        android:text="Proceed to add money"
+        android:textColor="@color/white"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/etAddMoney"
+        app:layout_constraintStart_toStartOf="@id/etAddMoney" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

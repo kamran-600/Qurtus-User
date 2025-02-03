@@ -385,10 +385,10 @@ class RegisterUserFragment : Fragment() {
                     false
                 }
 
-                selectedFilePath.toString().isEmpty() || selectedFilePath.toString().isBlank() -> {
-                    showToast(getString(R.string.please_upload_business_documents))
-                    false
-                }
+//                selectedFilePath.toString().isEmpty() || selectedFilePath.toString().isBlank() -> {
+//                    showToast(getString(R.string.please_upload_business_documents))
+//                    false
+//                }
 
                 else -> true
             }

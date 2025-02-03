@@ -85,237 +85,96 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <EditText
+        android:id="@+id/editTextSearch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/_20sdp"
+        android:autofillHints="postalAddress"
+        android:background="@drawable/rounded_border_search"
+        android:drawableEnd="@drawable/baseline_search_24"
+        android:elevation="5dp"
+        android:hint="@string/search_here"
+        android:inputType="text"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="15dp"
+        android:textColorHint="@color/black"
+        app:layout_constraintBottom_toBottomOf="@+id/constraintLayout"
+        app:layout_constraintTop_toBottomOf="@id/constraintLayout" />
+
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:fillViewport="true"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/constraintLayout">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_15sdp">
+            android:layout_height="match_parent">
 
             <androidx.viewpager2.widget.ViewPager2
                 android:id="@+id/viewPager2"
                 android:layout_width="match_parent"
                 android:layout_height="180dp"
                 android:layout_marginHorizontal="15dp"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="30dp"
                 android:background="@android:color/transparent"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
-                android:id="@+id/featured_categories"
+                android:id="@+id/tvFeaturedCategories"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_15sdp"
-                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="10dp"
                 android:fontFamily="@font/roboto_condensed_bold"
                 android:text="@string/featured_categories"
                 android:textColor="@color/black"
-                android:textSize="@dimen/_16ssp"
+                android:textSize="16sp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/viewPager2" />
 
-            <LinearLayout
-                android:id="@+id/ll_stationery"
-                android:layout_width="wrap_content"
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvFeaturedCategories"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_10sdp"
-                android:background="@drawable/ellipse_50"
-                android:gravity="center"
-                app:layout_constraintEnd_toEndOf="@id/guideline_one"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/featured_categories">
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="10dp"
+                android:orientation="horizontal"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintTop_toBottomOf="@id/tvFeaturedCategories"
+                tools:listitem="@layout/feature_categories_item" />
 
-                <ImageView
-                    android:id="@+id/iv_google"
-                    android:layout_width="@dimen/_25sdp"
-                    android:layout_height="@dimen/_25sdp"
-                    android:background="@drawable/stationery"
-                    android:contentDescription="@string/app_name"
-                    android:gravity="center" />
-
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/tv_stationery"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:text="@string/stationery"
-                android:textColor="@color/black"
-                android:textSize="@dimen/_11ssp"
-                app:layout_constraintEnd_toEndOf="@+id/ll_stationery"
-                app:layout_constraintStart_toStartOf="@+id/ll_stationery"
-                app:layout_constraintTop_toBottomOf="@id/ll_stationery" />
-
-            <LinearLayout
-                android:id="@+id/ll_uniform"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/ellipse_50"
-                android:gravity="center"
-                app:layout_constraintBottom_toBottomOf="@id/ll_stationery"
-                app:layout_constraintEnd_toEndOf="@id/guideline_two"
-                app:layout_constraintStart_toStartOf="@id/guideline_one"
-                app:layout_constraintTop_toTopOf="@id/ll_stationery">
-
-                <ImageView
-                    android:id="@+id/iv_uniform"
-                    android:layout_width="@dimen/_25sdp"
-                    android:layout_height="@dimen/_25sdp"
-                    android:background="@drawable/stationery"
-                    android:contentDescription="@string/app_name"
-                    android:gravity="center" />
-
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/tv_uniforms"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:text="@string/uniforms"
-                android:textColor="@color/black"
-                android:textSize="@dimen/_11ssp"
-                app:layout_constraintEnd_toEndOf="@+id/ll_uniform"
-                app:layout_constraintStart_toStartOf="@+id/ll_uniform"
-                app:layout_constraintTop_toBottomOf="@id/ll_stationery" />
-
-            <LinearLayout
-                android:id="@+id/ll_stationery_"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/ellipse_50"
-                android:gravity="center"
-                app:layout_constraintBottom_toBottomOf="@id/ll_stationery"
-                app:layout_constraintEnd_toEndOf="@id/guideline_three"
-                app:layout_constraintStart_toStartOf="@id/guideline_two"
-                app:layout_constraintTop_toTopOf="@id/ll_stationery">
-
-                <ImageView
-                    android:id="@+id/iv_stationery_"
-                    android:layout_width="@dimen/_25sdp"
-                    android:layout_height="@dimen/_25sdp"
-                    android:background="@drawable/stationery"
-                    android:contentDescription="@string/app_name"
-                    android:gravity="center" />
-
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/tv_stationery_"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:text="@string/stationery"
-                android:textColor="@color/black"
-                android:textSize="@dimen/_11ssp"
-                app:layout_constraintEnd_toEndOf="@+id/ll_stationery_"
-                app:layout_constraintStart_toStartOf="@+id/ll_stationery_"
-                app:layout_constraintTop_toBottomOf="@id/ll_stationery" />
-
-            <TextView
-                android:id="@+id/tv_uniforms_"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:text="@string/uniforms"
-                android:textColor="@color/black"
-                android:textSize="@dimen/_11ssp"
-                app:layout_constraintEnd_toEndOf="@+id/ll_uniform_"
-                app:layout_constraintStart_toStartOf="@+id/ll_uniform_"
-                app:layout_constraintTop_toBottomOf="@id/ll_stationery" />
-
-            <LinearLayout
-                android:id="@+id/ll_uniform_"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/ellipse_50"
-                android:gravity="center"
-                app:layout_constraintBottom_toBottomOf="@id/ll_stationery"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="@id/guideline_three"
-                app:layout_constraintTop_toTopOf="@id/ll_stationery">
-
-                <ImageView
-                    android:id="@+id/iv_uniform_"
-                    android:layout_width="@dimen/_25sdp"
-                    android:layout_height="@dimen/_25sdp"
-                    android:background="@drawable/stationery"
-                    android:contentDescription="@string/app_name"
-                    android:gravity="center" />
-
-            </LinearLayout>
-
-            <androidx.constraintlayout.widget.Guideline
-                android:id="@+id/guideline_one"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                app:layout_constraintGuide_percent="0.25" />
-
-            <androidx.constraintlayout.widget.Guideline
-                android:id="@+id/guideline_two"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                app:layout_constraintGuide_percent="0.50" />
-
-            <androidx.constraintlayout.widget.Guideline
-                android:id="@+id/guideline_three"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                app:layout_constraintGuide_percent="0.75" />
 
             <TextView
                 android:id="@+id/recommended_products"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_20sdp"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="10dp"
                 android:fontFamily="@font/roboto_condensed_bold"
                 android:text="@string/recommended_products"
                 android:textColor="@color/black"
-                android:textSize="@dimen/_16ssp"
-                app:layout_constraintStart_toStartOf="@+id/ll_stationery"
-                app:layout_constraintTop_toBottomOf="@+id/tv_stationery" />
+                android:textSize="16sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/rvFeaturedCategories" />
 
             <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rv_home"
+                android:id="@+id/rvHome"
                 android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_margin="@dimen/_5sdp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:paddingBottom="75dp"
+                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/recommended_products"
+                app:spanCount="2"
                 tools:listitem="@layout/list_item_home" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </androidx.core.widget.NestedScrollView>
 
-    <EditText
-        android:id="@+id/editText_search"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/_40sdp"
-        android:layout_marginHorizontal="@dimen/_20sdp"
-        android:autofillHints="postalAddress"
-        android:background="@drawable/rounded_border_search"
-        android:drawableEnd="@drawable/baseline_search_24"
-        android:hint="@string/search_here"
-        android:inputType="text"
-        android:paddingStart="@dimen/_15sdp"
-        android:paddingEnd="@dimen/_15sdp"
-        android:textColorHint="@color/black"
-        app:layout_constraintBottom_toBottomOf="@+id/constraintLayout"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/constraintLayout" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -3,28 +3,28 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mobile_navigation"
-    app:startDestination="@+id/navigation_home">
+    app:startDestination="@id/home">
 
     <fragment
-        android:id="@+id/navigation_home"
+        android:id="@+id/home"
         android:name="com.qurtas.b2b.fragments.home.HomeFragment"
         android:label="@string/title_home"
-        tools:layout="@layout/fragment_home" />
+        tools:layout="@layout/fragment_home"/>
 
     <fragment
-        android:id="@+id/navigation_category"
+        android:id="@+id/category"
         android:name="com.qurtas.b2b.fragments.category.CategoryFragment"
         android:label="@string/title_dashboard"
         tools:layout="@layout/fragment_category" />
 
     <fragment
-        android:id="@+id/navigation_my_order"
+        android:id="@+id/myOrder"
         android:name="com.qurtas.b2b.fragments.myorder.MyOrderFragment"
         android:label="@string/title_notifications"
         tools:layout="@layout/fragment_my_order" />
 
     <fragment
-        android:id="@+id/navigation_my_profile"
+        android:id="@+id/myProfile"
         android:name="com.qurtas.b2b.fragments.myprofile.MyProfileFragment"
         android:label="@string/title_notifications"
         tools:layout="@layout/fragment_my_profile" />

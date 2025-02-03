@@ -93,4 +93,14 @@
     <string name="document_upload_failed">Document upload failed</string>
     <string name="some_error_occurred">Some error occurred</string>
     <string name="files_selected">Files Selected: %1$s</string>
+    <string name="my_wallet">My Wallet</string>
+    <string name="available_balance">Available Balance</string>
+    <string name="add_money">Add Money</string>
+    <string name="wallet_history">Wallet History</string>
+    <string name="debit">Debit</string>
+    <string name="_500">500 د.ع</string>
+    <string name="_1000">1000 د.ع</string>
+    <string name="_1500">1500 د.ع</string>
+    <string name="home">home</string>
+    <string name="my_profile">my profile</string>
 </resources>

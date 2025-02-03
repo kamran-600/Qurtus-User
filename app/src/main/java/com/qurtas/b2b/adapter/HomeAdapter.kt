@@ -26,7 +26,7 @@ class HomeAdapter(private val list: List<HomeResponseDataClass>) :
         val item = list[position]
         holder.binding.apply {
             tvItemName.text = item.itemName
-            tvItemDiscount.text = "${item.itemDiscount}% OFF"
+            tvItemDiscount.setText("${item.itemDiscount}% OFF")
         }
     }
 }

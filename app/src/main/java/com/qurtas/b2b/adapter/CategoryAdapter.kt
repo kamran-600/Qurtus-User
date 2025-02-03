@@ -9,7 +9,7 @@ import com.qurtas.b2b.R
 import com.qurtas.b2b.databinding.ListItemCategoryBinding
 import com.qurtas.b2b.dataclass.CategoryDataClass
 
-class CategoryAdapter(private val context: Context, private val list: List<CategoryDataClass>) :
+class CategoryAdapter( private val list: List<CategoryDataClass>) :
     RecyclerView.Adapter<CategoryAdapter.CategoryViewHolder>() {
 
     inner class CategoryViewHolder(val binding: ListItemCategoryBinding) :
@@ -27,7 +27,7 @@ class CategoryAdapter(private val context: Context, private val list: List<Categ
     override fun onBindViewHolder(holder: CategoryAdapter.CategoryViewHolder, position: Int) {
         val item = list[position]
         holder.binding.apply {
-            Glide.with(context).load(item.itemImage).into(ivCategoryImage)
+            Glide.with(root.context).load(item.itemImage).into(ivCategoryImage)
             ivItemName.text = item.itemHeading
             parentView.setOnClickListener {
                 llTop.setBackgroundResource(R.drawable.rounded_border_orange)
