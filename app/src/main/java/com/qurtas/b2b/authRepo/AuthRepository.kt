@@ -1,5 +1,6 @@
 package com.qurtas.b2b.authRepo
 
+import com.qurtas.b2b.dataclass.CategoryResponse
 import com.qurtas.b2b.dataclass.LoginRequest
 import com.qurtas.b2b.dataclass.LoginResponseDataClass
 import com.qurtas.b2b.dataclass.LogoutResponseDataClass
@@ -84,6 +85,16 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
     ): ApiResult<LogoutResponseDataClass> {
         return safeApiCall({
             service.logoutUser(accessToken)
+        }, "")
+    }
+
+
+    //M2
+    suspend fun getCategoryList(
+        accessToken: String
+    ): ApiResult<CategoryResponse> {
+        return safeApiCall({
+            service.allCategory(accessToken)
         }, "")
     }
 }

@@ -1,5 +1,6 @@
 package com.qurtas.b2b.utils
 
+import com.qurtas.b2b.dataclass.CategoryResponse
 import com.qurtas.b2b.dataclass.LoginRequest
 import com.qurtas.b2b.dataclass.LoginResponseDataClass
 import com.qurtas.b2b.dataclass.LogoutResponseDataClass
@@ -56,4 +57,11 @@ interface ApiService {
     suspend fun logoutUser(
         @Header("Authorization") token: String
     ): Response<LogoutResponseDataClass>
+
+
+    //m2
+    @POST(QurtasConstants.allCategory)
+    suspend fun allCategory(
+        @Header("Authorization") token: String
+    ): Response<CategoryResponse>
 }

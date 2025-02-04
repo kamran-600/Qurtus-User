@@ -61,11 +61,18 @@ class SharedPreference(context: Context) {
         set(value) = preference.set("amount", value)
 
 
+    var profileStatus: Int?
+        get() = preference["profileStatus"]
+        set(value) = preference.set("profileStatus", value)
+
+    var selectedLanguage: String?
+        get() = preference["selectedLanguage", "en"]
+        set(value) = preference.set("selectedLanguage", value)
+
 
     fun removePreferences() {
         editor.clear().apply()
     }
-
 
 
 }

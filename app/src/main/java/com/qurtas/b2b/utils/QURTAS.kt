@@ -21,4 +21,7 @@ object QurtasConstants {
     const val UPLOAD_IMAGES_TO_DB = "$API/uploadimages"
     const val SOCIAL_SIGNUP = "$API/socialSignup"
     const val LOGOUT_USER = "$API/user/logout"
+
+
+    const val allCategory = "$API/user/allCategory"
 }

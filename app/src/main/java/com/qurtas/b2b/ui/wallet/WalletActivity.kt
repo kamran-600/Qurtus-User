@@ -11,6 +11,7 @@ import com.qurtas.b2b.utils.statusBarTransparent
 class WalletActivity : AppCompatActivity() {
     private lateinit var binding: ActivityWalletBinding
     private lateinit var sharedPreference: SharedPreference
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityWalletBinding.inflate(layoutInflater)
@@ -24,6 +25,12 @@ class WalletActivity : AppCompatActivity() {
     }
 
     private fun initView() {
+        binding.rvWalletHistory.adapter = WalletHistoryAdapter()
+
+    }
+
+    private fun initControll() {
+
         binding.apply {
 
 
@@ -33,13 +40,15 @@ class WalletActivity : AppCompatActivity() {
             btnAddMoney.setOnClickListener {
                 startActivity(Intent(this@WalletActivity, AddMoneyActivity::class.java))
             }
+            icDownload.setOnClickListener {
 
-            rvWalletHistory.adapter = WalletHistoryAdapter()
-
+            }
         }
+
+
     }
 
-    private fun initControll() {}
 
     private fun observe() {}
+
 }

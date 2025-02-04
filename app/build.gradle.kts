@@ -82,4 +82,7 @@ dependencies {
     // Firebase
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
+
+    implementation ("com.itextpdf:itext7-core:7.1.15")
+    implementation ("androidx.recyclerview:recyclerview:1.2.1")
 }

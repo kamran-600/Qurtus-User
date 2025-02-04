@@ -65,8 +65,7 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="20dp"
             android:fontFamily="@font/outfit_medium"
-            android:gravity="end"
-            android:text="280"
+            android:text="280 د.ع"
             android:textColor="@color/project_color"
             android:textSize="19sp"
             app:layout_constraintBottom_toBottomOf="@+id/tvWalletTxt"
@@ -79,7 +78,7 @@
 
     <Button
         android:id="@+id/btnAddMoney"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
         android:layout_marginTop="20dp"
@@ -92,8 +91,6 @@
         android:text="@string/add_money"
         android:textColor="@color/white"
         android:textSize="16sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/constTop" />
 
     <TextView
@@ -117,21 +114,8 @@
         android:padding="8dp"
         android:src="@drawable/download"
         app:layout_constraintBottom_toBottomOf="@id/tvWalletHistory"
-        app:layout_constraintEnd_toStartOf="@id/ivFilter"
-        app:layout_constraintTop_toTopOf="@id/tvWalletHistory" />
-
-    <ImageView
-        android:id="@+id/ivFilter"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="15dp"
-        android:background="@null"
-        android:padding="8dp"
-        android:src="@drawable/filter"
-        app:layout_constraintBottom_toBottomOf="@id/tvWalletHistory"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/tvWalletHistory"
-        app:tint="@color/black" />
+        app:layout_constraintTop_toTopOf="@id/tvWalletHistory" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvWalletHistory"

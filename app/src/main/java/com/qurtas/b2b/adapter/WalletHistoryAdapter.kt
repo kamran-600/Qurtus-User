@@ -4,7 +4,8 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.qurtas.b2b.databinding.WalletHistoryItemBinding
 
-class WalletHistoryAdapter : RecyclerView.Adapter<WalletHistoryAdapter.ViewHolder>() {
+class WalletHistoryAdapter() :
+    RecyclerView.Adapter<WalletHistoryAdapter.ViewHolder>() {
     inner class ViewHolder(val binding: WalletHistoryItemBinding) :
         RecyclerView.ViewHolder(binding.root)
 
@@ -19,7 +20,7 @@ class WalletHistoryAdapter : RecyclerView.Adapter<WalletHistoryAdapter.ViewHolde
     }
 
     override fun getItemCount(): Int {
-        return 10
+        return 50
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {

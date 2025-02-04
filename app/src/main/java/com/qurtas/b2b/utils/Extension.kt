@@ -1,9 +1,10 @@
 package com.qurtas.b2b.utils
 
 import android.content.ContentResolver
-import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Color
 import android.net.Uri
 import android.provider.OpenableColumns
@@ -14,19 +15,20 @@ import android.util.Patterns
 import android.view.View
 import android.view.WindowManager
 import android.webkit.MimeTypeMap
-import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat.getString
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentTransaction
-import androidx.fragment.app.replace
 import com.qurtas.b2b.R
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
+import android.content.Context
+import android.widget.Toast
 import java.io.File
+
 
 fun Fragment.showToast(message: String) {
     Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
@@ -52,8 +54,6 @@ fun Context.showToast(message: String) {
 }
 
 
-
-
 fun hasPermissionInManifest(context: Context, permissionName: String): Boolean {
     val packageName = context.packageName
     try {
@@ -68,7 +68,6 @@ fun hasPermissionInManifest(context: Context, permissionName: String): Boolean {
     }
     return false
 }
-
 
 
 fun getFileSize(context: Context, uri: Uri): Long {
@@ -155,7 +154,6 @@ suspend fun createLocalFileFromUri(
 }
 
 
-
 fun Context.openAppInfo() {
     val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
     val uri = Uri.fromParts("package", this.packageName, null)
@@ -187,7 +185,8 @@ fun Fragment.moveToPreviousPage(fragment: Fragment) {
     requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner,
         object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                requireActivity().supportFragmentManager.beginTransaction().replace(R.id.fragment_container, fragment).commit()
+                requireActivity().supportFragmentManager.beginTransaction()
+                    .replace(R.id.fragment_container, fragment).commit()
             }
         })
 }

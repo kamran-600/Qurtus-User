@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.replace
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.qurtas.b2b.R
@@ -16,12 +17,19 @@ import com.qurtas.b2b.adapter.ViewPageAdapter
 import com.qurtas.b2b.databinding.FragmentHomeBinding
 import com.qurtas.b2b.dataclass.HomeResponseDataClass
 import com.qurtas.b2b.fragments.category.CategoryFragment
+import com.qurtas.b2b.ui.wallet.CategorySubCategoryViewModel
+import com.qurtas.b2b.utils.ApiResult
+import com.qurtas.b2b.utils.ProgressDialogUtils
+import com.qurtas.b2b.utils.QurtasConstants
+import com.qurtas.b2b.utils.showToast
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class HomeFragment : Fragment() {
 
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
-    private val homeViewModel: HomeViewModel by viewModels()
+    private  val viewModel: CategorySubCategoryViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -41,36 +49,14 @@ class HomeFragment : Fragment() {
     }
 
     private fun initView() {
-        binding.apply {
 
-            rvFeaturedCategories.adapter = FeaturedCategoriesAdapter {
-               requireActivity().findViewById<BottomNavigationView>(R.id.bottomNav).selectedItemId = R.id.category
-            }
+        viewModel.getCategoryList(QurtasConstants.ACCESS_TOKEN)
 
 
-            val list = listOf(
-                HomeResponseDataClass("Item 1", 10, 3.0f),
-                HomeResponseDataClass("Item 2", 20, 4f),
-                HomeResponseDataClass("Item 3", 30, 5f),
-                HomeResponseDataClass("Item 4", 40, 4.5f),
-                HomeResponseDataClass("Item 1", 10, 3.0f),
-                HomeResponseDataClass("Item 2", 20, 4f),
-                HomeResponseDataClass("Item 3", 30, 5f),
-                HomeResponseDataClass("Item 4", 40, 4.5f),
-                HomeResponseDataClass("Item 1", 10, 3.0f),
-                HomeResponseDataClass("Item 2", 20, 4f),
-                HomeResponseDataClass("Item 3", 30, 5f),
-                HomeResponseDataClass("Item 4", 40, 4.5f),
-                HomeResponseDataClass("Item 1", 10, 3.0f),
-                HomeResponseDataClass("Item 2", 20, 4f),
-                HomeResponseDataClass("Item 3", 30, 5f),
-                HomeResponseDataClass("Item 4", 40, 4.5f),
-            )
-            rvHome.adapter = HomeAdapter(list)
-            viewPager2.adapter = ViewPageAdapter()
+        binding.rvHome.adapter = HomeAdapter()
+        binding.viewPager2.adapter = ViewPageAdapter()
 
 
-        }
     }
 
     private fun initControll() {
@@ -78,6 +64,31 @@ class HomeFragment : Fragment() {
     }
 
     private fun observer() {
+        viewModel.allCategoryListResponse.observe(viewLifecycleOwner) {
+            ProgressDialogUtils.getInstance().hideProgress()
+            when (it) {
+                is ApiResult.Success -> {
+                    binding.rvFeaturedCategories.adapter = FeaturedCategoriesAdapter(it.data.data) {
+                        requireActivity().findViewById<BottomNavigationView>(R.id.bottomNav).selectedItemId =
+                            R.id.category
+                    }
+                }
+
+                is ApiResult.APIError -> {
+                    showToast(it.string)
+                }
+
+                is ApiResult.Error -> {
+                    showToast(it.exception.message.toString())
+                }
+
+                is ApiResult.Loading -> {
+                    ProgressDialogUtils.getInstance().showProgress(requireContext(), false)
+                }
+
+            }
+
+        }
 
     }
 

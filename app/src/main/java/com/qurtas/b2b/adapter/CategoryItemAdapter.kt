@@ -3,9 +3,9 @@ package com.qurtas.b2b.adapter
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.qurtas.b2b.databinding.ListItemCategoryItemsBinding
-import com.qurtas.b2b.dataclass.CategoryDataClass
+import com.qurtas.b2b.dataclass.CategoryResponse
 
-class CategoryItemAdapter(val list: List<CategoryDataClass>) :
+class CategoryItemAdapter() :
     RecyclerView.Adapter<CategoryItemAdapter.ViewHolder>() {
     inner class ViewHolder(val binding: ListItemCategoryItemsBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -21,7 +21,7 @@ class CategoryItemAdapter(val list: List<CategoryDataClass>) :
     }
 
     override fun getItemCount(): Int {
-        return list.size
+        return 3
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {

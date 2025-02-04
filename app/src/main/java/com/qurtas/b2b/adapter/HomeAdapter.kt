@@ -6,7 +6,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.qurtas.b2b.databinding.ListItemHomeBinding
 import com.qurtas.b2b.dataclass.HomeResponseDataClass
 
-class HomeAdapter(private val list: List<HomeResponseDataClass>) :
+class HomeAdapter() :
     RecyclerView.Adapter<HomeAdapter.HomeViewHolder>() {
 
     inner class HomeViewHolder(val binding: ListItemHomeBinding) :
@@ -19,14 +19,14 @@ class HomeAdapter(private val list: List<HomeResponseDataClass>) :
     }
 
     override fun getItemCount(): Int {
-        return list.size
+        return 10
     }
 
     override fun onBindViewHolder(holder: HomeViewHolder, position: Int) {
-        val item = list[position]
+      /*  val item = list[position]
         holder.binding.apply {
             tvItemName.text = item.itemName
             tvItemDiscount.setText("${item.itemDiscount}% OFF")
-        }
+        }*/
     }
 }

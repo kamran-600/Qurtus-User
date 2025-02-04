@@ -46,7 +46,6 @@ class LoginFragment : Fragment() {
 
     private var backPressedTime: Long = 0
     private val backPressInterval = 2000
-
     private val callback = object : OnBackPressedCallback(true) {
         override fun handleOnBackPressed() {
             val currentTime = System.currentTimeMillis()
@@ -79,14 +78,8 @@ class LoginFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-
-
-
         binding.apply {
-
             etEnterMobileNumber.filters = arrayOf(spaceInputFilter, LengthFilter(10))
-
             observeLoginResponse()
             tvRegisterUser.setOnClickListener {
                 replaceFragment(RegisterUserFragment())
@@ -130,6 +123,8 @@ class LoginFragment : Fragment() {
         loginViewModel.loginResponse.observe(viewLifecycleOwner) {
             when (it) {
                 is ApiResult.Success -> {
+                    sharedPreference.profileStatus = it.data.data.is_user_verified
+
                     showToast(it.data.message)
                     Prefs.putString(QurtasConstants.ID, it.data.data.id.toString())
                     val verifyOtpFragment = VerifyOtpFragment()
@@ -138,6 +133,7 @@ class LoginFragment : Fragment() {
                     bundle.putString(QurtasConstants.COUNTRY_CODE, countryCode)
                     bundle.putString(QurtasConstants.MOBILE_NUMBER, mobileNumber)
                     verifyOtpFragment.arguments = bundle
+                    
                     replaceFragment(verifyOtpFragment)
                     showLoading(false)
                 }
