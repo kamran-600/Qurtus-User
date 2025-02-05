@@ -24,4 +24,8 @@ object QurtasConstants {
 
 
     const val allCategory = "$API/user/allCategory"
+    const val allsubCategory = "$API/user/allsubCategory"
+    const val addMoneywallet = "$API/user/addMoneywallet"
+    const val addMoneyCompletePayment = "$API/user/addMoneycompletePayment"
+    const val walletTransaction = "$API/user/WalletTransaction"
 }

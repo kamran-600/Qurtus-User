@@ -73,6 +73,7 @@
         android:background="@drawable/rounded_border_black"
         android:fontFamily="@font/outfit_regular"
         android:hint="Enter amount"
+        android:inputType="number"
         android:paddingHorizontal="15dp"
         android:paddingVertical="16dp"
         android:textSize="14sp"

@@ -34,6 +34,7 @@ import com.qurtas.b2b.fragments.login.LoginFragment
 import com.qurtas.b2b.fragments.signup.RegisterUserFragment
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.QurtasConstants
+import com.qurtas.b2b.utils.SharedPreference
 import com.qurtas.b2b.utils.Utils
 import com.qurtas.b2b.utils.moveToPreviousPage
 import com.qurtas.b2b.utils.showToast
@@ -133,12 +134,14 @@ class VerifyOtpFragment : Fragment() {
             when (it) {
                 is ApiResult.Success -> {
                     Prefs.putString(QurtasConstants.ACCESS_TOKEN, it.data.data.access_token)
+                    SharedPreference.get(requireContext()).accessToken = it.data.data.access_token
                     showLoading(false)
                     when (key) {
                         "login" -> {
                             startActivity(Intent(requireContext(), MainActivity::class.java))
                             requireActivity().finish()
                         }
+
                         "signup" -> openSuccessDialog()
                         else -> {}
                     }

@@ -70,6 +70,11 @@ class SharedPreference(context: Context) {
         set(value) = preference.set("selectedLanguage", value)
 
 
+    var accessToken: String?
+        get() = preference["accessToken", ""]
+        set(value) = preference.set("accessToken", value)
+
+
     fun removePreferences() {
         editor.clear().apply()
     }

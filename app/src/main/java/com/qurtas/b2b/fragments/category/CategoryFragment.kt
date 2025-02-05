@@ -7,9 +7,9 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.qurtas.b2b.adapter.CategoryAdapter
-import com.qurtas.b2b.adapter.CategoryItemAdapter
+import com.qurtas.b2b.adapter.SubCategoryItemAdapter
 import com.qurtas.b2b.databinding.FragmentCategoryBinding
-import com.qurtas.b2b.ui.wallet.CategorySubCategoryViewModel
+import com.qurtas.b2b.dataclass.SubCategoryRequest
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.QurtasConstants
@@ -37,11 +37,6 @@ class CategoryFragment : Fragment() {
         initControll()
         observer()
 
-
-
-
-        binding.rvCategoryItems.adapter = CategoryItemAdapter()
-
     }
 
     private fun initView() {
@@ -54,12 +49,49 @@ class CategoryFragment : Fragment() {
     private fun initControll() {}
 
     private fun observer() {
+
         viewModel.allCategoryListResponse.observe(viewLifecycleOwner) {
             ProgressDialogUtils.getInstance().hideProgress()
 
             when (it) {
                 is ApiResult.Success -> {
-                    binding.rvCategory.adapter = CategoryAdapter(it.data.data)
+                    val categoryList = it.data.data
+
+                    if (categoryList.isNotEmpty()) {
+                        val adapter = CategoryAdapter(categoryList) { id ->
+                            viewModel.getSubCategoryList(
+                                QurtasConstants.ACCESS_TOKEN,
+                                request = SubCategoryRequest(category_id = id.toString())
+                            )
+                        }
+
+                        binding.rvCategory.adapter = adapter
+                        adapter.selectFirstItem()
+                    }
+                }
+
+                is ApiResult.APIError -> {
+                    showToast(it.string)
+                }
+
+                is ApiResult.Error -> {
+                    showToast(it.exception.message.toString())
+                }
+
+                is ApiResult.Loading -> {
+                    ProgressDialogUtils.getInstance().showProgress(requireContext(), false)
+                }
+            }
+        }
+
+
+
+
+        viewModel.allSubCategoryListResponse.observe(viewLifecycleOwner) {
+            ProgressDialogUtils.getInstance().hideProgress()
+            when (it) {
+                is ApiResult.Success -> {
+                    binding.rvCategoryItems.adapter = SubCategoryItemAdapter(it.data.data)
                 }
 
                 is ApiResult.APIError -> {

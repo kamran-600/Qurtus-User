@@ -11,18 +11,21 @@
         android:id="@+id/ll_top"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@drawable/item_selector"
         android:padding="1dp"
-        android:background="@drawable/rounded_border_black"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <ImageView
+        <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/ivCategory"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_60sdp"
             android:contentDescription="@string/app_name"
-            android:scaleType="fitXY" />
+            android:padding="1dp"
+            android:scaleType="fitXY"
+            android:src="@mipmap/ic_launcher_foreground"
+            app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Small" />
 
     </LinearLayout>
 
@@ -31,6 +34,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="center"
+        android:text="Name"
         android:textColor="@color/black"
         app:layout_constraintEnd_toEndOf="@id/ll_top"
         app:layout_constraintStart_toStartOf="@id/ll_top"

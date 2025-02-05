@@ -1,5 +1,8 @@
 package com.qurtas.b2b.utils
 
+import com.qurtas.b2b.dataclass.AddMoneyCompletePaymentRequest
+import com.qurtas.b2b.dataclass.AddMoneyCompletePaymentResponse
+import com.qurtas.b2b.dataclass.AddMoneyWalletRequest
 import com.qurtas.b2b.dataclass.CategoryResponse
 import com.qurtas.b2b.dataclass.LoginRequest
 import com.qurtas.b2b.dataclass.LoginResponseDataClass
@@ -9,9 +12,13 @@ import com.qurtas.b2b.dataclass.RegisterUserResponseDataClass
 import com.qurtas.b2b.dataclass.ResendOtpResponseDataClass
 import com.qurtas.b2b.dataclass.SocialSignUpRequest
 import com.qurtas.b2b.dataclass.SocialSignUpResponseDataClass
+import com.qurtas.b2b.dataclass.SubCategoryRequest
+import com.qurtas.b2b.dataclass.SubCategoryResponse
 import com.qurtas.b2b.dataclass.UploadImageResponseDataClass
 import com.qurtas.b2b.dataclass.VerifyOtpRequest
 import com.qurtas.b2b.dataclass.VerifyOtpResponseDataClass
+import com.qurtas.b2b.dataclass.AddMoneyWalletResponse
+import com.qurtas.b2b.dataclass.WalletTransactionResponse
 import okhttp3.MultipartBody
 import retrofit2.Response
 import retrofit2.http.Body
@@ -64,4 +71,30 @@ interface ApiService {
     suspend fun allCategory(
         @Header("Authorization") token: String
     ): Response<CategoryResponse>
+
+    @POST(QurtasConstants.allsubCategory)
+    suspend fun allSubCategory(
+        @Header("Authorization") token: String,
+        @Body subCategoryRequest: SubCategoryRequest
+    ): Response<SubCategoryResponse>
+
+
+    @POST(QurtasConstants.addMoneywallet)
+    suspend fun addMoneywallet(
+        @Header("Authorization") token: String,
+        @Body addMoneyWalletRequest: AddMoneyWalletRequest
+    ): Response<AddMoneyWalletResponse>
+
+
+    @POST(QurtasConstants.addMoneyCompletePayment)
+    suspend fun addMoneyCompletePayment(
+        @Header("Authorization") token: String,
+        @Body addMoneyCompletePaymentRequest: AddMoneyCompletePaymentRequest
+    ): Response<AddMoneyCompletePaymentResponse>
+
+
+    @POST(QurtasConstants.walletTransaction)
+    suspend fun walletTransaction(
+        @Header("Authorization") token: String,
+    ): Response<WalletTransactionResponse>
 }

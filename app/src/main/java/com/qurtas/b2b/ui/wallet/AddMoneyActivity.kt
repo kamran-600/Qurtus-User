@@ -1,16 +1,30 @@
 package com.qurtas.b2b.ui.wallet
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.qurtas.b2b.R
 import com.qurtas.b2b.databinding.ActivityAddMoneyBinding
+import com.qurtas.b2b.dataclass.AddMoneyCompletePaymentRequest
+import com.qurtas.b2b.dataclass.AddMoneyWalletRequest
+import com.qurtas.b2b.utils.ApiResult
+import com.qurtas.b2b.utils.ProgressDialogUtils
+import com.qurtas.b2b.utils.QurtasConstants
+import com.qurtas.b2b.utils.SharedPreference
+import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.statusBarTransparent
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class AddMoneyActivity : AppCompatActivity() {
     private lateinit var binding: ActivityAddMoneyBinding
+    private val viewModel: WalletViewModel by viewModels()
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityAddMoneyBinding.inflate(layoutInflater)
@@ -22,8 +36,12 @@ class AddMoneyActivity : AppCompatActivity() {
 
     }
 
-    private fun initView() {}
+    private fun initView() {
+        binding.tvWalletBalance.text = SharedPreference.get(this).amount + " د.ع"
+    }
+
     private fun initControll() {
+
         binding.apply {
 
             backBtn.setOnClickListener {
@@ -40,9 +58,83 @@ class AddMoneyActivity : AppCompatActivity() {
             }
         }
 
+        binding.proceedBtn.setOnClickListener {
+            if (binding.etAddMoney.text.toString().isNotEmpty()) {
+                viewModel.addMoneyWallet(
+                    "Bearer " + SharedPreference.get(this).accessToken.toString(),
+                    request = AddMoneyWalletRequest(amount = binding.etAddMoney.text.toString())
+                )
+            } else {
+                showToast(getString(R.string.please_enter_amount))
+            }
+        }
+
     }
 
-    private fun observe() {}
+    private fun observe() {
+
+        viewModel.addMoneyWalletResponse.observe(this) {
+            ProgressDialogUtils.getInstance().hideProgress()
+            when (it) {
+                is ApiResult.Success -> {
+                    viewModel.addMoneyCompletePayment(
+                        "Bearer " + SharedPreference.get(this).accessToken,
+                        request = AddMoneyCompletePaymentRequest(
+                            online_transactionid = "3456788765345xfgcfc",
+                            payment_method = "card",
+                            status = "1",
+                            transactionid = it.data.data.transactionid
+                        ),
+                    )
+                    binding.etAddMoney.text!!.clear()
+                    binding.tvWalletBalance.text =
+                        (SharedPreference.get(this).amount!!.toInt() + (it.data.data.credit).toInt()).toString() + " د.ع "
+
+//                    showToast(it.data.message)
+//                    finish()
+                }
+
+                is ApiResult.APIError -> {
+                    showToast(it.string)
+                }
+
+                is ApiResult.Error -> {
+                    showToast(it.exception.message.toString())
+                }
+
+                is ApiResult.Loading -> {
+                    ProgressDialogUtils.getInstance().showProgress(this, false)
+                }
+            }
+        }
+
+        viewModel.addMoneyCompletePaymentResponse.observe(this) {
+            ProgressDialogUtils.getInstance().hideProgress()
+            when (it) {
+                is ApiResult.Success -> {
+                    showToast(it.data.message)
+                }
+
+                is ApiResult.APIError -> {
+                    showToast(it.string)
+                    Log.d("TAG", "addMoneyCompletePaymentResponse1: ${it.string}")
+                }
+
+                is ApiResult.Error -> {
+                    showToast(it.exception.message.toString())
+                    Log.d(
+                        "TAG",
+                        "addMoneyCompletePaymentResponse2: ${it.exception.message.toString()}"
+                    )
+                }
+
+                is ApiResult.Loading -> {
+                    ProgressDialogUtils.getInstance().showProgress(this, false)
+                }
+            }
+        }
+
+    }
 
 
 }

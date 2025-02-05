@@ -1,5 +1,9 @@
 package com.qurtas.b2b.authRepo
 
+import com.qurtas.b2b.dataclass.AddMoneyCompletePaymentRequest
+import com.qurtas.b2b.dataclass.AddMoneyCompletePaymentResponse
+import com.qurtas.b2b.dataclass.AddMoneyWalletRequest
+import com.qurtas.b2b.dataclass.AddMoneyWalletResponse
 import com.qurtas.b2b.dataclass.CategoryResponse
 import com.qurtas.b2b.dataclass.LoginRequest
 import com.qurtas.b2b.dataclass.LoginResponseDataClass
@@ -9,9 +13,12 @@ import com.qurtas.b2b.dataclass.RegisterUserResponseDataClass
 import com.qurtas.b2b.dataclass.ResendOtpResponseDataClass
 import com.qurtas.b2b.dataclass.SocialSignUpRequest
 import com.qurtas.b2b.dataclass.SocialSignUpResponseDataClass
+import com.qurtas.b2b.dataclass.SubCategoryRequest
+import com.qurtas.b2b.dataclass.SubCategoryResponse
 import com.qurtas.b2b.dataclass.UploadImageResponseDataClass
 import com.qurtas.b2b.dataclass.VerifyOtpRequest
 import com.qurtas.b2b.dataclass.VerifyOtpResponseDataClass
+import com.qurtas.b2b.dataclass.WalletTransactionResponse
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ApiService
 import com.qurtas.b2b.utils.NetworkConnectionInterceptor
@@ -97,4 +104,43 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
             service.allCategory(accessToken)
         }, "")
     }
+
+
+    suspend fun getSubCategoryList(
+        accessToken: String,
+        request: SubCategoryRequest
+    ): ApiResult<SubCategoryResponse> {
+        return safeApiCall({
+            service.allSubCategory(accessToken, request)
+        }, "")
+    }
+
+
+    suspend fun addMoneyWallet(
+        accessToken: String,
+        request: AddMoneyWalletRequest
+    ): ApiResult<AddMoneyWalletResponse> {
+        return safeApiCall({
+            service.addMoneywallet(accessToken, request)
+        }, "")
+    }
+
+
+    suspend fun addMoneyCompletePayment(
+        accessToken: String,
+        request: AddMoneyCompletePaymentRequest
+    ): ApiResult<AddMoneyCompletePaymentResponse> {
+        return safeApiCall({
+            service.addMoneyCompletePayment(accessToken, request)
+        }, "")
+    }
+
+
+    suspend fun walletTransaction(accessToken: String): ApiResult<WalletTransactionResponse> {
+        return safeApiCall({
+            service.walletTransaction(accessToken)
+        }, "")
+    }
+
+
 }
