@@ -4,6 +4,7 @@ import android.os.Build
 import android.view.ViewGroup
 import androidx.annotation.RequiresApi
 import androidx.recyclerview.widget.RecyclerView
+import com.qurtas.b2b.R
 import com.qurtas.b2b.databinding.WalletHistoryItemBinding
 import com.qurtas.b2b.dataclass.WalletTransactionResponse
 import java.time.OffsetDateTime
@@ -32,9 +33,21 @@ class WalletHistoryAdapter(private val transactionsList: List<WalletTransactionR
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val transactionItem = transactionsList[position]
         holder.binding.apply {
+            if (transactionItem.credit != "0") {
+                tvDebit.text = "CREDIT"
+                tvDebit.setTextColor(android.graphics.Color.parseColor("#11A709"))
+                tvDebit.setCompoundDrawablesWithIntrinsicBounds(R.drawable.credit_ic, 0, 0, 0)
+            } else if ((transactionItem.debit != "0")) {
+                tvDebit.text = "DEBIT"
+                tvDebit.setTextColor(android.graphics.Color.parseColor("#F93B29"))
+                tvDebit.setCompoundDrawablesWithIntrinsicBounds(R.drawable.debit_ic, 0, 0, 0)
+            }
+
+
+
             tvTransactionId.text = transactionItem.transactionid
             tvOrderId.text = transactionItem.online_transactionid
-            tvAmount.text = transactionItem.credit
+            tvAmount.text = transactionItem.credit + " د.ع"
             tvDateTime.text = formatDate(transactionItem.created_at)
         }
     }

@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import com.qurtas.b2b.adapter.WalletHistoryAdapter
 import com.qurtas.b2b.databinding.ActivityWalletBinding
 import com.qurtas.b2b.utils.ApiResult
@@ -34,6 +35,10 @@ class WalletActivity : AppCompatActivity() {
 
     private fun initView() {
 
+        if (sharedPreference.profileStatus == 1) {
+            binding.tvWalletBalance.isVisible = true
+        }
+
         //API Hit
         viewModel.walletTransaction("Bearer " + sharedPreference.accessToken.toString())
         binding.tvWalletBalance.text = SharedPreference.get(this).amount + " د.ع"
@@ -44,7 +49,6 @@ class WalletActivity : AppCompatActivity() {
     private fun initControll() {
 
         binding.apply {
-
             backBtn.setOnClickListener {
                 finish()
             }

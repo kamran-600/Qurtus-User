@@ -7,6 +7,7 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import com.qurtas.b2b.R
 import com.qurtas.b2b.databinding.ActivityAddMoneyBinding
 import com.qurtas.b2b.dataclass.AddMoneyCompletePaymentRequest
@@ -37,6 +38,11 @@ class AddMoneyActivity : AppCompatActivity() {
     }
 
     private fun initView() {
+
+        if (SharedPreference.get(this).profileStatus == 1) {
+            binding.tvWalletBalance.isVisible = true
+        }
+
         binding.tvWalletBalance.text = SharedPreference.get(this).amount + " د.ع"
     }
 

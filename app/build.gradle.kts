@@ -1,7 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.jetbrains.kotlin.android)
-    id("kotlin-kapt")
+//    id("kotlin-kapt")
+    kotlin("kapt")
     alias(libs.plugins.dagger.hilt)
 }
 
@@ -15,7 +16,6 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
-
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -65,8 +65,11 @@ dependencies {
     // retrofit
     implementation(libs.retrofit)
     implementation(libs.converter.gson)
+
     implementation(libs.hilt.android)
     kapt(libs.hilt.compiler)
+
+
     // lifecycle
     implementation(libs.lifecycle.extensions)
     implementation(libs.androidx.activity)
@@ -83,6 +86,10 @@ dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
 
-    implementation ("com.itextpdf:itext7-core:7.1.15")
-    implementation ("androidx.recyclerview:recyclerview:1.2.1")
+    implementation("com.itextpdf:itext7-core:7.1.15")
+    implementation("androidx.recyclerview:recyclerview:1.2.1")
+}
+
+kapt {
+    correctErrorTypes = true
 }

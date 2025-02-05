@@ -238,11 +238,13 @@ class VerifyOtpFragment : Fragment() {
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
         dialogBinding.tvMsg.isVisible = true
         dialog.show()
-        Handler(Looper.getMainLooper()).postDelayed({
-            dialog.dismiss()
-            requireActivity().supportFragmentManager.beginTransaction()
-                .replace(R.id.fragment_container, LoginFragment()).commit()
-        }, 3000)
+        dialogBinding.tvOk.setOnClickListener {
+            Handler(Looper.getMainLooper()).postDelayed({
+                dialog.dismiss()
+                requireActivity().supportFragmentManager.beginTransaction()
+                    .replace(R.id.fragment_container, LoginFragment()).commit()
+            }, 1000)
+        }
     }
 
 
