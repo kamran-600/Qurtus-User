@@ -74,6 +74,14 @@ class SharedPreference(context: Context) {
         get() = preference["accessToken", ""]
         set(value) = preference.set("accessToken", value)
 
+    var userName: String?
+        get() = preference["userName", ""]
+        set(value) = preference.set("userName", value)
+
+    var userProfile: String?
+        get() = preference["userProfile", ""]
+        set(value) = preference.set("userProfile", value)
+
 
     fun removePreferences() {
         editor.clear().apply()

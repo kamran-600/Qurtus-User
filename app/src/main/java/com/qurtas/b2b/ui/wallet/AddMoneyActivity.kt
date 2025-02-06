@@ -1,15 +1,20 @@
 package com.qurtas.b2b.ui.wallet
 
 import android.os.Bundle
+import android.os.Handler
 import android.util.Log
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.os.postDelayed
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.qurtas.b2b.R
 import com.qurtas.b2b.databinding.ActivityAddMoneyBinding
+import com.qurtas.b2b.databinding.DialogLayoutBinding
+import com.qurtas.b2b.databinding.DialogLocationPermissionBinding
 import com.qurtas.b2b.dataclass.AddMoneyCompletePaymentRequest
 import com.qurtas.b2b.dataclass.AddMoneyWalletRequest
 import com.qurtas.b2b.utils.ApiResult
@@ -39,9 +44,6 @@ class AddMoneyActivity : AppCompatActivity() {
 
     private fun initView() {
 
-        if (SharedPreference.get(this).profileStatus == 1) {
-            binding.tvWalletBalance.isVisible = true
-        }
 
         binding.tvWalletBalance.text = SharedPreference.get(this).amount + " د.ع"
     }
@@ -65,6 +67,10 @@ class AddMoneyActivity : AppCompatActivity() {
         }
 
         binding.proceedBtn.setOnClickListener {
+            if (binding.etAddMoney.text.toString() == "0") {
+                showToast("Please enter amount")
+                return@setOnClickListener
+            }
             if (binding.etAddMoney.text.toString().isNotEmpty()) {
                 viewModel.addMoneyWallet(
                     "Bearer " + SharedPreference.get(this).accessToken.toString(),
@@ -95,7 +101,7 @@ class AddMoneyActivity : AppCompatActivity() {
                     binding.etAddMoney.text!!.clear()
                     binding.tvWalletBalance.text =
                         (SharedPreference.get(this).amount!!.toInt() + (it.data.data.credit).toInt()).toString() + " د.ع "
-
+                    openDialog()
 //                    showToast(it.data.message)
 //                    finish()
                 }
@@ -142,5 +148,16 @@ class AddMoneyActivity : AppCompatActivity() {
 
     }
 
+    private fun openDialog() {
+        val dialogBinding = DialogLayoutBinding.inflate(layoutInflater)
+        val dialog = MaterialAlertDialogBuilder(this)
+        dialog.setView(dialogBinding.root)
+        dialog.setCancelable(false)
+        dialog.show()
+        Handler(mainLooper).postDelayed({
+            dialog.create().dismiss()
+            finish()
+        }, 1500)
+    }
 
 }

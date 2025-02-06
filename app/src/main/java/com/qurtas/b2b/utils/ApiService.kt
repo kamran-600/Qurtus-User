@@ -66,6 +66,9 @@ interface ApiService {
     ): Response<LogoutResponseDataClass>
 
 
+
+
+
     //m2
     @POST(QurtasConstants.allCategory)
     suspend fun allCategory(

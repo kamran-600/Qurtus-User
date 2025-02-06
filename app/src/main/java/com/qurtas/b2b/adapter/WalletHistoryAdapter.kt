@@ -8,7 +8,9 @@ import com.qurtas.b2b.R
 import com.qurtas.b2b.databinding.WalletHistoryItemBinding
 import com.qurtas.b2b.dataclass.WalletTransactionResponse
 import java.time.OffsetDateTime
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 class WalletHistoryAdapter(private val transactionsList: List<WalletTransactionResponse.Data.AllTransaction>) :
     RecyclerView.Adapter<WalletHistoryAdapter.ViewHolder>() {
@@ -54,9 +56,10 @@ class WalletHistoryAdapter(private val transactionsList: List<WalletTransactionR
 
     @RequiresApi(Build.VERSION_CODES.O)
     fun formatDate(dateStr: String): String {
-        val dateTime = OffsetDateTime.parse(dateStr).toLocalDateTime()
-        val formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, hh:mm a")
-        return dateTime.format(formatter)
+        val dateTime = OffsetDateTime.parse(dateStr)
+        val localDateTime = dateTime.atZoneSameInstant(ZoneId.systemDefault()).toLocalDateTime()
+        val formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, hh:mm a", Locale.ENGLISH)
+        return localDateTime.format(formatter)
     }
 
 }

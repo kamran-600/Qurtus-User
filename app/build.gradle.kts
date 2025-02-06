@@ -54,6 +54,8 @@ dependencies {
     implementation(libs.androidx.fragment.ktx)
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.googleid)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -88,6 +90,13 @@ dependencies {
 
     implementation("com.itextpdf:itext7-core:7.1.15")
     implementation("androidx.recyclerview:recyclerview:1.2.1")
+
+
+    implementation("androidx.credentials:credentials:1.5.0-rc01")
+
+    // optional - needed for credentials support from play services, for devices running
+    // Android 13 and below.
+    implementation("androidx.credentials:credentials-play-services-auth:1.5.0-rc01")
 }
 
 kapt {

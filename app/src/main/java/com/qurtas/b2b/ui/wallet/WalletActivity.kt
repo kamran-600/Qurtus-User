@@ -35,9 +35,6 @@ class WalletActivity : AppCompatActivity() {
 
     private fun initView() {
 
-        if (sharedPreference.profileStatus == 1) {
-            binding.tvWalletBalance.isVisible = true
-        }
 
         //API Hit
         viewModel.walletTransaction("Bearer " + sharedPreference.accessToken.toString())

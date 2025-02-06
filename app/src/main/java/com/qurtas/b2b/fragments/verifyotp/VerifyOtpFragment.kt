@@ -50,7 +50,6 @@ class VerifyOtpFragment : Fragment() {
     private var key: String? = null
     private var timer: CountDownTimer? = null
 
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {

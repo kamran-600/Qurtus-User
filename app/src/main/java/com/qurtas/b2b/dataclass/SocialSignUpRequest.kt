@@ -1,11 +1,21 @@
 package com.qurtas.b2b.dataclass
 
+import com.google.gson.annotations.SerializedName
+
+
 data class SocialSignUpRequest(
-    val device_token: String,
-    val device_type: String,
-    val email: String,
-    val name: String,
-    val profile_image: String,
-    val socialType: String,
-    val unique_id: String
+    @SerializedName("device_token")
+    val deviceToken: String?,
+    @SerializedName("device_type")
+    val deviceType: String?,
+    @SerializedName("email")
+    val email: String?,
+    @SerializedName("name")
+    val name: String?,
+    @SerializedName("profile_image")
+    val profileImage: String?,
+    @SerializedName("socialType")
+    val socialType: Int?,
+    @SerializedName("unique_id")
+    val uniqueId: String?
 )

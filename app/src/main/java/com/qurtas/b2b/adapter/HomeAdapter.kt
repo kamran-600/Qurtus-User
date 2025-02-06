@@ -1,13 +1,15 @@
 package com.qurtas.b2b.adapter
 
+import android.content.SharedPreferences
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.qurtas.b2b.databinding.ListItemHomeBinding
 import com.qurtas.b2b.dataclass.HomeResponseDataClass
+import com.qurtas.b2b.utils.SharedPreference
 
-class HomeAdapter() :
-    RecyclerView.Adapter<HomeAdapter.HomeViewHolder>() {
+class HomeAdapter() : RecyclerView.Adapter<HomeAdapter.HomeViewHolder>() {
 
     inner class HomeViewHolder(val binding: ListItemHomeBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -23,10 +25,16 @@ class HomeAdapter() :
     }
 
     override fun onBindViewHolder(holder: HomeViewHolder, position: Int) {
-      /*  val item = list[position]
         holder.binding.apply {
-            tvItemName.text = item.itemName
-            tvItemDiscount.setText("${item.itemDiscount}% OFF")
-        }*/
+
+            if (SharedPreference.get(root.context).profileStatus == 1) {
+                tvPrice.isVisible = true
+                tvPriceStrikethrough.isVisible = true
+            } else {
+                tvPrice.isVisible = false
+                tvPriceStrikethrough.isVisible = false
+            }
+
+        }
     }
 }

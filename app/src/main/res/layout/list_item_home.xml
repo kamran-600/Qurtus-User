@@ -2,80 +2,176 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="@dimen/_145sdp"
-    android:layout_height="@dimen/_175sdp"
-    android:layout_margin="@dimen/_5sdp"
-    android:background="@drawable/rounded_border_black_"
-    android:backgroundTint="@color/gray_"
-    android:fillViewport="true"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
     tools:context=".fragments.home.HomeFragment">
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/constraintLayout2"
-        android:layout_width="@dimen/_75sdp"
-        android:layout_height="@dimen/_30sdp"
-        android:background="@drawable/rounded_corner_bottom_left_orange"
+        android:id="@+id/clItem"
+        android:layout_width="match_parent"
+        android:layout_height="185dp"
+        android:layout_margin="@dimen/_5sdp"
+        android:background="@drawable/rounded_border_black_"
+        android:fillViewport="true"
+        android:padding="1dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/constraintLayout2"
+            android:layout_width="@dimen/_75sdp"
+            android:layout_height="@dimen/_30sdp"
+            android:background="@drawable/rounded_corner_bottom_left_orange"
+            android:elevation="1dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/tv_item_discount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:elevation="1dp"
+                android:fontFamily="@font/outfit_semi_bold"
+                android:text="50% OFF"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_12ssp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/iv_item_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/img"
+            android:contentDescription="@string/app_name"
+            app:layout_constraintBottom_toTopOf="@+id/cl_left_bottom"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/constraintLayout2"
+            app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Medium" />
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cl_left_bottom"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_30sdp"
+            android:background="@drawable/rounded_corner_bottom_left_right"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <TextView
+                android:id="@+id/tv_item_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/outfit_medium"
+                android:text="@string/_5_units_left_hurry"
+                android:textColor="@color/project_color"
+                android:textSize="@dimen/_11ssp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
         <TextView
-            android:id="@+id/tv_item_discount"
-            android:layout_width="wrap_content"
+            android:id="@+id/tv_rating"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/outfit_semi_bold"
-            android:textColor="@color/white"
+            android:layout_marginEnd="10dp"
+            android:drawablePadding="@dimen/_2sdp"
+            android:fontFamily="@font/outfit_medium"
+            android:gravity="center_vertical"
+            android:text="4.5"
+            android:textColor="@color/black"
             android:textSize="@dimen/_12ssp"
-            app:layout_constraintBottom_toBottomOf="parent"
+            app:drawableStartCompat="@drawable/rating_star"
+            app:layout_constraintBottom_toBottomOf="@+id/constraintLayout2"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="@+id/constraintLayout2" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <ImageView
-        android:id="@+id/iv_item_image"
-        android:layout_width="@dimen/_100sdp"
-        android:layout_height="@dimen/_90sdp"
-        android:layout_marginVertical="@dimen/_10sdp"
-        android:background="@drawable/ic_launcher_background"
-        android:contentDescription="@string/app_name"
-        app:layout_constraintBottom_toTopOf="@+id/cl_left_bottom"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/constraintLayout2" />
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/cl_left_bottom"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/_30sdp"
-        android:background="@drawable/rounded_corner_bottom_left_right"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
-
-        <TextView
-            android:id="@+id/tv_item_name"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textColor="@color/project_color"
-            android:textSize="@dimen/_11ssp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <TextView
-        android:id="@+id/tv_rating"
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:drawablePadding="@dimen/_2sdp"
-        android:textSize="@dimen/_12ssp"
-        app:drawableStartCompat="@drawable/baseline_star_24"
-        app:layout_constraintBottom_toBottomOf="@+id/constraintLayout2"
+        android:layout_marginStart="2dp"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/outfit_medium"
+        android:text="Documents Folder"
+        android:textColor="@color/black"
+        android:textSize="14sp"
+        app:layout_constraintStart_toStartOf="@id/clItem"
+        app:layout_constraintTop_toBottomOf="@id/clItem" />
+
+    <ImageView
+        android:id="@+id/ivAddFavorite"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="10dp"
+        android:src="@drawable/heart"
+        app:layout_constraintBottom_toBottomOf="@+id/tvName"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/constraintLayout2"
-        app:layout_constraintTop_toTopOf="@+id/constraintLayout2" />
+        app:layout_constraintTop_toTopOf="@id/tvName" />
+
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvPrice"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/outfit_semi_bold"
+        android:gravity="end"
+        android:text="800د.ع"
+        android:textColor="@color/black"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toStartOf="@id/tvPriceStrikethrough"
+        app:layout_constraintStart_toStartOf="@id/tvName"
+        app:layout_constraintTop_toBottomOf="@id/tvName" />
+
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvPriceStrikethrough"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:fontFamily="@font/outfit_regular"
+        android:gravity="end"
+        android:text="800د.ع"
+        android:textColor="#9A000000"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toBottomOf="@+id/tvPrice"
+        app:layout_constraintStart_toEndOf="@id/tvPrice"
+        app:layout_constraintTop_toTopOf="@id/tvPrice" />
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0.7dp"
+        android:background="#9A000000"
+        app:layout_constraintBottom_toBottomOf="@id/tvPriceStrikethrough"
+        app:layout_constraintEnd_toEndOf="@id/tvPriceStrikethrough"
+        app:layout_constraintStart_toStartOf="@id/tvPriceStrikethrough"
+        app:layout_constraintTop_toTopOf="@id/tvPriceStrikethrough" />
+
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvPricddsej"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="10dp"
+        android:fontFamily="@font/outfit_medium"
+        android:text="Sold 120"
+        android:textColor="#CC000000"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/ivAddFavorite" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

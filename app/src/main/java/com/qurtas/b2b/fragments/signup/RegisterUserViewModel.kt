@@ -32,10 +32,7 @@ class RegisterUserViewModel @Inject constructor(private val authRepository: Auth
     val uploadDocumentsResponse: LiveData<ApiResult<UploadImageResponseDataClass>> =
         _uploadDocumentsResponse
 
-    private val _socialSignupResponse: MutableLiveData<ApiResult<SocialSignUpResponseDataClass>> =
-        MutableLiveData()
-    val socialSignupResponse: LiveData<ApiResult<SocialSignUpResponseDataClass>> =
-        _socialSignupResponse
+
 
     fun uploadFileToDb(filePaths: String) {
         val fileParts = FileUtils.createFileParts(filePaths)
@@ -59,6 +56,12 @@ class RegisterUserViewModel @Inject constructor(private val authRepository: Auth
             _registerUserResponse.postValue(response)
         }
     }
+
+
+    private val _socialSignupResponse: MutableLiveData<ApiResult<SocialSignUpResponseDataClass>> =
+        MutableLiveData()
+    val socialSignupResponse: LiveData<ApiResult<SocialSignUpResponseDataClass>> =
+        _socialSignupResponse
 
     fun socialSignUp(socialSignUpRequest: SocialSignUpRequest) {
         viewModelScope.launch(Dispatchers.IO) {

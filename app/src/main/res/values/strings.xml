@@ -1,9 +1,8 @@
 <resources>
     <string name="app_name">QURTAS</string>
 
-    <string name="facebook_client_token">eee05d3743792294cd146eb4f13b7fe5</string>
-    <string name="facebook_app_id">868349572120664</string>
 
+    <string name="web_client_id" translatable="false">997140433100-i17670m6mgs7bfsa5kqgkcu4g2rkf72c.apps.googleusercontent.com</string>
     <string name="select_language">Select Language</string>
     <string name="select_and_confirm_to_experience_the_app_in_your_preferred_language">Select and confirm to experience the App in your\npreferred language</string>
     <string name="text_continue">Continue</string>
@@ -104,4 +103,7 @@
     <string name="home">home</string>
     <string name="my_profile">my profile</string>
     <string name="please_enter_amount">Please enter amount</string>
+    <string name="refunds">Refunds</string>
+    <string name="_5_units_left_hurry">5 units left Hurry!</string>
+    <string name="ahmed_farhan">Ahmed Farhan</string>
 </resources>

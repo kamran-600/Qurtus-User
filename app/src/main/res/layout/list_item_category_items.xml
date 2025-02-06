@@ -16,14 +16,15 @@
 
     <TextView
         android:id="@+id/itemName"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginVertical="@dimen/_5sdp"
+        android:gravity="center"
         android:text="Winter Wear"
-        android:textColor="@color/heading_color"
-        android:textSize="@dimen/_11ssp"
-        app:layout_constraintEnd_toEndOf="@id/itemImg"
-        app:layout_constraintStart_toStartOf="@id/itemImg"
+        android:textColor="#80000000"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/itemImg" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

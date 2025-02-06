@@ -3,6 +3,7 @@ package com.qurtas.b2b.adapter
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.qurtas.b2b.R
 import com.qurtas.b2b.databinding.ListItemMyProfileBinding
@@ -35,6 +36,9 @@ class MyProfileAdapter(
             }
             if (item.itemName == context.getString(R.string.logout)) {
                 tvItemName.setTextColor(context.resources.getColor(R.color.red))
+            }
+            if (item.itemName == context.getString(R.string.terms_conditions)) {
+                tvStaticContent.isVisible = true
             }
         }
     }

@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import com.bumptech.glide.Glide
 import com.qurtas.b2b.R
 import com.qurtas.b2b.activity.LoginActivity
 import com.qurtas.b2b.adapter.MyProfileAdapter
@@ -40,9 +41,16 @@ class MyProfileFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         sharedPreference = SharedPreference.get(requireContext())
-        binding.apply {
-            observeLogoutResponse()
-        }
+
+        observeLogoutResponse()
+        initView()
+        initControl()
+
+
+    }
+
+
+    private fun initView() {
 
         val profileItems = listOf(
             MyProfileItemDataClass(
@@ -50,6 +58,9 @@ class MyProfileFragment : Fragment() {
             ),
             MyProfileItemDataClass(
                 getString(R.string.my_credits), resources.getDrawable(R.drawable.my_credits)
+            ),
+            MyProfileItemDataClass(
+                getString(R.string.refunds), resources.getDrawable(R.drawable.money)
             ),
             MyProfileItemDataClass(
                 getString(R.string.terms_conditions),
@@ -81,6 +92,7 @@ class MyProfileFragment : Fragment() {
 
                 getString(R.string.logout) -> {
                     sharedPreference.isLongedIn = "0"
+                    sharedPreference.accessToken = ""
                     val intent = Intent(requireContext(), LoginActivity::class.java)
                     intent.putExtra("fromHome", "fromHome")
                     startActivity(intent)
@@ -91,11 +103,14 @@ class MyProfileFragment : Fragment() {
             }
         }
         binding.rvItems.adapter = myProfileAdapter
+
+
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        _binding = null
+    private fun initControl() {
+        binding.tvUsername.text = sharedPreference.userName ?: "User Name"
+        Glide.with(requireContext()).load(sharedPreference.userProfile)
+            .placeholder(R.drawable.profile).into(binding.ivUserImage)
     }
 
     private fun observeLogoutResponse() {
@@ -118,5 +133,11 @@ class MyProfileFragment : Fragment() {
                 }
             }
         }
+    }
+
+
+    override fun onDestroy() {
+        super.onDestroy()
+        _binding = null
     }
 }

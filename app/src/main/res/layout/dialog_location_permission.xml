@@ -7,6 +7,7 @@
     app:contentPaddingBottom="25dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
+
         android:layout_width="300dp"
         android:layout_height="match_parent">
 
