@@ -30,9 +30,8 @@ class HomeAdapter() : RecyclerView.Adapter<HomeAdapter.HomeViewHolder>() {
             if (SharedPreference.get(root.context).profileStatus == 1) {
                 tvPrice.isVisible = true
                 tvPriceStrikethrough.isVisible = true
-            } else {
-                tvPrice.isVisible = false
-                tvPriceStrikethrough.isVisible = false
+                tvPriceStrikethrough.isVisible = true
+                tvSold.isVisible = true
             }
 
         }

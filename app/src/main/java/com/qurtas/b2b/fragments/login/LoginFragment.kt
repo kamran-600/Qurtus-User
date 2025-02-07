@@ -124,7 +124,8 @@ class LoginFragment : Fragment() {
             when (it) {
                 is ApiResult.Success -> {
                     sharedPreference.profileStatus = it.data.data.is_user_verified
-
+                    sharedPreference.userName = it.data.data.name
+                    sharedPreference.userProfile = it.data.data.profile_image
                     showToast(it.data.message)
                     Prefs.putString(QurtasConstants.ID, it.data.data.id.toString())
                     val verifyOtpFragment = VerifyOtpFragment()
@@ -133,7 +134,7 @@ class LoginFragment : Fragment() {
                     bundle.putString(QurtasConstants.COUNTRY_CODE, countryCode)
                     bundle.putString(QurtasConstants.MOBILE_NUMBER, mobileNumber)
                     verifyOtpFragment.arguments = bundle
-                    
+
                     replaceFragment(verifyOtpFragment)
                     showLoading(false)
                 }

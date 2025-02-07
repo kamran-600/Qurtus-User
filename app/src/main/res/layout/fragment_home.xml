@@ -19,10 +19,10 @@
 
         <ImageView
             android:id="@+id/iv_logo"
-            android:layout_width="41dp"
+            android:layout_width="43dp"
             android:layout_height="41dp"
             android:layout_marginStart="@dimen/_20sdp"
-            android:layout_marginTop="@dimen/_30sdp"
+            android:layout_marginTop="45dp"
             android:background="@drawable/splash_logo_orange"
             android:contentDescription="@string/app_name"
             app:layout_constraintStart_toStartOf="parent"
@@ -31,7 +31,8 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_5sdp"
+            android:layout_marginStart="5dp"
+            android:layout_marginTop="5dp"
             android:fontFamily="@font/outfit_bold"
             android:text="@string/urtas"
             android:textColor="@color/white"
@@ -67,7 +68,7 @@
             android:id="@+id/tv_username"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
+            android:layout_marginTop="20dp"
             android:text="@string/hi_michael"
             android:textColor="@color/project_color"
             android:textSize="@dimen/_10ssp"
@@ -78,7 +79,6 @@
             android:id="@+id/tv_let_s_start_shopping"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_5sdp"
             android:text="@string/let_s_start_shopping"
             android:textColor="@color/white"
             android:textSize="@dimen/_13ssp"
@@ -184,7 +184,7 @@
     <androidx.appcompat.widget.AppCompatImageView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="5dp"
+        android:layout_marginEnd="2dp"
         android:layout_marginBottom="80dp"
         android:src="@drawable/robot"
         app:layout_constraintBottom_toBottomOf="parent"

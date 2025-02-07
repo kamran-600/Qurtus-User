@@ -13,6 +13,7 @@ import com.qurtas.b2b.dataclass.SubCategoryRequest
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.QurtasConstants
+import com.qurtas.b2b.utils.SharedPreference
 import com.qurtas.b2b.utils.showToast
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -58,11 +59,12 @@ class CategoryFragment : Fragment() {
                     val categoryList = it.data.data
 
                     if (categoryList.isNotEmpty()) {
-                        val adapter = CategoryAdapter(categoryList) { id ->
+                        val adapter = CategoryAdapter(categoryList) { id, name ->
                             viewModel.getSubCategoryList(
-                                QurtasConstants.ACCESS_TOKEN,
+                                SharedPreference.get(requireContext()).accessToken.toString(),
                                 request = SubCategoryRequest(category_id = id.toString())
                             )
+                            binding.tvCategoryName.text = name
                         }
 
                         binding.rvCategory.adapter = adapter

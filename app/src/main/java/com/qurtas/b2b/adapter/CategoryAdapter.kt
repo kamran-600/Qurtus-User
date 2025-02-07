@@ -11,7 +11,7 @@ import com.qurtas.b2b.utils.SharedPreference
 
 class CategoryAdapter(
     val categoryList: List<CategoryResponse.Data>,
-    val onItemClick: (Int) -> Unit
+    val onItemClick: (Int, String) -> Unit
 ) :
     RecyclerView.Adapter<CategoryAdapter.CategoryViewHolder>() {
 
@@ -51,16 +51,16 @@ class CategoryAdapter(
                 if (selectedPosition != position) {
                     selectedPosition = position
                     notifyDataSetChanged()
-                    onItemClick(item.id)
+                    onItemClick(item.id, item.name_en)
                 }
             }
+
         }
 
 
     }
 
     fun selectFirstItem() {
-        onItemClick(categoryList[selectedPosition].id)
-        notifyDataSetChanged()
+        onItemClick(categoryList[selectedPosition].id, categoryList[selectedPosition].name_en)
     }
 }
