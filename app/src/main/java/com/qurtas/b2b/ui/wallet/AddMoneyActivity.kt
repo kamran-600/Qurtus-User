@@ -14,7 +14,6 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.qurtas.b2b.R
 import com.qurtas.b2b.databinding.ActivityAddMoneyBinding
 import com.qurtas.b2b.databinding.DialogLayoutBinding
-import com.qurtas.b2b.databinding.DialogLocationPermissionBinding
 import com.qurtas.b2b.dataclass.AddMoneyCompletePaymentRequest
 import com.qurtas.b2b.dataclass.AddMoneyWalletRequest
 import com.qurtas.b2b.utils.ApiResult
@@ -101,7 +100,7 @@ class AddMoneyActivity : AppCompatActivity() {
                     binding.etAddMoney.text!!.clear()
                     binding.tvWalletBalance.text =
                         (SharedPreference.get(this).amount!!.toInt() + (it.data.data.credit).toInt()).toString() + " د.ع "
-                    openDialog()
+
 //                    showToast(it.data.message)
 //                    finish()
                 }
@@ -124,7 +123,8 @@ class AddMoneyActivity : AppCompatActivity() {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {
-                    showToast(it.data.message)
+                    openDialog()
+                    /*   showToast(it.data.message)*/
                 }
 
                 is ApiResult.APIError -> {
@@ -150,14 +150,17 @@ class AddMoneyActivity : AppCompatActivity() {
 
     private fun openDialog() {
         val dialogBinding = DialogLayoutBinding.inflate(layoutInflater)
-        val dialog = MaterialAlertDialogBuilder(this)
+        val dialog = MaterialAlertDialogBuilder(this).create()
         dialog.setView(dialogBinding.root)
         dialog.setCancelable(false)
         dialog.show()
-        Handler(mainLooper).postDelayed({
-            dialog.create().dismiss()
+        dialog.setOnDismissListener {
             finish()
+        }
+        Handler(mainLooper).postDelayed({
+            dialog.dismiss()
         }, 1500)
     }
+
 
 }

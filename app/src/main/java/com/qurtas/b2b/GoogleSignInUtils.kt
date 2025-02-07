@@ -26,7 +26,6 @@ class GoogleSignInUtils {
             login: (googleIdTokenCredential: GoogleIdTokenCredential) -> Unit
         ) {
             val credentialManager = CredentialManager.create(context)
-
             val request = GetCredentialRequest.Builder()
                 .addCredentialOption(getCredentialOptions(context))
                 .build()
@@ -36,23 +35,9 @@ class GoogleSignInUtils {
                     when (result.credential) {
                         is CustomCredential -> {
                             if (result.credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
-                                val googleIdTokenCredential: GoogleIdTokenCredential =
+                                val googleIdTokenCredential =
                                     GoogleIdTokenCredential.createFrom(result.credential.data)
-                                Log.d(
-                                    "TAG",
-                                    "doGoogleSignIn: ${googleIdTokenCredential.profilePictureUri}"
-                                )
                                 login(googleIdTokenCredential)
-
-
-//                                val authCredential = GoogleAuthProvider.getCredential(googleTokenId,null)
-//                                val user = Firebase.auth.signInWithCredential(authCredential).await().user
-//                                user?.let {
-//                                    if(it.isAnonymous.not()){
-//                                        login.invoke()
-//                                    }
-//                                }
-
                             }
                         }
 

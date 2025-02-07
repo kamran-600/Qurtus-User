@@ -31,6 +31,7 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8
+        isCoreLibraryDesugaringEnabled = true
     }
     kotlinOptions {
         jvmTarget = "1.8"
@@ -42,7 +43,7 @@ android {
 }
 
 dependencies {
-
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
@@ -93,10 +94,8 @@ dependencies {
 
 
     implementation("androidx.credentials:credentials:1.5.0-rc01")
-
-    // optional - needed for credentials support from play services, for devices running
-    // Android 13 and below.
     implementation("androidx.credentials:credentials-play-services-auth:1.5.0-rc01")
+
 }
 
 kapt {

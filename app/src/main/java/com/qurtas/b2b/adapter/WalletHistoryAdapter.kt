@@ -31,7 +31,6 @@ class WalletHistoryAdapter(private val transactionsList: List<WalletTransactionR
         return transactionsList.size
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val transactionItem = transactionsList[position]
         holder.binding.apply {
@@ -54,8 +53,8 @@ class WalletHistoryAdapter(private val transactionsList: List<WalletTransactionR
         }
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
-    fun formatDate(dateStr: String): String {
+
+    private fun formatDate(dateStr: String): String {
         val dateTime = OffsetDateTime.parse(dateStr)
         val localDateTime = dateTime.atZoneSameInstant(ZoneId.systemDefault()).toLocalDateTime()
         val formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, hh:mm a", Locale.ENGLISH)

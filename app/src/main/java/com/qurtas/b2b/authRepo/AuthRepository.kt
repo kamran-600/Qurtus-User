@@ -61,9 +61,7 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
         }, "")
     }
 
-    suspend fun registerUser(
-        registerUserRequest: RegisterUserRequest
-    ): ApiResult<RegisterUserResponseDataClass> {
+    suspend fun registerUser(registerUserRequest: RegisterUserRequest): ApiResult<RegisterUserResponseDataClass> {
         return safeApiCall({
             service.registerUser(
                 registerUserRequest
