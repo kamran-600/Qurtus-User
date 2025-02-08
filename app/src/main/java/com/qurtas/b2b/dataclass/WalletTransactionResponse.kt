@@ -1,13 +1,10 @@
 package com.qurtas.b2b.dataclass
 
 data class WalletTransactionResponse(
-    val `data`: Data,
-    val message: String,
-    val status: String
+    val `data`: Data, val message: String, val status: String
 ) {
     data class Data(
-        val WalletAmount: Int,
-        val all_transaction: List<AllTransaction>
+        val WalletAmount: Int, val all_transaction: List<AllTransaction>
     ) {
         data class AllTransaction(
             val created_at: String,

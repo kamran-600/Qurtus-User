@@ -46,7 +46,7 @@ class WalletHistoryAdapter(private val transactionsList: List<WalletTransactionR
 
 
             tvTransactionId.text = transactionItem.transactionid
-            tvOrderId.text = transactionItem.id.toString()
+            tvOrderId.text = "Order ID: "+transactionItem.online_transactionid.toString()
             tvAmount.text = transactionItem.credit + " د.ع"
             tvDateTime.text = formatDate(transactionItem.created_at)
         }

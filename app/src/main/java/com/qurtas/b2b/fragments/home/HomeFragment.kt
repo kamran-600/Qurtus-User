@@ -18,6 +18,7 @@ import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.QurtasConstants
+import com.qurtas.b2b.utils.SharedPreference
 import com.qurtas.b2b.utils.showToast
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -53,6 +54,7 @@ class HomeFragment : Fragment() {
         binding.rvHome.adapter = HomeAdapter()
         binding.rvAll.adapter = HomeAdapter()
         binding.viewPager2.adapter = ViewPageAdapter()
+        binding.tvUsername.text = "Hi! " + SharedPreference.get(requireContext()).userName
 
 
     }
