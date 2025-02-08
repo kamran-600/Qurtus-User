@@ -126,10 +126,12 @@ class LoginFragment : Fragment() {
                     sharedPreference.profileStatus = it.data.data.is_user_verified
                     sharedPreference.userName = it.data.data.name
                     sharedPreference.userProfile = it.data.data.profile_image
+                    sharedPreference.userPhoneNoWithCountryCode = it.data.data.country_code+"-"+it.data.data.mobile
                     showToast(it.data.message)
                     Prefs.putString(QurtasConstants.ID, it.data.data.id.toString())
                     val verifyOtpFragment = VerifyOtpFragment()
                     val bundle = Bundle()
+
                     bundle.putString(QurtasConstants.KEY, "login")
                     bundle.putString(QurtasConstants.COUNTRY_CODE, countryCode)
                     bundle.putString(QurtasConstants.MOBILE_NUMBER, mobileNumber)

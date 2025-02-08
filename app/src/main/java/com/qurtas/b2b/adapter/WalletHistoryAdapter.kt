@@ -35,19 +35,18 @@ class WalletHistoryAdapter(private val transactionsList: List<WalletTransactionR
         val transactionItem = transactionsList[position]
         holder.binding.apply {
             if (transactionItem.credit != "0") {
-                tvDebit.text = "CREDIT"
+                tvDebit.text = "Credit"
                 tvDebit.setTextColor(android.graphics.Color.parseColor("#11A709"))
                 tvDebit.setCompoundDrawablesWithIntrinsicBounds(R.drawable.credit_ic, 0, 0, 0)
             } else if ((transactionItem.debit != "0")) {
-                tvDebit.text = "DEBIT"
+                tvDebit.text = "Debit"
                 tvDebit.setTextColor(android.graphics.Color.parseColor("#F93B29"))
                 tvDebit.setCompoundDrawablesWithIntrinsicBounds(R.drawable.debit_ic, 0, 0, 0)
             }
 
 
-
             tvTransactionId.text = transactionItem.transactionid
-            tvOrderId.text = transactionItem.online_transactionid
+            tvOrderId.text = transactionItem.id.toString()
             tvAmount.text = transactionItem.credit + " د.ع"
             tvDateTime.text = formatDate(transactionItem.created_at)
         }

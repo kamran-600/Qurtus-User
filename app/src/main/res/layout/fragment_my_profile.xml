@@ -42,7 +42,7 @@
             app:layout_constraintTop_toTopOf="@+id/iv_user_image" />
 
         <TextView
-            android:id="@+id/tv_user_contact"
+                android:id="@+id/tv_user_contact"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="20dp"

@@ -6,12 +6,14 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.qurtas.b2b.R
 import com.qurtas.b2b.adapter.FeaturedCategoriesAdapter
 import com.qurtas.b2b.adapter.HomeAdapter
 import com.qurtas.b2b.adapter.ViewPageAdapter
 import com.qurtas.b2b.databinding.FragmentHomeBinding
+import com.qurtas.b2b.fragments.category.CategoryFragment
 import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
@@ -24,7 +26,7 @@ class HomeFragment : Fragment() {
 
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
-    private  val viewModel: CategorySubCategoryViewModel by viewModels()
+    private val viewModel: CategorySubCategoryViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -49,12 +51,17 @@ class HomeFragment : Fragment() {
 
 
         binding.rvHome.adapter = HomeAdapter()
+        binding.rvAll.adapter = HomeAdapter()
         binding.viewPager2.adapter = ViewPageAdapter()
 
 
     }
 
     private fun initControll() {
+        binding.tvSeeMore.setOnClickListener {
+            requireActivity().findViewById<BottomNavigationView>(R.id.bottomNav).selectedItemId =
+                R.id.category
+        }
 
     }
 

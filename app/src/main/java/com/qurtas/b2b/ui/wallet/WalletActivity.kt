@@ -38,7 +38,8 @@ class WalletActivity : AppCompatActivity() {
 
         //API Hit
         viewModel.walletTransaction("Bearer " + sharedPreference.accessToken.toString())
-        binding.tvWalletBalance.text = SharedPreference.get(this).amount + " د.ع"
+        binding.tvWalletBalance.text =
+            if (SharedPreference.get(this).amount == "") "0 د.ع" else SharedPreference.get(this).amount + " د.ع"
 
 
     }

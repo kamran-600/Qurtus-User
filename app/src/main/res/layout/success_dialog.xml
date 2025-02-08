@@ -2,12 +2,12 @@
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="350dp"
+    android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     app:cardCornerRadius="@dimen/_10sdp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="350dp"
+        android:layout_width="300dp"
         android:layout_height="match_parent">
 
         <ImageView
@@ -44,10 +44,11 @@
             android:layout_marginHorizontal="20dp"
             android:layout_marginTop="24dp"
             android:fontFamily="@font/outfit_regular"
-            android:gravity="center"
+            android:justificationMode="inter_word"
+            android:lineSpacingMultiplier="1.2"
             android:text="your account has been created successfully, Please wait for the admin approval, until the account status is Pending for approval you can browse the products. we will inform you via an email about the account verification "
             android:textColor="@color/signup_text_color"
-            android:textSize="14sp"
+            android:textSize="16sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/title" />

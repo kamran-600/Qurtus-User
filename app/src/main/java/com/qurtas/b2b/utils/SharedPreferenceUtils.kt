@@ -56,7 +56,7 @@ class SharedPreference(context: Context) {
         get() = preference["isLongedIn", "0"]!!
         set(value) = preference.set("isLongedIn", value)
 
-    var amount: String?
+    var     amount: String?
         get() = preference["amount", ""] ?: ""
         set(value) = preference.set("amount", value)
 
@@ -81,6 +81,11 @@ class SharedPreference(context: Context) {
     var userProfile: String?
         get() = preference["userProfile", ""]
         set(value) = preference.set("userProfile", value)
+
+
+    var userPhoneNoWithCountryCode: String?
+        get() = preference["userPhoneNoWithCountryCode", ""]
+        set(value) = preference.set("userPhoneNoWithCountryCode", value)
 
 
     fun removePreferences() {

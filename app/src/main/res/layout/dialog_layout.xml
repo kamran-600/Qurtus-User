@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
+    android:layout_height="280dp"
     app:cardCornerRadius="@dimen/_10sdp"
     app:contentPaddingBottom="25dp">
 
@@ -15,9 +15,9 @@
         <ImageView
             android:id="@+id/iv_location_icon"
             android:layout_width="wrap_content"
-            android:layout_height="@dimen/_75sdp"
+            android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:layout_marginTop="25dp"
+            android:layout_marginTop="50dp"
             android:contentDescription="@string/app_name"
             android:src="@drawable/yes_bg"
             app:layout_constraintEnd_toEndOf="parent"

@@ -47,6 +47,8 @@ class MyProfileFragment : Fragment() {
         initControl()
 
 
+        binding.tvUserContact.text = sharedPreference.userPhoneNoWithCountryCode
+
     }
 
 

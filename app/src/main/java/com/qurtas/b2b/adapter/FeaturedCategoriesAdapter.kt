@@ -38,7 +38,7 @@ class FeaturedCategoriesAdapter(
             }
 
 
-            Glide.with(root.context).load(itemPosition.image).into(itemImg)
+            Glide.with(root.context).load(itemPosition.image).into(holder.binding.itemImg)
 
 
             root.setOnClickListener {
