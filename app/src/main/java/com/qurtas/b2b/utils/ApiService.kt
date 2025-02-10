@@ -18,6 +18,7 @@ import com.qurtas.b2b.dataclass.UploadImageResponseDataClass
 import com.qurtas.b2b.dataclass.VerifyOtpRequest
 import com.qurtas.b2b.dataclass.VerifyOtpResponseDataClass
 import com.qurtas.b2b.dataclass.AddMoneyWalletResponse
+import com.qurtas.b2b.dataclass.GeneratePdfResponse
 import com.qurtas.b2b.dataclass.WalletTransactionResponse
 import okhttp3.MultipartBody
 import retrofit2.Response
@@ -100,4 +101,10 @@ interface ApiService {
     suspend fun walletTransaction(
         @Header("Authorization") token: String,
     ): Response<WalletTransactionResponse>
+
+
+    @POST(QurtasConstants.generatePdf)
+    suspend fun generatePdf(
+        @Header("Authorization") token: String,
+    ): Response<GeneratePdfResponse>
 }

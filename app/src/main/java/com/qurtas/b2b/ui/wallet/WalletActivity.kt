@@ -1,7 +1,14 @@
 package com.qurtas.b2b.ui.wallet
 
+import android.app.DownloadManager
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.os.Environment
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
@@ -54,7 +61,7 @@ class WalletActivity : AppCompatActivity() {
                 startActivity(Intent(this@WalletActivity, AddMoneyActivity::class.java))
             }
             icDownload.setOnClickListener {
-
+                viewModel.generatePdf("Bearer ${sharedPreference.accessToken}")
             }
         }
 
@@ -63,6 +70,32 @@ class WalletActivity : AppCompatActivity() {
 
 
     private fun observe() {
+
+
+        viewModel.generatePdfResponse.observe(this) {
+            ProgressDialogUtils.getInstance().hideProgress()
+            when (it) {
+                is ApiResult.Success -> {
+                    downloadPdf(it.data.data.Path)
+                }
+
+                is ApiResult.APIError -> {
+                    showToast(it.string)
+                }
+
+                is ApiResult.Error -> {
+                    showToast(it.exception.message.toString())
+
+                }
+
+                is ApiResult.Loading -> {
+                    ProgressDialogUtils.getInstance().showProgress(this, false)
+                }
+            }
+        }
+
+
+
         viewModel.walletTransactionResponse.observe(this) {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
@@ -94,6 +127,37 @@ class WalletActivity : AppCompatActivity() {
     override fun onResume() {
         viewModel.walletTransaction("Bearer " + sharedPreference.accessToken.toString())
         super.onResume()
+    }
+
+
+    private fun downloadPdf(pdfUrl: String) {
+        val request = DownloadManager.Request(Uri.parse(pdfUrl))
+        request.setTitle("Qurtas Wallet History")
+        request.setDescription("Downloading PDF file")
+        request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+        request.setDestinationInExternalPublicDir(
+            Environment.DIRECTORY_DOWNLOADS,
+            "Qurtas_Wallet_transaction${System.currentTimeMillis()}.pdf"
+        )
+
+        val downloadManager = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+        downloadManager.enqueue(request)
+        val downloadReceiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context?, intent: Intent?) {
+                val action = intent?.action
+                if (DownloadManager.ACTION_DOWNLOAD_COMPLETE == action) {
+                    showToast("Download Successful!")
+                }
+            }
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            registerReceiver(
+                downloadReceiver,
+                IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE),
+                RECEIVER_NOT_EXPORTED
+            )
+        }
+
     }
 
 }

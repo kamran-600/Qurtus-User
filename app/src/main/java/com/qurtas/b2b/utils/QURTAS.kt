@@ -28,4 +28,7 @@ object QurtasConstants {
     const val addMoneywallet = "$API/user/addMoneywallet"
     const val addMoneyCompletePayment = "$API/user/addMoneycompletePayment"
     const val walletTransaction = "$API/user/WalletTransaction"
+    const val generatePdf = "$API/user/generatepdf"
+
+
 }

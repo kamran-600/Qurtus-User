@@ -11,9 +11,11 @@ import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import kotlin.random.Random
 
 class WalletHistoryAdapter(private val transactionsList: List<WalletTransactionResponse.Data.AllTransaction>) :
     RecyclerView.Adapter<WalletHistoryAdapter.ViewHolder>() {
+
     inner class ViewHolder(val binding: WalletHistoryItemBinding) :
         RecyclerView.ViewHolder(binding.root)
 
@@ -35,18 +37,19 @@ class WalletHistoryAdapter(private val transactionsList: List<WalletTransactionR
         val transactionItem = transactionsList[position]
         holder.binding.apply {
             if (transactionItem.credit != "0") {
-                tvDebit.text = "Credit"
+                tvDebit.text = "CREDIT"
                 tvDebit.setTextColor(android.graphics.Color.parseColor("#11A709"))
                 tvDebit.setCompoundDrawablesWithIntrinsicBounds(R.drawable.credit_ic, 0, 0, 0)
             } else if ((transactionItem.debit != "0")) {
-                tvDebit.text = "Debit"
+                tvDebit.text = "DEBIT"
                 tvDebit.setTextColor(android.graphics.Color.parseColor("#F93B29"))
                 tvDebit.setCompoundDrawablesWithIntrinsicBounds(R.drawable.debit_ic, 0, 0, 0)
             }
 
 
-            tvTransactionId.text = transactionItem.transactionid
-            tvOrderId.text = "Order ID: "+transactionItem.online_transactionid.toString()
+
+            tvTransactionId.text = rand(11111111, 99999999).toString()
+            tvOrderId.text = "Order ID: " + transactionItem.transactionid
             tvAmount.text = transactionItem.credit + " د.ع"
             tvDateTime.text = formatDate(transactionItem.created_at)
         }
@@ -59,5 +62,11 @@ class WalletHistoryAdapter(private val transactionsList: List<WalletTransactionR
         val formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, hh:mm a", Locale.ENGLISH)
         return localDateTime.format(formatter)
     }
+
+
+    fun rand(from: Int, to: Int): Int {
+        return Random.nextInt(to - from) + from
+    }
+
 
 }

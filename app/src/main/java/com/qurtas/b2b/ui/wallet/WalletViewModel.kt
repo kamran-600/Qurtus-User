@@ -10,6 +10,7 @@ import com.qurtas.b2b.dataclass.AddMoneyCompletePaymentResponse
 import com.qurtas.b2b.dataclass.CategoryResponse
 import com.qurtas.b2b.dataclass.AddMoneyWalletRequest
 import com.qurtas.b2b.dataclass.AddMoneyWalletResponse
+import com.qurtas.b2b.dataclass.GeneratePdfResponse
 import com.qurtas.b2b.dataclass.WalletTransactionResponse
 import com.qurtas.b2b.utils.ApiResult
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -58,6 +59,20 @@ class WalletViewModel @Inject constructor(private val authRepository: AuthReposi
             _walletTransactionResponse.value = ApiResult.Loading
             val response = authRepository.walletTransaction(accessToken)
             _walletTransactionResponse.value = response
+        }
+    }
+
+
+    private val _generatePdfResponse: MutableLiveData<ApiResult<GeneratePdfResponse>> =
+        MutableLiveData()
+    val generatePdfResponse: LiveData<ApiResult<GeneratePdfResponse>> =
+        _generatePdfResponse
+
+    fun generatePdf(accessToken: String) {
+        viewModelScope.launch {
+            _generatePdfResponse.value = ApiResult.Loading
+            val response = authRepository.generatePdf(accessToken)
+            _generatePdfResponse.value = response
         }
     }
 }

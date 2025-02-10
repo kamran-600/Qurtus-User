@@ -5,6 +5,7 @@ import com.qurtas.b2b.dataclass.AddMoneyCompletePaymentResponse
 import com.qurtas.b2b.dataclass.AddMoneyWalletRequest
 import com.qurtas.b2b.dataclass.AddMoneyWalletResponse
 import com.qurtas.b2b.dataclass.CategoryResponse
+import com.qurtas.b2b.dataclass.GeneratePdfResponse
 import com.qurtas.b2b.dataclass.LoginRequest
 import com.qurtas.b2b.dataclass.LoginResponseDataClass
 import com.qurtas.b2b.dataclass.LogoutResponseDataClass
@@ -140,5 +141,10 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
         }, "")
     }
 
+    suspend fun generatePdf(accessToken: String): ApiResult<GeneratePdfResponse> {
+        return safeApiCall({
+            service.generatePdf(accessToken)
+        }, "")
+    }
 
 }
