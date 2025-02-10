@@ -49,6 +49,8 @@ class MyProfileFragment : Fragment() {
 
         binding.tvUserContact.text = sharedPreference.userPhoneNoWithCountryCode
 
+        binding.tvUsername.text = sharedPreference.userName ?: "User Name"
+
     }
 
 
@@ -95,6 +97,7 @@ class MyProfileFragment : Fragment() {
                 getString(R.string.logout) -> {
                     sharedPreference.isLongedIn = "0"
                     sharedPreference.accessToken = ""
+                    sharedPreference.removePreferences()
                     val intent = Intent(requireContext(), LoginActivity::class.java)
                     intent.putExtra("fromHome", "fromHome")
                     startActivity(intent)
@@ -110,7 +113,7 @@ class MyProfileFragment : Fragment() {
     }
 
     private fun initControl() {
-        binding.tvUsername.text = sharedPreference.userName ?: "User Name"
+
         Glide.with(requireContext()).load(sharedPreference.userProfile)
             .placeholder(R.drawable.profile).into(binding.ivUserImage)
     }

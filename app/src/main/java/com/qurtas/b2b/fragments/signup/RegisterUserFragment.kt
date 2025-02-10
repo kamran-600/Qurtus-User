@@ -63,6 +63,7 @@ class RegisterUserFragment : Fragment() {
     private var cameraImageUri: Uri? = null
     private var profileImageUri: String? = null
     private var uploadedDocumentData: String? = null
+    private lateinit var userName: String
 
 
     override fun onCreateView(
@@ -127,7 +128,9 @@ class RegisterUserFragment : Fragment() {
                         mobileNumber,
                         emailId,
                         file.toString(),
-                        numberInWhatsapp
+                        numberInWhatsapp,
+                        latitude = 30.822359,
+                        longitude = -90.510948
                     )
                     if (uploadedDocumentData.isNullOrEmpty()) {
                         registerUserViewModel.uploadFileToDb(
@@ -164,6 +167,9 @@ class RegisterUserFragment : Fragment() {
                 scope = lifecycleScope,
                 launcher = launcher,
                 login = { googleIdTokenCredential ->
+                    SharedPreference.get(requireContext()).userName =
+                        googleIdTokenCredential.displayName.toString()
+                    userName= googleIdTokenCredential.displayName.toString()
                     registerUserViewModel.socialSignUp(
                         socialSignUpRequest = SocialSignUpRequest(
                             deviceToken = "m-laptop",
@@ -172,7 +178,9 @@ class RegisterUserFragment : Fragment() {
                             name = googleIdTokenCredential.displayName,
                             profileImage = googleIdTokenCredential.profilePictureUri.toString(),
                             socialType = 1,
-                            uniqueId = googleIdTokenCredential.idToken.take(25)
+                            uniqueId = googleIdTokenCredential.idToken.take(25),
+                            latitude = 30.822359,
+                            longitude = -90.510948
                         )
                     )
 
@@ -386,7 +394,7 @@ class RegisterUserFragment : Fragment() {
                 is ApiResult.Success -> {
                     showToast(it.data.message.toString())
                     SharedPreference.get(requireContext()).accessToken = it.data.data?.accessToken
-                    SharedPreference.get(requireContext()).userName = it.data.data?.name
+                    SharedPreference.get(requireContext()).userName = userName
                     SharedPreference.get(requireContext()).userProfile = it.data.data?.profileImage
                     startActivity(Intent(requireContext(), MainActivity::class.java))
                     requireActivity().finish()

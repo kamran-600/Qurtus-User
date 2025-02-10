@@ -19,6 +19,7 @@ import com.qurtas.b2b.dataclass.VerifyOtpRequest
 import com.qurtas.b2b.dataclass.VerifyOtpResponseDataClass
 import com.qurtas.b2b.dataclass.AddMoneyWalletResponse
 import com.qurtas.b2b.dataclass.GeneratePdfResponse
+import com.qurtas.b2b.dataclass.ResendOtpRequest
 import com.qurtas.b2b.dataclass.WalletTransactionResponse
 import okhttp3.MultipartBody
 import retrofit2.Response
@@ -42,7 +43,7 @@ interface ApiService {
 
     @POST(QurtasConstants.RESEND_OTP)
     suspend fun resendOtp(
-        @Body loginRequest: LoginRequest
+        @Body loginRequest: ResendOtpRequest
     ): Response<ResendOtpResponseDataClass>
 
     @POST(QurtasConstants.REGISTER)

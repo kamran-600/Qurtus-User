@@ -7,5 +7,7 @@ data class RegisterUserRequest(
     val mobile: String,
     val email: String,
     val `file`: String,
-    val number_in_whatsapp: String
+    val number_in_whatsapp: String,
+    val latitude: Double,
+    val longitude: Double
 )

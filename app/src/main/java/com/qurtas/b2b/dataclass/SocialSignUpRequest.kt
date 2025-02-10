@@ -17,5 +17,7 @@ data class SocialSignUpRequest(
     @SerializedName("socialType")
     val socialType: Int?,
     @SerializedName("unique_id")
-    val uniqueId: String?
+    val uniqueId: String?,
+    val latitude: Double,
+    val longitude: Double
 )

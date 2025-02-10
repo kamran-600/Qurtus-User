@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.qurtas.b2b.authRepo.AuthRepository
 import com.qurtas.b2b.dataclass.LoginRequest
+import com.qurtas.b2b.dataclass.ResendOtpRequest
 import com.qurtas.b2b.dataclass.ResendOtpResponseDataClass
 import com.qurtas.b2b.dataclass.VerifyOtpRequest
 import com.qurtas.b2b.dataclass.VerifyOtpResponseDataClass
@@ -35,10 +36,10 @@ class VerifyOtpViewModel @Inject constructor(private val authRepository: AuthRep
         }
     }
 
-    fun resendOtp(loginRequest: LoginRequest) {
+    fun resendOtp(resendOtpRequest: ResendOtpRequest) {
         viewModelScope.launch {
             _resendOtp.value = ApiResult.Loading
-            val response = authRepository.resendOtp(loginRequest)
+            val response = authRepository.resendOtp(resendOtpRequest)
             _resendOtp.value = response
         }
     }

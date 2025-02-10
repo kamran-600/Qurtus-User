@@ -11,6 +11,7 @@ import com.qurtas.b2b.dataclass.LoginResponseDataClass
 import com.qurtas.b2b.dataclass.LogoutResponseDataClass
 import com.qurtas.b2b.dataclass.RegisterUserRequest
 import com.qurtas.b2b.dataclass.RegisterUserResponseDataClass
+import com.qurtas.b2b.dataclass.ResendOtpRequest
 import com.qurtas.b2b.dataclass.ResendOtpResponseDataClass
 import com.qurtas.b2b.dataclass.SocialSignUpRequest
 import com.qurtas.b2b.dataclass.SocialSignUpResponseDataClass
@@ -53,7 +54,7 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
     }
 
     suspend fun resendOtp(
-        loginRequest: LoginRequest
+        loginRequest: ResendOtpRequest
     ): ApiResult<ResendOtpResponseDataClass> {
         return safeApiCall({
             service.resendOtp(

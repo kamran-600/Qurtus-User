@@ -29,6 +29,7 @@ import com.qurtas.b2b.databinding.DialogLocationPermissionBinding
 import com.qurtas.b2b.databinding.FragmentVerifyOtpBinding
 import com.qurtas.b2b.databinding.SuccessDialogBinding
 import com.qurtas.b2b.dataclass.LoginRequest
+import com.qurtas.b2b.dataclass.ResendOtpRequest
 import com.qurtas.b2b.dataclass.VerifyOtpRequest
 import com.qurtas.b2b.fragments.login.LoginFragment
 import com.qurtas.b2b.fragments.signup.RegisterUserFragment
@@ -94,8 +95,8 @@ class VerifyOtpFragment : Fragment() {
             if (tvResendOtpInTime.isEnabled) {
                 tvResendOtpInTime.setOnClickListener {
                     if (!countryCode.isNullOrEmpty() && !mobileNumber.isNullOrEmpty()) {
-                        val loginRequest = LoginRequest(countryCode!!, mobileNumber!!)
-                        verifyOtpViewModel.resendOtp(loginRequest)
+                        val otpVerificationRequest = ResendOtpRequest(countryCode!!, mobileNumber!!)
+                        verifyOtpViewModel.resendOtp(otpVerificationRequest)
                     }
                 }
             }

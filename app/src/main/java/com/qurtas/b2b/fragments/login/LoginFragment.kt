@@ -96,7 +96,12 @@ class LoginFragment : Fragment() {
                 if (isValidate()) {
                     countryCode = ccp.selectedCountryCodeWithPlus
                     mobileNumber = etEnterMobileNumber.text.toString()
-                    val loginRequest = LoginRequest(countryCode, mobileNumber)
+                    val loginRequest = LoginRequest(
+                        countryCode,
+                        mobileNumber,
+                        latitude = 30.822359,
+                        longitude = -90.510948
+                    )
                     loginViewModel.login(loginRequest)
                 } else {
                     return@setOnClickListener
@@ -126,7 +131,8 @@ class LoginFragment : Fragment() {
                     sharedPreference.profileStatus = it.data.data.is_user_verified
                     sharedPreference.userName = it.data.data.name
                     sharedPreference.userProfile = it.data.data.profile_image
-                    sharedPreference.userPhoneNoWithCountryCode = it.data.data.country_code+"-"+it.data.data.mobile
+                    sharedPreference.userPhoneNoWithCountryCode =
+                        it.data.data.country_code + "-" + it.data.data.mobile
                     showToast(it.data.message)
                     Prefs.putString(QurtasConstants.ID, it.data.data.id.toString())
                     val verifyOtpFragment = VerifyOtpFragment()
