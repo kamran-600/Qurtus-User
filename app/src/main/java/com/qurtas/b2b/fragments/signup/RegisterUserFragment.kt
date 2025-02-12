@@ -58,12 +58,10 @@ class RegisterUserFragment : Fragment() {
     private var _binding: FragmentCreateAccountBinding? = null
     private val binding get() = _binding!!
     private val registerUserViewModel: RegisterUserViewModel by viewModels()
-    private var selectedFilePath: String? = null
     private lateinit var registerUserRequest: RegisterUserRequest
     private var cameraImageUri: Uri? = null
-    private var profileImageUri: String? = null
+
     private var uploadedDocumentData: String? = null
-    private lateinit var userName: String
 
 
     override fun onCreateView(
@@ -119,7 +117,7 @@ class RegisterUserFragment : Fragment() {
                     val countryCode = ccp.text.toString()
                     val mobileNumber = etEnterMobileNumber.text.toString()
                     val emailId = etEnterEmailId.text.toString()
-                    val file = selectedFilePath
+                    val file = uploadedDocumentData
                     val numberInWhatsapp = if (checkboxWhatsapp.isChecked) "1" else "0"
                     registerUserRequest = RegisterUserRequest(
                         name,
@@ -127,7 +125,7 @@ class RegisterUserFragment : Fragment() {
                         countryCode,
                         mobileNumber,
                         emailId,
-                        file.toString(),
+                        uploadedDocumentData,
                         numberInWhatsapp,
                         latitude = 30.822359,
                         longitude = -90.510948
@@ -167,9 +165,6 @@ class RegisterUserFragment : Fragment() {
                 scope = lifecycleScope,
                 launcher = launcher,
                 login = { googleIdTokenCredential ->
-                    SharedPreference.get(requireContext()).userName =
-                        googleIdTokenCredential.displayName.toString()
-                    userName= googleIdTokenCredential.displayName.toString()
                     registerUserViewModel.socialSignUp(
                         socialSignUpRequest = SocialSignUpRequest(
                             deviceToken = "m-laptop",
@@ -329,17 +324,16 @@ class RegisterUserFragment : Fragment() {
 
     private fun observeUploadDocumentsResponse() {
         registerUserViewModel.uploadDocumentsResponse.observe(viewLifecycleOwner) {
+
             when (it) {
                 is ApiResult.Success -> {
                     showLoading(false)
                     uploadedDocumentData = it.data.data
-                    profileImageUri = it.data.data
 
                 }
 
                 is ApiResult.APIError -> {
-                    selectedFilePath?.let { it1 -> registerUserViewModel.uploadFileToDb(it1) }
-                    showLoading(false)
+                    showToast(it.string)
                 }
 
                 is ApiResult.Error -> {
@@ -394,7 +388,7 @@ class RegisterUserFragment : Fragment() {
                 is ApiResult.Success -> {
                     showToast(it.data.message.toString())
                     SharedPreference.get(requireContext()).accessToken = it.data.data?.accessToken
-                    SharedPreference.get(requireContext()).userName = userName
+                    SharedPreference.get(requireContext()).userName = it.data.data?.name
                     SharedPreference.get(requireContext()).userProfile = it.data.data?.profileImage
                     startActivity(Intent(requireContext(), MainActivity::class.java))
                     requireActivity().finish()
@@ -469,10 +463,12 @@ class RegisterUserFragment : Fragment() {
                     showToast(getString(R.string.please_accept_terms_and_conditions))
                     false
                 }
-//                selectedFilePath.toString().isEmpty() || selectedFilePath.toString().isBlank() -> {
-//                    showToast(getString(R.string.please_upload_business_documents))
-//                    false
-//                }
+
+                uploadedDocumentData.isNullOrEmpty() -> {
+                    showToast(getString(R.string.please_upload_business_documents))
+                    false
+                }
+
                 else -> true
             }
         }

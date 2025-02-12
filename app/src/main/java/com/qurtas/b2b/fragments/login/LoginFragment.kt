@@ -46,6 +46,7 @@ class LoginFragment : Fragment() {
 
     private var backPressedTime: Long = 0
     private val backPressInterval = 2000
+
     private val callback = object : OnBackPressedCallback(true) {
         override fun handleOnBackPressed() {
             val currentTime = System.currentTimeMillis()
