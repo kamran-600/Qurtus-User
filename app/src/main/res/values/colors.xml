@@ -10,4 +10,5 @@
     <color name="yellow">#EBD40B</color>
     <color name="red">#DE1135</color>
     <color name="green">#11A709</color>
+    <color name="red_text_color">#F93B29</color>
 </resources>

@@ -26,15 +26,15 @@
         android:theme="@style/Theme.QURTASB2B"
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
-
+        <activity
+            android:name=".ui.product_details.ProductDetailsActivity"
+            android:exported="false" />
         <activity
             android:name=".ui.wallet.WalletActivity"
             android:exported="false" />
-
         <activity
             android:name=".ui.wallet.AddMoneyActivity"
             android:exported="false" />
-
         <activity
             android:name=".activity.DemoActivity"
             android:exported="false" />

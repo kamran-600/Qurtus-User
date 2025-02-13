@@ -49,6 +49,15 @@ fun AppCompatActivity.replaceFragment(fragment: Fragment) {
         .addToBackStack(null).commit()
 }
 
+fun AppCompatActivity.moveActivity(activity: AppCompatActivity) {
+    startActivity(Intent(this, activity::class.java))
+}
+
+fun Fragment.moveActivity(activity: AppCompatActivity) {
+    startActivity(Intent(requireContext(), activity::class.java))
+}
+
+
 fun Context.showToast(message: String) {
     Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
 }

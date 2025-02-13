@@ -1,6 +1,8 @@
 package com.qurtas.b2b.fragments.home
 
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -15,10 +17,12 @@ import com.qurtas.b2b.adapter.ViewPageAdapter
 import com.qurtas.b2b.databinding.FragmentHomeBinding
 import com.qurtas.b2b.fragments.category.CategoryFragment
 import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
+import com.qurtas.b2b.ui.product_details.ProductDetailsActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.QurtasConstants
 import com.qurtas.b2b.utils.SharedPreference
+import com.qurtas.b2b.utils.moveActivity
 import com.qurtas.b2b.utils.showToast
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -28,6 +32,9 @@ class HomeFragment : Fragment() {
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
     private val viewModel: CategorySubCategoryViewModel by viewModels()
+
+    private val autoScrollHandler = Handler(Looper.getMainLooper())
+    private var autoScrollRunnable: Runnable? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -51,8 +58,26 @@ class HomeFragment : Fragment() {
         viewModel.getCategoryList(QurtasConstants.ACCESS_TOKEN)
 
 
-        binding.rvHome.adapter = HomeAdapter()
-        binding.rvAll.adapter = HomeAdapter()
+
+        autoScrollRunnable = object : Runnable {
+            override fun run() {
+                val itemCount = binding.viewPager2.adapter?.itemCount ?: return
+                if (itemCount <= 1) return // No need to scroll if there's only one item
+
+                val nextItem = (binding.viewPager2.currentItem + 1) % itemCount
+
+
+                binding.viewPager2.setCurrentItem(nextItem, true)
+                autoScrollHandler.postDelayed(this, 2000L)
+            }
+        }
+
+        binding.rvHome.adapter = HomeAdapter {
+            moveActivity(ProductDetailsActivity())
+        }
+        binding.rvAll.adapter = HomeAdapter {
+            moveActivity(ProductDetailsActivity())
+        }
         binding.viewPager2.adapter = ViewPageAdapter()
         binding.tvUsername.text = "Hi! " + SharedPreference.get(requireContext()).userName
 
@@ -96,9 +121,18 @@ class HomeFragment : Fragment() {
 
     }
 
+    private fun startAutoScroll() {
+
+        autoScrollHandler.postDelayed(autoScrollRunnable!!, 2000)
+    }
+
+    private fun stopAutoScroll() {
+        autoScrollRunnable?.let { autoScrollHandler.removeCallbacks(it) }
+    }
 
     override fun onDestroy() {
         super.onDestroy()
+        stopAutoScroll()
         _binding = null
     }
 }

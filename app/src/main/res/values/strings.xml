@@ -6,9 +6,12 @@
     <string name="select_language">Select Language</string>
     <string name="select_and_confirm_to_experience_the_app_in_your_preferred_language">Select and confirm to experience the App in your\npreferred language</string>
     <string name="text_continue">Continue</string>
+    <string name="last_5_pieces_left_hurry_up">Last 5 pieces left, <b>Hurry Up !</b></string>
     <string name="text_english">English</string>
     <string name="text_arabic">Arabic</string>
+    <string name="_4_5_120_reviews"><b>4.5 </b> (120 Reviews)</string>
     <string name="welcome_back">Welcome Back !</string>
+    <string name="brand_introduction_qurtas_is_a_registered_trademark_we_are_committed_to_providing_high_quality_fashion_clothing_to_make_your_life_better_choose_qurtas_choose_real_popularity"><b>• Brand Introduction:</b> Qurtas is a registered trademark. We are committed to providing high quality fashion clothing to make your life better. Choose Qurtas, choose real popularity!</string>
     <string name="enter_your_mobile_number_and_we_will_send_you_a_verification_code">Enter Your Mobile Number And We Will Send You\nA Verification Code</string>
     <string name="enter_mobile_number">Enter Mobile Number</string>
     <string name="don_t_have_an_account_create_one">Don’t have an account? Create one</string>

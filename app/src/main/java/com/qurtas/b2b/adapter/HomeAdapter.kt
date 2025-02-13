@@ -9,7 +9,8 @@ import com.qurtas.b2b.databinding.ListItemHomeBinding
 import com.qurtas.b2b.dataclass.HomeResponseDataClass
 import com.qurtas.b2b.utils.SharedPreference
 
-class HomeAdapter() : RecyclerView.Adapter<HomeAdapter.HomeViewHolder>() {
+class HomeAdapter(val onClickItem: (Int) -> Unit) :
+    RecyclerView.Adapter<HomeAdapter.HomeViewHolder>() {
 
     inner class HomeViewHolder(val binding: ListItemHomeBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -33,7 +34,9 @@ class HomeAdapter() : RecyclerView.Adapter<HomeAdapter.HomeViewHolder>() {
                 tvPriceStrikethrough.isVisible = true
                 tvSold.isVisible = true
             }
-
+            root.setOnClickListener {
+                onClickItem(position)
+            }
         }
     }
 }
