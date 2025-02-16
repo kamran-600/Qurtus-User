@@ -10,10 +10,12 @@ import com.qurtas.b2b.adapter.CategoryAdapter
 import com.qurtas.b2b.adapter.SubCategoryItemAdapter
 import com.qurtas.b2b.databinding.FragmentCategoryBinding
 import com.qurtas.b2b.dataclass.SubCategoryRequest
+import com.qurtas.b2b.ui.product_details.SeeMoreActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.QurtasConstants
 import com.qurtas.b2b.utils.SharedPreference
+import com.qurtas.b2b.utils.moveActivity
 import com.qurtas.b2b.utils.showToast
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -93,7 +95,9 @@ class CategoryFragment : Fragment() {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {
-                    binding.rvCategoryItems.adapter = SubCategoryItemAdapter(it.data.data)
+                    binding.rvCategoryItems.adapter = SubCategoryItemAdapter(it.data.data) {
+                        moveActivity(SeeMoreActivity())
+                    }
                 }
 
                 is ApiResult.APIError -> {

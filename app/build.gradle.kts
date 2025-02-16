@@ -43,6 +43,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.play.services.location)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)

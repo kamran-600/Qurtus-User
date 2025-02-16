@@ -47,6 +47,7 @@ import com.qurtas.b2b.dataclass.SocialSignUpRequest
 import com.qurtas.b2b.fragments.home.HomeFragment
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
+import com.qurtas.b2b.utils.getLatLong
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.io.File
@@ -58,7 +59,6 @@ class RegisterUserFragment : Fragment() {
     private var _binding: FragmentCreateAccountBinding? = null
     private val binding get() = _binding!!
     private val registerUserViewModel: RegisterUserViewModel by viewModels()
-    private lateinit var registerUserRequest: RegisterUserRequest
     private var cameraImageUri: Uri? = null
 
     private var uploadedDocumentData: String? = null
@@ -119,23 +119,29 @@ class RegisterUserFragment : Fragment() {
                     val emailId = etEnterEmailId.text.toString()
                     val file = uploadedDocumentData
                     val numberInWhatsapp = if (checkboxWhatsapp.isChecked) "1" else "0"
-                    registerUserRequest = RegisterUserRequest(
-                        name,
-                        businessName,
-                        countryCode,
-                        mobileNumber,
-                        emailId,
-                        uploadedDocumentData,
-                        numberInWhatsapp,
-                        latitude = 30.822359,
-                        longitude = -90.510948
-                    )
+
+                    context?.getLatLong { lat, long ->
+                        if (lat != null && long != null) {
+                            registerUserViewModel.registerUser(
+                                RegisterUserRequest(
+                                    name,
+                                    businessName,
+                                    countryCode,
+                                    mobileNumber,
+                                    emailId,
+                                    uploadedDocumentData,
+                                    numberInWhatsapp,
+                                    latitude = lat,  //30.822359,
+                                    longitude = long  //-90.510948
+                                )
+                            )
+                        }
+                    }
                     if (uploadedDocumentData.isNullOrEmpty()) {
                         registerUserViewModel.uploadFileToDb(
                             file.toString()
                         )
                     }
-                    registerUserViewModel.registerUser(registerUserRequest)
                 }
             }
 
@@ -165,19 +171,24 @@ class RegisterUserFragment : Fragment() {
                 scope = lifecycleScope,
                 launcher = launcher,
                 login = { googleIdTokenCredential ->
-                    registerUserViewModel.socialSignUp(
-                        socialSignUpRequest = SocialSignUpRequest(
-                            deviceToken = "m-laptop",
-                            deviceType = "1",
-                            email = googleIdTokenCredential.id,
-                            name = googleIdTokenCredential.displayName,
-                            profileImage = googleIdTokenCredential.profilePictureUri.toString(),
-                            socialType = 1,
-                            uniqueId = googleIdTokenCredential.idToken.take(25),
-                            latitude = 30.822359,
-                            longitude = -90.510948
-                        )
-                    )
+
+                    context?.getLatLong { lat, long ->
+                        if (lat != null && long != null) {
+                            registerUserViewModel.socialSignUp(
+                                socialSignUpRequest = SocialSignUpRequest(
+                                    deviceToken = "m-laptop",
+                                    deviceType = "1",
+                                    email = googleIdTokenCredential.id,
+                                    name = googleIdTokenCredential.displayName,
+                                    profileImage = googleIdTokenCredential.profilePictureUri.toString(),
+                                    socialType = 1,
+                                    uniqueId = googleIdTokenCredential.idToken.take(25),
+                                    latitude = lat,     //30.822359,
+                                    longitude = long    //-90.510948
+                                )
+                            )
+                        }
+                    }
 
                 })
         }
@@ -228,8 +239,9 @@ class RegisterUserFragment : Fragment() {
     }
 
     private suspend fun uploadFile(imageUri: Uri) {
-        val filePart =
-            getFileMultiPart(requireContext(), requireContext().contentResolver, imageUri, "file")
+        val filePart = getFileMultiPart(
+            requireContext(), requireContext().contentResolver, imageUri, "file"
+        )
         filePart?.let {
             registerUserViewModel.uploadFileApi(filePart)
         }
@@ -464,10 +476,10 @@ class RegisterUserFragment : Fragment() {
                     false
                 }
 
-                uploadedDocumentData.isNullOrEmpty() -> {
-                    showToast(getString(R.string.please_upload_business_documents))
-                    false
-                }
+//                uploadedDocumentData.isNullOrEmpty() -> {
+//                    showToast(getString(R.string.please_upload_business_documents))
+//                    false
+//                }
 
                 else -> true
             }

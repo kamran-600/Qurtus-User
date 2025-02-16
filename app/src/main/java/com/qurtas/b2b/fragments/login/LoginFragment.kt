@@ -5,14 +5,12 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.text.InputFilter.LengthFilter
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.core.app.ActivityCompat
-import androidx.core.app.ActivityCompat.finishAffinity
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -26,8 +24,7 @@ import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.QurtasConstants
 import com.qurtas.b2b.utils.SharedPreference
 import com.qurtas.b2b.utils.Utils
-import com.qurtas.b2b.utils.addFragment
-import com.qurtas.b2b.utils.moveToPreviousPage
+import com.qurtas.b2b.utils.getLatLong
 import com.qurtas.b2b.utils.replaceFragment
 import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.spaceInputFilter
@@ -43,6 +40,7 @@ class LoginFragment : Fragment() {
     private var mobileNumber: String = ""
     private val LOCATION_PERMISSION_REQUEST_CODE = 100
     lateinit var sharedPreference: SharedPreference
+
 
     private var backPressedTime: Long = 0
     private val backPressInterval = 2000
@@ -80,6 +78,9 @@ class LoginFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.apply {
+
+
+
             etEnterMobileNumber.filters = arrayOf(spaceInputFilter, LengthFilter(10))
             observeLoginResponse()
             tvRegisterUser.setOnClickListener {
@@ -97,17 +98,28 @@ class LoginFragment : Fragment() {
                 if (isValidate()) {
                     countryCode = ccp.selectedCountryCodeWithPlus
                     mobileNumber = etEnterMobileNumber.text.toString()
-                    val loginRequest = LoginRequest(
-                        countryCode,
-                        mobileNumber,
-                        latitude = 30.822359,
-                        longitude = -90.510948
-                    )
-                    loginViewModel.login(loginRequest)
-                } else {
-                    return@setOnClickListener
+
+                    // Get Lat-Long asynchronously
+                    context?.getLatLong { lat, long ->
+                        if (lat != null && long != null) {
+                            val loginRequest = LoginRequest(
+                                countryCode,
+                                mobileNumber,
+                                latitude = lat,
+                                longitude = long
+                            )
+
+                            // Call API only after location is retrieved
+                            loginViewModel.login(loginRequest)
+                        } else {
+                            // Handle location failure case
+                            Toast.makeText(context, "Failed to get location", Toast.LENGTH_SHORT)
+                                .show()
+                        }
+                    }
                 }
             }
+
 
 //            Utils.showPermissionDialog(requireContext(), onPermissionGranted = {
 //

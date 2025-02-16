@@ -34,6 +34,7 @@ navigationUiKtx = "2.8.5"
 circleimageview = "3.1.0"
 activityCompose = "1.10.0"
 googleid = "1.1.1"
+playServicesLocation = "21.3.0"
 
 
 [libraries]
@@ -72,6 +73,7 @@ androidx-navigation-ui-ktx = { group = "androidx.navigation", name = "navigation
 circle-image-view = { group = "de.hdodenhof", name = "circleimageview", version.ref = "circleimageview" }
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
 googleid = { group = "com.google.android.libraries.identity.googleid", name = "googleid", version.ref = "googleid" }
+play-services-location = { group = "com.google.android.gms", name = "play-services-location", version.ref = "playServicesLocation" }
 
 
 [plugins]

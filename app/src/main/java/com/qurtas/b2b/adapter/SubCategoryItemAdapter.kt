@@ -8,7 +8,7 @@ import com.qurtas.b2b.databinding.ListItemCategoryItemsBinding
 import com.qurtas.b2b.dataclass.SubCategoryResponse
 import com.qurtas.b2b.utils.SharedPreference
 
-class SubCategoryItemAdapter(val subCategoryList: List<SubCategoryResponse.Data>) :
+class SubCategoryItemAdapter(val subCategoryList: List<SubCategoryResponse.Data>,val onItemClick: (position: Int) -> Unit) :
     RecyclerView.Adapter<SubCategoryItemAdapter.ViewHolder>() {
     inner class ViewHolder(val binding: ListItemCategoryItemsBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -39,6 +39,9 @@ class SubCategoryItemAdapter(val subCategoryList: List<SubCategoryResponse.Data>
             Glide.with(root.context).load(item.image).placeholder(R.mipmap.ic_launcher)
                 .into(itemImg)
 
+            root.setOnClickListener {
+                onItemClick(position)
+            }
         }
     }
 

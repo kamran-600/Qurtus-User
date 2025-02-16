@@ -1,10 +1,9 @@
 package com.qurtas.b2b.utils
 
+import android.annotation.SuppressLint
 import android.content.ContentResolver
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.graphics.Bitmap
-import android.graphics.Canvas
 import android.graphics.Color
 import android.net.Uri
 import android.provider.OpenableColumns
@@ -28,6 +27,31 @@ import okhttp3.RequestBody.Companion.asRequestBody
 import android.content.Context
 import android.widget.Toast
 import java.io.File
+import android.location.Location
+import com.google.android.gms.location.LocationServices
+import android.os.Looper
+import com.google.android.gms.location.*
+
+@SuppressLint("MissingPermission")
+fun Context.getLatLong(callback: (Double?, Double?) -> Unit) {
+    val fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
+
+    val locationRequest = LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 1000).build()
+
+    val locationCallback = object : LocationCallback() {
+        override fun onLocationResult(locationResult: LocationResult) {
+            val location: Location? = locationResult.lastLocation
+            if (location != null) {
+                callback(location.latitude, location.longitude)
+                fusedLocationClient.removeLocationUpdates(this) // Stop updates after getting location
+            } else {
+                callback(null, null)
+            }
+        }
+    }
+
+    fusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, Looper.getMainLooper())
+}
 
 
 fun Fragment.showToast(message: String) {

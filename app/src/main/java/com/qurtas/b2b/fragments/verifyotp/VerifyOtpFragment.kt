@@ -135,6 +135,9 @@ class VerifyOtpFragment : Fragment() {
                 is ApiResult.Success -> {
                     Prefs.putString(QurtasConstants.ACCESS_TOKEN, it.data.data.access_token)
                     SharedPreference.get(requireContext()).accessToken = it.data.data.access_token
+                    SharedPreference.get(requireContext()).profileStatus =
+                        it.data.data.is_user_verified
+
                     showLoading(false)
                     when (key) {
                         "login" -> {

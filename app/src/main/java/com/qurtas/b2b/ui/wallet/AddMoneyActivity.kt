@@ -162,5 +162,4 @@ class AddMoneyActivity : AppCompatActivity() {
         }, 1500)
     }
 
-
 }

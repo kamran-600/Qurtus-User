@@ -6,6 +6,8 @@ import com.qurtas.b2b.adapter.ProductDescriptionAdapter
 import com.qurtas.b2b.adapter.ProductDetailRatingAdapter
 import com.qurtas.b2b.adapter.SimilarProductAdapter
 import com.qurtas.b2b.databinding.ActivityProductDetailsBinding
+import com.qurtas.b2b.ui.WishlistActivity
+import com.qurtas.b2b.utils.moveActivity
 import com.qurtas.b2b.utils.statusBarTransparent
 
 class ProductDetailsActivity : AppCompatActivity() {
@@ -36,6 +38,10 @@ class ProductDetailsActivity : AppCompatActivity() {
         binding.ivBack.setOnClickListener {
             finish()
         }
+        binding.ivWishlist.setOnClickListener {
+            moveActivity(WishlistActivity())
+        }
+
     }
 
     private fun observer() {}

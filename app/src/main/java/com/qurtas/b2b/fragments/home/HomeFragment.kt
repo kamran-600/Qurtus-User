@@ -8,16 +8,16 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import androidx.navigation.fragment.findNavController
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.qurtas.b2b.R
 import com.qurtas.b2b.adapter.FeaturedCategoriesAdapter
-import com.qurtas.b2b.adapter.HomeAdapter
+import com.qurtas.b2b.adapter.RecommendedProductAdapter
 import com.qurtas.b2b.adapter.ViewPageAdapter
 import com.qurtas.b2b.databinding.FragmentHomeBinding
-import com.qurtas.b2b.fragments.category.CategoryFragment
 import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
+import com.qurtas.b2b.ui.SearchActivity
 import com.qurtas.b2b.ui.product_details.ProductDetailsActivity
+import com.qurtas.b2b.ui.product_details.SeeMoreActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.QurtasConstants
@@ -62,8 +62,7 @@ class HomeFragment : Fragment() {
         autoScrollRunnable = object : Runnable {
             override fun run() {
                 val itemCount = binding.viewPager2.adapter?.itemCount ?: return
-                if (itemCount <= 1) return // No need to scroll if there's only one item
-
+                if (itemCount <= 1) return
                 val nextItem = (binding.viewPager2.currentItem + 1) % itemCount
 
 
@@ -72,23 +71,32 @@ class HomeFragment : Fragment() {
             }
         }
 
-        binding.rvHome.adapter = HomeAdapter {
-            moveActivity(ProductDetailsActivity())
+        //all Recommended Product item
+        binding.rvRecommendedProduct.adapter = RecommendedProductAdapter {
+//            moveActivity(ProductDetailsActivity())
         }
-        binding.rvAll.adapter = HomeAdapter {
-            moveActivity(ProductDetailsActivity())
+
+        //all product item
+        binding.rvAll.adapter = RecommendedProductAdapter {
+//            moveActivity(ProductDetailsActivity())
         }
         binding.viewPager2.adapter = ViewPageAdapter()
         binding.tvUsername.text = "Hi! " + SharedPreference.get(requireContext()).userName
 
-
+        startAutoScroll()
     }
 
+
     private fun initControll() {
+
         binding.tvSeeMore.setOnClickListener {
-            requireActivity().findViewById<BottomNavigationView>(R.id.bottomNav).selectedItemId =
-                R.id.category
+            requireActivity().findViewById<BottomNavigationView>(
+                R.id.bottomNav
+            ).selectedItemId = R.id.category
         }
+//        binding.tvSeeMore2.setOnClickListener { moveActivity(SeeMoreActivity()) }
+//        binding.tvSeeMore3.setOnClickListener { moveActivity(SeeMoreActivity()) }
+        binding.tvSearchBar.setOnClickListener { moveActivity(SearchActivity()) }
 
     }
 

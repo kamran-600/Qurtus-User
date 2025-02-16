@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:paddingEnd="10dp"
     android:paddingBottom="20dp"
     tools:context=".fragments.home.HomeFragment">
 
@@ -11,9 +12,7 @@
         android:id="@+id/clItem"
         android:layout_width="match_parent"
         android:layout_height="185dp"
-        android:layout_margin="@dimen/_5sdp"
         android:background="@drawable/rounded_border_black_"
-        android:fillViewport="true"
         android:padding="1dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
