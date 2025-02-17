@@ -80,7 +80,6 @@ class LoginFragment : Fragment() {
         binding.apply {
 
 
-
             etEnterMobileNumber.filters = arrayOf(spaceInputFilter, LengthFilter(10))
             observeLoginResponse()
             tvRegisterUser.setOnClickListener {

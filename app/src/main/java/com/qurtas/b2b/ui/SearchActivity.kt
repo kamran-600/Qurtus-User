@@ -5,7 +5,12 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.android.flexbox.FlexboxLayoutManager
+import com.google.android.flexbox.JustifyContent
 import com.qurtas.b2b.R
+import com.qurtas.b2b.adapter.RecentSearchAdapter
+import com.qurtas.b2b.adapter.RecommendedProductAdapter
+import com.qurtas.b2b.adapter.SearchProductAdapter
 import com.qurtas.b2b.databinding.ActivitySearchBinding
 import com.qurtas.b2b.utils.statusBarTransparent
 
@@ -18,14 +23,23 @@ class SearchActivity : AppCompatActivity() {
         statusBarTransparent()
 
         initView()
-        initControll()
+        initControl()
         observer()
 
     }
 
-    private fun initView() {}
+    private fun initView() {
 
-    private fun initControll() {}
+        val layoutManager = FlexboxLayoutManager(this)
+        layoutManager.justifyContent = JustifyContent.FLEX_START
+        binding.rvRecentSearch.layoutManager = layoutManager
+        binding.rvRecentSearch.adapter = RecentSearchAdapter()
+
+
+        binding.rvSearchProduct.adapter = SearchProductAdapter()
+    }
+
+    private fun initControl() {}
 
     private fun observer() {}
 

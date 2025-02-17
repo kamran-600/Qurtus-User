@@ -10,6 +10,7 @@ import com.qurtas.b2b.adapter.CategoryAdapter
 import com.qurtas.b2b.adapter.SubCategoryItemAdapter
 import com.qurtas.b2b.databinding.FragmentCategoryBinding
 import com.qurtas.b2b.dataclass.SubCategoryRequest
+import com.qurtas.b2b.ui.SearchActivity
 import com.qurtas.b2b.ui.product_details.SeeMoreActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
@@ -37,7 +38,7 @@ class CategoryFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         initView()
-        initControll()
+        initControl()
         observer()
 
     }
@@ -49,7 +50,9 @@ class CategoryFragment : Fragment() {
 
     }
 
-    private fun initControll() {}
+    private fun initControl() {
+        binding.editTextSearch.setOnClickListener { moveActivity(SearchActivity()) }
+    }
 
     private fun observer() {
 

@@ -5,6 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/white"
     tools:context=".ui.SearchActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -32,7 +33,7 @@
             android:fontFamily="@font/outfit_medium"
             android:text="Search"
             android:textColor="@color/white"
-            android:textSize="15sp"
+            android:textSize="19sp"
             app:layout_constraintBottom_toBottomOf="@id/ivBack"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -58,41 +59,86 @@
         android:textColorHint="#CC000000"
         app:layout_constraintTop_toBottomOf="@id/clTop" />
 
-    <TextView
-        android:id="@+id/tvSeeMore"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="15dp"
-        android:fontFamily="@font/outfit_regular"
-        android:text="Clear All"
-        android:textColor="#57545B"
-        android:textSize="14sp"
-        app:layout_constraintBottom_toBottomOf="@id/tvFeaturedCategories"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/tvFeaturedCategories" />
-
-    <TextView
-        android:id="@+id/tvFeaturedCategories"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="15dp"
-        android:layout_marginTop="20dp"
-        android:fontFamily="@font/outfit_semi_bold"
-        android:text="@string/featured_categories"
-        android:textColor="#323135"
-        android:textSize="20sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/etSearchBar" />
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvRecommendedProduct"
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
-        android:clipToPadding="false"
-        app:layoutManager="androidx.recyclerview.widget.StaggeredGridLayoutManager"
-        app:layout_constraintTop_toBottomOf="@+id/tvFeaturedCategories"
-        tools:listitem="@layout/recently_search_item" />
+        android:layout_height="0dp"
+        android:layout_marginTop="15dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/etSearchBar">
 
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+
+            <TextView
+                android:id="@+id/tvSeeMore"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="15dp"
+                android:fontFamily="@font/outfit_regular"
+                android:text="Clear All"
+                android:textColor="#57545B"
+                android:textSize="14sp"
+                app:layout_constraintBottom_toBottomOf="@id/tvFeaturedCategories"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/tvFeaturedCategories" />
+
+            <TextView
+                android:id="@+id/tvFeaturedCategories"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/outfit_semi_bold"
+                android:text="@string/featured_categories"
+                android:textColor="#323135"
+                android:textSize="20sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvRecentSearch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                app:layout_constraintTop_toBottomOf="@+id/tvFeaturedCategories"
+                tools:itemCount="3"
+                tools:listitem="@layout/recently_search_item" />
+
+
+            <TextView
+                android:id="@+id/tvSearchProduct"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="20dp"
+                android:fontFamily="@font/outfit_semi_bold"
+                android:text="@string/featured_categories"
+                android:textColor="#323135"
+                android:textSize="20sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/rvRecentSearch" />
+
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvSearchProduct"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:clipToPadding="false"
+                android:orientation="horizontal"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                app:layout_constraintTop_toBottomOf="@id/tvSearchProduct"
+                app:spanCount="1"
+                tools:listitem="@layout/list_item_home" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

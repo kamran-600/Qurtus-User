@@ -14,10 +14,12 @@ import com.qurtas.b2b.activity.LoginActivity
 import com.qurtas.b2b.adapter.MyProfileAdapter
 import com.qurtas.b2b.databinding.FragmentMyProfileBinding
 import com.qurtas.b2b.dataclass.MyProfileItemDataClass
+import com.qurtas.b2b.ui.WishlistActivity
 import com.qurtas.b2b.ui.wallet.WalletActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.QurtasConstants
 import com.qurtas.b2b.utils.SharedPreference
+import com.qurtas.b2b.utils.moveActivity
 import com.qurtas.b2b.utils.showToast
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -45,6 +47,8 @@ class MyProfileFragment : Fragment() {
         observeLogoutResponse()
         initView()
         initControl()
+
+
 
 
         binding.tvUserContact.text = sharedPreference.userPhoneNoWithCountryCode
@@ -116,6 +120,10 @@ class MyProfileFragment : Fragment() {
 
         Glide.with(requireContext()).load(sharedPreference.userProfile)
             .placeholder(R.drawable.profile).into(binding.ivUserImage)
+
+        binding.clWishList.setOnClickListener {
+            moveActivity(WishlistActivity())
+        }
     }
 
     private fun observeLogoutResponse() {
