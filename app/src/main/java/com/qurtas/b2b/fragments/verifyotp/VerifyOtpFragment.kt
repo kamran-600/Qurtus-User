@@ -23,7 +23,6 @@ import androidx.fragment.app.replace
 import androidx.fragment.app.viewModels
 import com.pixplicity.easyprefs.library.Prefs
 import com.qurtas.b2b.R
-import com.qurtas.b2b.activity.DemoActivity
 import com.qurtas.b2b.activity.MainActivity
 import com.qurtas.b2b.databinding.DialogLocationPermissionBinding
 import com.qurtas.b2b.databinding.FragmentVerifyOtpBinding

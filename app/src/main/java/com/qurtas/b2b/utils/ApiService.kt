@@ -18,7 +18,12 @@ import com.qurtas.b2b.dataclass.UploadImageResponseDataClass
 import com.qurtas.b2b.dataclass.VerifyOtpRequest
 import com.qurtas.b2b.dataclass.VerifyOtpResponseDataClass
 import com.qurtas.b2b.dataclass.AddMoneyWalletResponse
+import com.qurtas.b2b.dataclass.AddOrRemoveWishlistRequest
+import com.qurtas.b2b.dataclass.AddOrRemoveWishlistResponse
+import com.qurtas.b2b.dataclass.BannerResponse
 import com.qurtas.b2b.dataclass.GeneratePdfResponse
+import com.qurtas.b2b.dataclass.ProductBySubCategoryRequest
+import com.qurtas.b2b.dataclass.ProductBySubCategoryResponse
 import com.qurtas.b2b.dataclass.ResendOtpRequest
 import com.qurtas.b2b.dataclass.WalletTransactionResponse
 import okhttp3.MultipartBody
@@ -68,9 +73,6 @@ interface ApiService {
     ): Response<LogoutResponseDataClass>
 
 
-
-
-
     //m2
     @POST(QurtasConstants.allCategory)
     suspend fun allCategory(
@@ -108,4 +110,26 @@ interface ApiService {
     suspend fun generatePdf(
         @Header("Authorization") token: String,
     ): Response<GeneratePdfResponse>
+
+
+    //m3
+    @POST(QurtasConstants.banner)
+    suspend fun bannerApi(
+        @Header("Authorization") token: String,
+    ): Response<BannerResponse>
+
+
+    @POST(QurtasConstants.AddOrRemove_wishlist)
+    suspend fun addRemoveWishList(
+        @Header("Authorization") token: String,
+        @Body request: AddOrRemoveWishlistRequest
+    ): Response<AddOrRemoveWishlistResponse>
+
+
+    @POST(QurtasConstants.SubCategoriProductAndSearch)
+    suspend fun SubCategoryProductAndSearch(
+        @Header("Authorization") token: String,
+        @Body request: ProductBySubCategoryRequest
+    ): Response<ProductBySubCategoryResponse>
+
 }

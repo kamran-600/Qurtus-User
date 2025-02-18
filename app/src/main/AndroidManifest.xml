@@ -26,6 +26,7 @@
         android:theme="@style/Theme.QURTASB2B"
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
+
         <activity
             android:name=".ui.SearchActivity"
             android:exported="false" />
@@ -33,7 +34,7 @@
             android:name=".ui.WishlistActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.product_details.SeeMoreActivity"
+            android:name=".ui.product_details.ProductActivity"
             android:exported="false" />
         <activity
             android:name=".ui.product_details.ProductDetailsActivity"

@@ -3,9 +3,13 @@ package com.qurtas.b2b.adapter
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
+import com.qurtas.b2b.R
 import com.qurtas.b2b.databinding.HomePageViewPagerItemBinding
+import com.qurtas.b2b.dataclass.BannerResponse
 
-class ViewPageAdapter : RecyclerView.Adapter<ViewPageAdapter.ViewHolder>() {
+class ViewPageAdapter(val bannerList: List<BannerResponse.Data>) :
+    RecyclerView.Adapter<ViewPageAdapter.ViewHolder>() {
     inner class ViewHolder(val binding: HomePageViewPagerItemBinding) :
         RecyclerView.ViewHolder(binding.root)
 
@@ -20,9 +24,13 @@ class ViewPageAdapter : RecyclerView.Adapter<ViewPageAdapter.ViewHolder>() {
     }
 
     override fun getItemCount(): Int {
-        return 3
+        return bannerList.size
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        val item = bannerList[position]
+        holder.binding.apply {
+            Glide.with(root.context).load(item.banner).into(ivPoster)
+        }
     }
 }

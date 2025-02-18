@@ -16,8 +16,6 @@ import com.qurtas.b2b.adapter.ViewPageAdapter
 import com.qurtas.b2b.databinding.FragmentHomeBinding
 import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
 import com.qurtas.b2b.ui.SearchActivity
-import com.qurtas.b2b.ui.product_details.ProductDetailsActivity
-import com.qurtas.b2b.ui.product_details.SeeMoreActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.QurtasConstants
@@ -30,7 +28,8 @@ import dagger.hilt.android.AndroidEntryPoint
 class HomeFragment : Fragment() {
 
     private lateinit var binding: FragmentHomeBinding
-    private val viewModel: CategorySubCategoryViewModel by viewModels()
+    private val viewModelCategory: CategorySubCategoryViewModel by viewModels()
+    private val viewModelHome: HomeViewModel by viewModels()
 
     private val autoScrollHandler = Handler(Looper.getMainLooper())
     private var autoScrollRunnable: Runnable? = null
@@ -46,7 +45,7 @@ class HomeFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         initView()
-        initControll()
+        initControl()
         observer()
 
 
@@ -54,7 +53,7 @@ class HomeFragment : Fragment() {
 
     private fun initView() {
 
-        viewModel.getCategoryList(QurtasConstants.ACCESS_TOKEN)
+        viewModelCategory.getCategoryList(SharedPreference.get(requireContext()).accessToken.toString())
 
 
 
@@ -79,28 +78,61 @@ class HomeFragment : Fragment() {
         binding.rvAll.adapter = RecommendedProductAdapter {
 //            moveActivity(ProductDetailsActivity())
         }
-        binding.viewPager2.adapter = ViewPageAdapter()
+
+
+        viewModelHome.banner("Bearer " + SharedPreference.get(requireContext()).accessToken)
+
+
         binding.tvUsername.text = "Hi! " + SharedPreference.get(requireContext()).userName
 
         startAutoScroll()
     }
 
 
-    private fun initControll() {
+    private fun initControl() {
+
+//        binding.tvSeeMore2.setOnClickListener { moveActivity(ProductActivity()) }
+//        binding.tvSeeMore3.setOnClickListener { moveActivity(ProductActivity()) }
+        binding.tvSearchBar.setOnClickListener { moveActivity(SearchActivity()) }
+
+
 
         binding.tvSeeMore.setOnClickListener {
             requireActivity().findViewById<BottomNavigationView>(
                 R.id.bottomNav
             ).selectedItemId = R.id.category
         }
-//        binding.tvSeeMore2.setOnClickListener { moveActivity(SeeMoreActivity()) }
-//        binding.tvSeeMore3.setOnClickListener { moveActivity(SeeMoreActivity()) }
-        binding.tvSearchBar.setOnClickListener { moveActivity(SearchActivity()) }
-
     }
 
     private fun observer() {
-        viewModel.allCategoryListResponse.observe(viewLifecycleOwner) {
+
+        viewModelHome.banner.observe(viewLifecycleOwner) {
+            ProgressDialogUtils.getInstance().hideProgress()
+            when (it) {
+                is ApiResult.Success -> {
+                    binding.viewPager2.adapter = ViewPageAdapter(it.data.data)
+                }
+
+                is ApiResult.APIError -> {
+                    showToast(it.string)
+                }
+
+                is ApiResult.Error -> {
+                    showToast(it.exception.message.toString())
+
+                }
+                is ApiResult.Loading -> {
+                    ProgressDialogUtils.getInstance().showProgress(requireContext(), false)
+                }
+            }
+        }
+
+
+
+
+
+
+        viewModelCategory.allCategoryListResponse.observe(viewLifecycleOwner) {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {

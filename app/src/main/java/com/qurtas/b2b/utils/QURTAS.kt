@@ -1,7 +1,7 @@
 package com.qurtas.b2b.utils
 
 object QurtasConstants {
-    const val API = "/api"
+    const val API = "api"
     const val IS_LANGUAGE_SELECTED = "isLanguageSelected"
     const val FLAG = "flag"
     const val CHANGE_LANGUAGE = "changeLanguage"
@@ -23,12 +23,20 @@ object QurtasConstants {
     const val LOGOUT_USER = "$API/user/logout"
 
 
+    //m2
+
     const val allCategory = "$API/user/allCategory"
     const val allsubCategory = "$API/user/allsubCategory"
     const val addMoneywallet = "$API/user/addMoneywallet"
     const val addMoneyCompletePayment = "$API/user/addMoneycompletePayment"
     const val walletTransaction = "$API/user/WalletTransaction"
     const val generatePdf = "$API/user/generatepdf"
+
+    //m3
+    const val banner = "$API/user/banner"
+    const val AddOrRemove_wishlist = "$API/user/AddOrRemove_wishlist"
+    const val SubCategoriProductAndSearch = "$API/user/product/search"
+
 
 
 }

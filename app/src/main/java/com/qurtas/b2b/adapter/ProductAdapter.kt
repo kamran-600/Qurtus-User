@@ -3,10 +3,13 @@ package com.qurtas.b2b.adapter
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.qurtas.b2b.databinding.ListItemHomeAllBinding
+import com.qurtas.b2b.dataclass.ProductBySubCategoryResponse
 import com.qurtas.b2b.utils.SharedPreference
 
-class SeeMoreProductAdapter : RecyclerView.Adapter<SeeMoreProductAdapter.ViewHolder>() {
+class ProductAdapter(val itemList: List<ProductBySubCategoryResponse.Data>) :
+    RecyclerView.Adapter<ProductAdapter.ViewHolder>() {
     inner class ViewHolder(val binding: ListItemHomeAllBinding) :
         RecyclerView.ViewHolder(binding.root)
 
@@ -19,12 +22,24 @@ class SeeMoreProductAdapter : RecyclerView.Adapter<SeeMoreProductAdapter.ViewHol
     }
 
     override fun getItemCount(): Int {
-        return 15
+        return itemList.size
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 
+        val item = itemList[position]
+
         with(holder.binding) {
+            Glide.with(root.context).load(item.image).into(ivItemImage)
+            if (SharedPreference.get(root.context).selectedLanguage == "ar") {
+                tvName.text = item.productName_ar
+            } else tvName.text = item.productName_en
+
+            tvSold.text = "Sold " + item.selling_price
+            tvPrice.text = item.selling_price
+            tvPriceStrikethrough.text = item.direct_price
+
+
             if (SharedPreference.get(root.context).profileStatus == 1) {
                 tvPrice.isVisible = true
                 tvPriceStrikethrough.isVisible = true

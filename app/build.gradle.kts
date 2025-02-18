@@ -44,6 +44,7 @@ android {
 
 dependencies {
     implementation(libs.play.services.location)
+    implementation(libs.smart.reply.common)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
@@ -97,6 +98,7 @@ dependencies {
     implementation("androidx.credentials:credentials:1.5.0-rc01")
     implementation("androidx.credentials:credentials-play-services-auth:1.5.0-rc01")
     implementation("com.google.android.flexbox:flexbox:3.0.0")
+
 
 }
 

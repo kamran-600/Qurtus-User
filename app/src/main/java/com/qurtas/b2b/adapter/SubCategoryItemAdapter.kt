@@ -8,7 +8,10 @@ import com.qurtas.b2b.databinding.ListItemCategoryItemsBinding
 import com.qurtas.b2b.dataclass.SubCategoryResponse
 import com.qurtas.b2b.utils.SharedPreference
 
-class SubCategoryItemAdapter(val subCategoryList: List<SubCategoryResponse.Data>,val onItemClick: (position: Int) -> Unit) :
+class SubCategoryItemAdapter(
+    val subCategoryList: List<SubCategoryResponse.Data>,
+    val onItemClick: (subCategoryId: Int, categoryId: Int) -> Unit
+) :
     RecyclerView.Adapter<SubCategoryItemAdapter.ViewHolder>() {
     inner class ViewHolder(val binding: ListItemCategoryItemsBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -40,7 +43,7 @@ class SubCategoryItemAdapter(val subCategoryList: List<SubCategoryResponse.Data>
                 .into(itemImg)
 
             root.setOnClickListener {
-                onItemClick(position)
+                onItemClick(item.id, item.categories_id)
             }
         }
     }

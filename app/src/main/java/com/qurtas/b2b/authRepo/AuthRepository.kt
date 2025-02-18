@@ -4,11 +4,16 @@ import com.qurtas.b2b.dataclass.AddMoneyCompletePaymentRequest
 import com.qurtas.b2b.dataclass.AddMoneyCompletePaymentResponse
 import com.qurtas.b2b.dataclass.AddMoneyWalletRequest
 import com.qurtas.b2b.dataclass.AddMoneyWalletResponse
+import com.qurtas.b2b.dataclass.AddOrRemoveWishlistRequest
+import com.qurtas.b2b.dataclass.AddOrRemoveWishlistResponse
+import com.qurtas.b2b.dataclass.BannerResponse
 import com.qurtas.b2b.dataclass.CategoryResponse
 import com.qurtas.b2b.dataclass.GeneratePdfResponse
 import com.qurtas.b2b.dataclass.LoginRequest
 import com.qurtas.b2b.dataclass.LoginResponseDataClass
 import com.qurtas.b2b.dataclass.LogoutResponseDataClass
+import com.qurtas.b2b.dataclass.ProductBySubCategoryRequest
+import com.qurtas.b2b.dataclass.ProductBySubCategoryResponse
 import com.qurtas.b2b.dataclass.RegisterUserRequest
 import com.qurtas.b2b.dataclass.RegisterUserResponseDataClass
 import com.qurtas.b2b.dataclass.ResendOtpRequest
@@ -145,6 +150,32 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
     suspend fun generatePdf(accessToken: String): ApiResult<GeneratePdfResponse> {
         return safeApiCall({
             service.generatePdf(accessToken)
+        }, "")
+    }
+
+
+    suspend fun banner(accessToken: String): ApiResult<BannerResponse> {
+        return safeApiCall({
+            service.bannerApi(accessToken)
+        }, "")
+    }
+
+
+    suspend fun addRemoveWishList(
+        accessToken: String,
+        request: AddOrRemoveWishlistRequest
+    ): ApiResult<AddOrRemoveWishlistResponse> {
+        return safeApiCall({
+            service.addRemoveWishList(accessToken, request)
+        }, "")
+    }
+
+    suspend fun SubCategoryProductAndSearch(
+        accessToken: String,
+        request: ProductBySubCategoryRequest
+    ): ApiResult<ProductBySubCategoryResponse> {
+        return safeApiCall({
+            service.SubCategoryProductAndSearch(accessToken, request)
         }, "")
     }
 

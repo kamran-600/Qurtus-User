@@ -80,18 +80,18 @@
                 android:text="Clear All"
                 android:textColor="#57545B"
                 android:textSize="14sp"
-                app:layout_constraintBottom_toBottomOf="@id/tvFeaturedCategories"
+                app:layout_constraintBottom_toBottomOf="@id/tvLatestSearchResult"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@id/tvFeaturedCategories" />
+                app:layout_constraintTop_toTopOf="@id/tvLatestSearchResult" />
 
             <TextView
-                android:id="@+id/tvFeaturedCategories"
+                android:id="@+id/tvLatestSearchResult"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="10dp"
                 android:fontFamily="@font/outfit_semi_bold"
-                android:text="@string/featured_categories"
+                android:text="Latest Search Result"
                 android:textColor="#323135"
                 android:textSize="20sp"
                 app:layout_constraintStart_toStartOf="parent"
@@ -104,7 +104,7 @@
                 android:layout_marginTop="10dp"
                 android:clipToPadding="false"
                 android:nestedScrollingEnabled="false"
-                app:layout_constraintTop_toBottomOf="@+id/tvFeaturedCategories"
+                app:layout_constraintTop_toBottomOf="@+id/tvLatestSearchResult"
                 tools:itemCount="3"
                 tools:listitem="@layout/recently_search_item" />
 
@@ -116,7 +116,7 @@
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="20dp"
                 android:fontFamily="@font/outfit_semi_bold"
-                android:text="@string/featured_categories"
+                android:text="Search Product"
                 android:textColor="#323135"
                 android:textSize="20sp"
                 app:layout_constraintStart_toStartOf="parent"

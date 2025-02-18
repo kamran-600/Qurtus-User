@@ -1,5 +1,6 @@
 package com.qurtas.b2b.fragments.category
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -11,10 +12,9 @@ import com.qurtas.b2b.adapter.SubCategoryItemAdapter
 import com.qurtas.b2b.databinding.FragmentCategoryBinding
 import com.qurtas.b2b.dataclass.SubCategoryRequest
 import com.qurtas.b2b.ui.SearchActivity
-import com.qurtas.b2b.ui.product_details.SeeMoreActivity
+import com.qurtas.b2b.ui.product_details.ProductActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
-import com.qurtas.b2b.utils.QurtasConstants
 import com.qurtas.b2b.utils.SharedPreference
 import com.qurtas.b2b.utils.moveActivity
 import com.qurtas.b2b.utils.showToast
@@ -46,7 +46,7 @@ class CategoryFragment : Fragment() {
     private fun initView() {
 
         //hit api
-        viewModel.getCategoryList(QurtasConstants.ACCESS_TOKEN)
+        viewModel.getCategoryList(SharedPreference.get(requireContext()).accessToken.toString())
 
     }
 
@@ -98,9 +98,17 @@ class CategoryFragment : Fragment() {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {
-                    binding.rvCategoryItems.adapter = SubCategoryItemAdapter(it.data.data) {
-                        moveActivity(SeeMoreActivity())
-                    }
+                    binding.rvCategoryItems.adapter =
+                        SubCategoryItemAdapter(it.data.data) { subCategoryId: Int, categoryId: Int ->
+                            startActivity(
+                                Intent(
+                                    requireContext(),
+                                    ProductActivity::class.java
+                                )
+                                    .putExtra("subCategoryId", subCategoryId.toString())
+                                    .putExtra("categoryId", categoryId.toString())
+                            )
+                        }
                 }
 
                 is ApiResult.APIError -> {

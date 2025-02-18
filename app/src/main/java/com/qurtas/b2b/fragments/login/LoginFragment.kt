@@ -21,6 +21,7 @@ import com.qurtas.b2b.dataclass.LoginRequest
 import com.qurtas.b2b.fragments.signup.RegisterUserFragment
 import com.qurtas.b2b.fragments.verifyotp.VerifyOtpFragment
 import com.qurtas.b2b.utils.ApiResult
+import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.QurtasConstants
 import com.qurtas.b2b.utils.SharedPreference
 import com.qurtas.b2b.utils.Utils
@@ -138,8 +139,10 @@ class LoginFragment : Fragment() {
 
     private fun observeLoginResponse() {
         loginViewModel.loginResponse.observe(viewLifecycleOwner) {
+
             when (it) {
                 is ApiResult.Success -> {
+
                     sharedPreference.profileStatus = it.data.data.is_user_verified
                     sharedPreference.userName = it.data.data.name
                     sharedPreference.userProfile = it.data.data.profile_image
@@ -154,23 +157,26 @@ class LoginFragment : Fragment() {
                     bundle.putString(QurtasConstants.COUNTRY_CODE, countryCode)
                     bundle.putString(QurtasConstants.MOBILE_NUMBER, mobileNumber)
                     verifyOtpFragment.arguments = bundle
-
                     replaceFragment(verifyOtpFragment)
-                    showLoading(false)
+
+
+                    ProgressDialogUtils.getInstance().hideProgress()
+
                 }
 
                 is ApiResult.APIError -> {
                     showToast(it.string)
-                    showLoading(false)
+                    ProgressDialogUtils.getInstance().hideProgress()
+
                 }
 
                 is ApiResult.Error -> {
-                    showLoading(false)
+                    ProgressDialogUtils.getInstance().hideProgress()
                     showToast(it.exception.message.toString())
                 }
 
                 is ApiResult.Loading -> {
-                    showLoading(true)
+                    ProgressDialogUtils.getInstance().showProgress(requireContext(), false)
                 }
             }
         }

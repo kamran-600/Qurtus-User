@@ -21,8 +21,7 @@
             android:id="@+id/ivCategory"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_60sdp"
-            android:contentDescription="@string/app_name"
-            android:padding="1dp"
+            android:padding="1.5dp"
             android:scaleType="fitXY"
             android:src="@mipmap/ic_launcher_foreground"
             app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Small" />

@@ -23,8 +23,4 @@ object AuthModule {
     fun providesNetworkInterceptor(@ApplicationContext context: Context) =
         NetworkConnectionInterceptor(context)
 
-    @Singleton
-    @Provides
-    fun providesMainRepository(networkConnectionInterceptor: NetworkConnectionInterceptor) =
-        AuthRepository(networkConnectionInterceptor)
 }

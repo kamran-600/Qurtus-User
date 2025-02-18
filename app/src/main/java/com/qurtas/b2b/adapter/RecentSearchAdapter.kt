@@ -22,6 +22,10 @@ class RecentSearchAdapter : RecyclerView.Adapter<RecentSearchAdapter.ViewHolder>
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        with(holder.binding) {
+            ivCloseIcon.setOnClickListener {
 
+            }
+        }
     }
 }

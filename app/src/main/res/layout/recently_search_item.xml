@@ -3,24 +3,34 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:layout_marginVertical="10dp"
+    android:layout_marginVertical="4dp"
     android:layout_marginStart="10dp"
-    android:background="@android:color/transparent">
+    android:paddingVertical="3dp"
+    android:background="@drawable/bg_red_round_6">
 
     <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvSearchItem"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_red_round_6"
-        android:drawableEnd="@drawable/cancel_circle"
-        android:drawablePadding="8dp"
         android:fontFamily="@font/outfit_regular"
         android:gravity="center_vertical"
         android:paddingHorizontal="12dp"
-        android:paddingVertical="6dp"
         android:text="Pins "
         android:textColor="#323135"
         android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/ivCloseIcon"
+        android:layout_width="23dp"
+        android:layout_height="23dp"
+        android:padding="3dp"
+        app:layout_constraintBottom_toBottomOf="@id/tvSearchItem"
+        app:layout_constraintStart_toEndOf="@id/tvSearchItem"
+        app:layout_constraintTop_toTopOf="@id/tvSearchItem"
+        app:srcCompat="@drawable/cancel_circle" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>
