@@ -26,6 +26,7 @@ import com.qurtas.b2b.utils.QurtasConstants
 import com.qurtas.b2b.utils.SharedPreference
 import com.qurtas.b2b.utils.Utils
 import com.qurtas.b2b.utils.getLatLong
+import com.qurtas.b2b.utils.log
 import com.qurtas.b2b.utils.replaceFragment
 import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.spaceInputFilter
@@ -121,25 +122,12 @@ class LoginFragment : Fragment() {
             }
 
 
-//            Utils.showPermissionDialog(requireContext(), onPermissionGranted = {
-//
-//            }, onPermissionDenied = {
-//
-//            }, false
-//            )
-//            Utils.showPermissionDialog(requireContext(), onPermissionGranted = {
-//
-//            }, onPermissionDenied = {
-//
-//            }, true
-//            )
-
         }
     }
 
     private fun observeLoginResponse() {
         loginViewModel.loginResponse.observe(viewLifecycleOwner) {
-
+            ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {
 
@@ -159,40 +147,24 @@ class LoginFragment : Fragment() {
                     verifyOtpFragment.arguments = bundle
                     replaceFragment(verifyOtpFragment)
 
-
-                    ProgressDialogUtils.getInstance().hideProgress()
-
                 }
 
                 is ApiResult.APIError -> {
                     showToast(it.string)
-                    ProgressDialogUtils.getInstance().hideProgress()
-
                 }
 
                 is ApiResult.Error -> {
-                    ProgressDialogUtils.getInstance().hideProgress()
                     showToast(it.exception.message.toString())
                 }
 
                 is ApiResult.Loading -> {
+                    log("loading.....")
                     ProgressDialogUtils.getInstance().showProgress(requireContext(), false)
                 }
             }
         }
     }
 
-    private fun showLoading(showLoading: Boolean) {
-        binding.apply {
-            if (showLoading) {
-                btnContinue.visibility = View.INVISIBLE
-                progressBar.visibility = View.VISIBLE
-            } else {
-                btnContinue.visibility = View.VISIBLE
-                progressBar.visibility = View.GONE
-            }
-        }
-    }
 
     private fun isValidate(): Boolean {
         when {

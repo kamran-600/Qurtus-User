@@ -20,6 +20,7 @@ class LoginViewModel @Inject constructor(private val authRepository: AuthReposit
     val loginResponse: LiveData<ApiResult<LoginResponseDataClass>> = _loginResponse
     fun login(loginRequest: LoginRequest) {
         viewModelScope.launch {
+            _loginResponse.value = ApiResult.Loading
             val response = authRepository.login(loginRequest)
             _loginResponse.value = response
         }

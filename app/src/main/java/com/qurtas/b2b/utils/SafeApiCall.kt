@@ -10,6 +10,7 @@ open class SafeApiCall {
     ): ApiResult<T> {
 
         return try {
+
             val response = call.invoke()
             if (response.isSuccessful) {
                 ApiResult.Success(response.body()!!)

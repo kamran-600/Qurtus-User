@@ -73,6 +73,8 @@ class SearchActivity : AppCompatActivity() {
             when (it) {
                 is ApiResult.Success -> {
                     binding.tvNoDataFound.isVisible = it.data.data.isEmpty()
+
+
                     binding.rvSearchProduct.adapter =
                         SearchProductAdapter(it.data.data) { productId ->
                             viewModel.addRemoveWishList(
