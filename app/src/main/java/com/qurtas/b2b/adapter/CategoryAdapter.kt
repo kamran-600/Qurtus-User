@@ -2,6 +2,9 @@ package com.qurtas.b2b.adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.appcompat.content.res.AppCompatResources
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.colorResource
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.qurtas.b2b.R
@@ -50,6 +53,7 @@ class CategoryAdapter(
 
 
             llTop.isSelected = position == selectedPosition
+            tvCategoryName.setTextColor(root.context.getColor(if (position == selectedPosition) R.color.project_color else R.color.black))
             root.setOnClickListener {
                 if (selectedPosition != position) {
                     selectedPosition = position

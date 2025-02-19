@@ -104,7 +104,6 @@
         android:layout_marginStart="10sp"
         android:layout_marginTop="10dp"
         android:fontFamily="@font/outfit_medium"
-        android:text="Men’s Fashion"
         android:textColor="@color/black"
         android:textSize="14sp"
         app:layout_constraintStart_toEndOf="@id/nsCategory"
