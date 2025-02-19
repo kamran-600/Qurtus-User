@@ -107,7 +107,7 @@
     <string name="my_profile">my profile</string>
     <string name="please_enter_amount">Please enter amount</string>
     <string name="refunds">Refunds</string>
-    <string name="_5_units_left_hurry">5 units left Hurry!</string>
+    <string name="units_left_hurry">units left Hurry!</string>
     <string name="ahmed_farhan">Ahmed Farhan</string>
     <string name="see_more"><u>See More</u></string>
 </resources>

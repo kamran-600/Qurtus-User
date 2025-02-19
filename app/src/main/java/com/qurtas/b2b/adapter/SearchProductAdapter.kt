@@ -4,11 +4,15 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
+import com.qurtas.b2b.R
 import com.qurtas.b2b.databinding.ListItemHomeBinding
+import com.qurtas.b2b.dataclass.ProductSearchResponse
 import com.qurtas.b2b.utils.SharedPreference
 
-class SearchProductAdapter() :
-    RecyclerView.Adapter<SearchProductAdapter.HomeViewHolder>() {
+class SearchProductAdapter(
+    private val searchList: List<ProductSearchResponse.Data>, val onClickItem: (productId:String) -> Unit
+) : RecyclerView.Adapter<SearchProductAdapter.HomeViewHolder>() {
 
     inner class HomeViewHolder(val binding: ListItemHomeBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -20,16 +24,36 @@ class SearchProductAdapter() :
     }
 
     override fun getItemCount(): Int {
-        return 10
+        return searchList.size
     }
 
     override fun onBindViewHolder(holder: HomeViewHolder, position: Int) {
+        val item = searchList[position]
         holder.binding.apply {
-
             if (SharedPreference.get(root.context).profileStatus == 1) {
                 tvPrice.isVisible = true
                 tvPriceStrikethrough.isVisible = true
                 tvSold.isVisible = true
+            }
+            Glide.with(root.context).load(item.image).into(ivItemImage)
+            if (item.wishListStatus == 0) ivAddFavorite.setImageResource(R.drawable.heart) else ivAddFavorite.setImageResource(
+                R.drawable.heart_fill
+            )
+
+
+            tvName.text =
+                if (SharedPreference.get(root.context).selectedLanguage == "ar") item.productName_ar
+                else item.productName_en
+
+            tvPrice.text = item.selling_price + " د.ع"
+            tvPriceStrikethrough.text = item.mrp
+            tvSold.text = "Sold ${item.direct_price}"
+
+            tvItemCount.text = item.qty + " " + root.context.getString(R.string.units_left_hurry)
+
+
+            ivAddFavorite.setOnClickListener {
+                onClickItem(item.id.toString())
             }
 
         }

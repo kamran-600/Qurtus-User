@@ -34,9 +34,10 @@ object QurtasConstants {
 
     //m3
     const val banner = "$API/user/banner"
-    const val AddOrRemove_wishlist = "$API/user/AddOrRemove_wishlist"
-    const val SubCategoriProductAndSearch = "$API/user/product/search"
-
+    const val addOrRemove_wishlist = "$API/user/AddOrRemove_wishlist"
+    const val subCategoriProductAndSearch = "$API/user/product/search"
+    const val showWishList = "$API/user/showwishlist"
+    const val searchProduct = "$API/user/product/list/search"
 
 
 }

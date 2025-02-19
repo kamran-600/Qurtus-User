@@ -3,6 +3,8 @@ package com.qurtas.b2b.activity
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.window.OnBackInvokedDispatcher
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
@@ -12,6 +14,7 @@ import androidx.navigation.NavController
 import androidx.navigation.NavDestination
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.qurtas.b2b.R
 import com.qurtas.b2b.databinding.ActivityMainBinding
 import com.qurtas.b2b.fragments.category.CategoryFragment
@@ -39,55 +42,23 @@ class MainActivity : AppCompatActivity() {
 
         sharedPreference.isLongedIn = "1"
 
+        onBackPress()
+
         initView()
-
-
-        /*  binding.apply {
-              // Make it default selected
-              updateSelection(ivHome)
-              replaceFragment(HomeFragment())
-
-              ivHome.setOnClickListener { v ->
-                  updateSelection(v)
-                  replaceFragment(HomeFragment())
-              }
-              ivProfile.setOnClickListener { v ->
-                  updateSelection(v)
-                  replaceFragment(MyProfileFragment())
-              }
-              ivCategory.setOnClickListener { v ->
-                  updateSelection(v)
-                  replaceFragment(CategoryFragment())
-              }
-              ivMyOrder.setOnClickListener { v ->
-                  updateSelection(v)
-                  replaceFragment(MyOrderFragment())
-              }
-          }*/
     }
 
-    /*    private fun replaceFragment(fragment: Fragment) {
-            val fragmentManager: FragmentManager = supportFragmentManager
-            val transaction: FragmentTransaction = fragmentManager.beginTransaction()
-            transaction.replace(R.id.fragment_container_main, fragment)
-            transaction.addToBackStack(null).commit()
-        }
-
-        private fun updateSelection(selectedView: View) {
-            binding.apply {
-                ivHome.setImageResource(R.drawable.home_unselected)
-                ivCategory.setImageResource(R.drawable.category_unselected)
-                ivMyOrder.setImageResource(R.drawable.my_order_unselected)
-                ivProfile.setImageResource(R.drawable.profile_unselected)
-
-                when (selectedView) {
-                    ivHome -> ivHome.setImageResource(R.drawable.home_selected)
-                    ivCategory -> ivCategory.setImageResource(R.drawable.category_selected)
-                    ivMyOrder -> ivMyOrder.setImageResource(R.drawable.my_order_selected)
-                    ivProfile -> ivProfile.setImageResource(R.drawable.my_profile_selected)
+    private fun onBackPress() {
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNav)
+                if (bottomNav.selectedItemId != R.id.home) {
+                    bottomNav.selectedItemId = R.id.home
+                } else {
+                    finish()
                 }
             }
-        }*/
+        })
+    }
 
     private fun initView() {
         val navHostFragment =
@@ -95,6 +66,7 @@ class MainActivity : AppCompatActivity() {
         navHostFragment?.let { navController ->
             binding.bottomNav.setupWithNavController(navController.navController)
         }
+
 
     }
 }

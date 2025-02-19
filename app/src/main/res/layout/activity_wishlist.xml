@@ -49,7 +49,6 @@
         android:layout_marginHorizontal="20dp"
         android:layout_marginTop="10dp"
         android:fontFamily="@font/outfit_semi_bold"
-        android:text="2 Items in Wishlist"
         android:textColor="#CC000000"
         android:textSize="20sp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -67,4 +66,20 @@
         app:spanCount="2"
         tools:itemCount="12"
         tools:listitem="@layout/list_item_home_all" />
+
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvNoDataFound"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="45dp"
+        android:fontFamily="@font/outfit_semi_bold"
+        android:text="No Items in Wishlist"
+        android:textColor="@color/black"
+        android:textSize="18sp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/rvWishlist" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

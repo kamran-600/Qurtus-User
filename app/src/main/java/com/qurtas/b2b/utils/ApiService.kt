@@ -24,11 +24,15 @@ import com.qurtas.b2b.dataclass.BannerResponse
 import com.qurtas.b2b.dataclass.GeneratePdfResponse
 import com.qurtas.b2b.dataclass.ProductBySubCategoryRequest
 import com.qurtas.b2b.dataclass.ProductBySubCategoryResponse
+import com.qurtas.b2b.dataclass.ProductSearchRequest
+import com.qurtas.b2b.dataclass.ProductSearchResponse
 import com.qurtas.b2b.dataclass.ResendOtpRequest
 import com.qurtas.b2b.dataclass.WalletTransactionResponse
+import com.qurtas.b2b.dataclass.WishListDisplayResponse
 import okhttp3.MultipartBody
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.Multipart
 import retrofit2.http.POST
@@ -119,17 +123,30 @@ interface ApiService {
     ): Response<BannerResponse>
 
 
-    @POST(QurtasConstants.AddOrRemove_wishlist)
+    @POST(QurtasConstants.addOrRemove_wishlist)
     suspend fun addRemoveWishList(
         @Header("Authorization") token: String,
         @Body request: AddOrRemoveWishlistRequest
     ): Response<AddOrRemoveWishlistResponse>
 
 
-    @POST(QurtasConstants.SubCategoriProductAndSearch)
+    @POST(QurtasConstants.subCategoriProductAndSearch)
     suspend fun SubCategoryProductAndSearch(
         @Header("Authorization") token: String,
         @Body request: ProductBySubCategoryRequest
     ): Response<ProductBySubCategoryResponse>
+
+
+    @GET(QurtasConstants.showWishList)
+    suspend fun showWishList(
+        @Header("Authorization") token: String,
+    ): Response<WishListDisplayResponse>
+
+
+    @POST(QurtasConstants.searchProduct)
+    suspend fun searchProduct(
+        @Header("Authorization") token: String,
+        @Body request: ProductSearchRequest
+    ): Response<ProductSearchResponse>
 
 }

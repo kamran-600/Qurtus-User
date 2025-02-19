@@ -14,6 +14,8 @@ import com.qurtas.b2b.dataclass.LoginResponseDataClass
 import com.qurtas.b2b.dataclass.LogoutResponseDataClass
 import com.qurtas.b2b.dataclass.ProductBySubCategoryRequest
 import com.qurtas.b2b.dataclass.ProductBySubCategoryResponse
+import com.qurtas.b2b.dataclass.ProductSearchRequest
+import com.qurtas.b2b.dataclass.ProductSearchResponse
 import com.qurtas.b2b.dataclass.RegisterUserRequest
 import com.qurtas.b2b.dataclass.RegisterUserResponseDataClass
 import com.qurtas.b2b.dataclass.ResendOtpRequest
@@ -26,6 +28,7 @@ import com.qurtas.b2b.dataclass.UploadImageResponseDataClass
 import com.qurtas.b2b.dataclass.VerifyOtpRequest
 import com.qurtas.b2b.dataclass.VerifyOtpResponseDataClass
 import com.qurtas.b2b.dataclass.WalletTransactionResponse
+import com.qurtas.b2b.dataclass.WishListDisplayResponse
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ApiService
 import com.qurtas.b2b.utils.NetworkConnectionInterceptor
@@ -176,6 +179,24 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
     ): ApiResult<ProductBySubCategoryResponse> {
         return safeApiCall({
             service.SubCategoryProductAndSearch(accessToken, request)
+        }, "")
+    }
+
+
+    suspend fun showWishList(
+        accessToken: String
+    ): ApiResult<WishListDisplayResponse> {
+        return safeApiCall({
+            service.showWishList(accessToken)
+        }, "")
+    }
+
+    suspend fun searchProduct(
+        accessToken: String,
+        request: ProductSearchRequest
+    ): ApiResult<ProductSearchResponse> {
+        return safeApiCall({
+            service.searchProduct(accessToken, request)
         }, "")
     }
 

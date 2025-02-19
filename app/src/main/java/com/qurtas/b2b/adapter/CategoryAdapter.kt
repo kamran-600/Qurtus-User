@@ -10,12 +10,15 @@ import com.qurtas.b2b.dataclass.CategoryResponse
 import com.qurtas.b2b.utils.SharedPreference
 
 class CategoryAdapter(
-    val categoryList: List<CategoryResponse.Data>,
+    val categoryList: List<CategoryResponse.Data>, val selectedCategoryId: Int? = null,
     val onItemClick: (Int, String) -> Unit
 ) :
     RecyclerView.Adapter<CategoryAdapter.CategoryViewHolder>() {
 
-    private var selectedPosition = 0
+    val position =
+        categoryList.indexOf(categoryList.find { it.id == selectedCategoryId } ?: categoryList[0])
+
+    private var selectedPosition = position
 
     inner class CategoryViewHolder(val binding: ListItemCategoryBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -36,16 +39,16 @@ class CategoryAdapter(
 
 
     override fun onBindViewHolder(holder: CategoryAdapter.CategoryViewHolder, position: Int) {
+
         val item = categoryList[position]
+
         holder.binding.apply {
 
             Glide.with(root.context).load(item.image).into(ivCategory)
+            tvCategoryName.text =
+                if (SharedPreference.get(root.context).selectedLanguage == "ar") item.name_ar else item.name_en
 
-            tvCategoryName.text = if (SharedPreference.get(root.context).selectedLanguage == "ar") {
-                item.name_ar
-            } else {
-                item.name_en
-            }
+
             llTop.isSelected = position == selectedPosition
             root.setOnClickListener {
                 if (selectedPosition != position) {
@@ -55,6 +58,7 @@ class CategoryAdapter(
                 }
             }
 
+
         }
 
 
@@ -62,5 +66,6 @@ class CategoryAdapter(
 
     fun selectFirstItem() {
         onItemClick(categoryList[selectedPosition].id, categoryList[selectedPosition].name_en)
+
     }
 }

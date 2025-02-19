@@ -30,6 +30,9 @@ import java.io.File
 import android.location.Location
 import com.google.android.gms.location.LocationServices
 import android.os.Looper
+import android.view.KeyEvent
+import android.view.inputmethod.EditorInfo
+import android.widget.EditText
 import com.google.android.gms.location.*
 
 @SuppressLint("MissingPermission")
@@ -50,7 +53,11 @@ fun Context.getLatLong(callback: (Double?, Double?) -> Unit) {
         }
     }
 
-    fusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, Looper.getMainLooper())
+    fusedLocationClient.requestLocationUpdates(
+        locationRequest,
+        locationCallback,
+        Looper.getMainLooper()
+    )
 }
 
 
@@ -84,6 +91,29 @@ fun Fragment.moveActivity(activity: AppCompatActivity) {
 
 fun Context.showToast(message: String) {
     Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+}
+
+
+fun log(message: String) {
+    Log.d("TAG", "Your msg: $message")
+}
+
+
+fun EditText.onSearch(action: (String) -> Unit) {
+    this.setOnEditorActionListener { _, actionId, event ->
+        if (actionId == EditorInfo.IME_ACTION_SEARCH || actionId == EditorInfo.IME_ACTION_DONE ||
+            event?.action == KeyEvent.ACTION_DOWN && event.keyCode == KeyEvent.KEYCODE_ENTER
+        ) {
+
+            val query = this.text.toString().trim()
+            if (query.isNotEmpty()) {
+                action(query)
+            }
+            true
+        } else {
+            false
+        }
+    }
 }
 
 

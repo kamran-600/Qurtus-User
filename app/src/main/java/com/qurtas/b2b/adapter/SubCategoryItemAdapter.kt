@@ -9,7 +9,7 @@ import com.qurtas.b2b.dataclass.SubCategoryResponse
 import com.qurtas.b2b.utils.SharedPreference
 
 class SubCategoryItemAdapter(
-    val subCategoryList: List<SubCategoryResponse.Data>,
+    private val subCategoryList: List<SubCategoryResponse.Data>,
     val onItemClick: (subCategoryId: Int, categoryId: Int) -> Unit
 ) :
     RecyclerView.Adapter<SubCategoryItemAdapter.ViewHolder>() {

@@ -4,12 +4,15 @@ import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.qurtas.b2b.R
 import com.qurtas.b2b.databinding.ListItemHomeAllBinding
 import com.qurtas.b2b.dataclass.ProductBySubCategoryResponse
 import com.qurtas.b2b.utils.SharedPreference
 
-class ProductAdapter(val itemList: List<ProductBySubCategoryResponse.Data>) :
-    RecyclerView.Adapter<ProductAdapter.ViewHolder>() {
+class ProductAdapter(
+    val itemList: List<ProductBySubCategoryResponse.Data>,
+    val onClickItem: (productId: String) -> Unit
+) : RecyclerView.Adapter<ProductAdapter.ViewHolder>() {
     inner class ViewHolder(val binding: ListItemHomeAllBinding) :
         RecyclerView.ViewHolder(binding.root)
 
@@ -35,15 +38,24 @@ class ProductAdapter(val itemList: List<ProductBySubCategoryResponse.Data>) :
                 tvName.text = item.productName_ar
             } else tvName.text = item.productName_en
 
-            tvSold.text = "Sold " + item.selling_price
-            tvPrice.text = item.selling_price
-            tvPriceStrikethrough.text = item.direct_price
+            tvSold.text = "Sold " + item.qtysold
+            tvPrice.text = item.selling_price + " د.ع"
+            tvPriceStrikethrough.text = item.mrp
+            tvItemCount.text = item.qty + " " + root.context.getString(R.string.units_left_hurry)
 
+
+            if (item.wishListStatus == 1) ivAddFavorite.setImageResource(R.drawable.heart_fill) else ivAddFavorite.setImageResource(
+                R.drawable.heart
+            )
 
             if (SharedPreference.get(root.context).profileStatus == 1) {
                 tvPrice.isVisible = true
                 tvPriceStrikethrough.isVisible = true
                 tvSold.isVisible = true
+            }
+
+            ivAddFavorite.setOnClickListener {
+                onClickItem(item.id.toString())
             }
         }
     }

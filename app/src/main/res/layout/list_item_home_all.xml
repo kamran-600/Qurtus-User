@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginHorizontal="5dp"
     android:paddingBottom="25dp"
     tools:context=".fragments.home.HomeFragment">
 
@@ -65,11 +66,11 @@
             app:layout_constraintStart_toStartOf="parent">
 
             <TextView
-                android:id="@+id/tv_item_name"
+                android:id="@+id/tvItemCount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/outfit_medium"
-                android:text="@string/_5_units_left_hurry"
+                android:text="@string/units_left_hurry"
                 android:textColor="#D31D1D"
                 android:textSize="@dimen/_11ssp"
                 app:layout_constraintBottom_toBottomOf="parent"

@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
 import com.qurtas.b2b.adapter.CategoryAdapter
 import com.qurtas.b2b.adapter.SubCategoryItemAdapter
@@ -55,7 +56,10 @@ class CategoryFragment : Fragment() {
     }
 
     private fun observer() {
-
+        var categoryId = 0
+        setFragmentResultListener("category_request") { _, bundle ->
+            categoryId = bundle.getInt("category_id")
+        }
         viewModel.allCategoryListResponse.observe(viewLifecycleOwner) {
             ProgressDialogUtils.getInstance().hideProgress()
 
@@ -64,7 +68,7 @@ class CategoryFragment : Fragment() {
                     val categoryList = it.data.data
 
                     if (categoryList.isNotEmpty()) {
-                        val adapter = CategoryAdapter(categoryList) { id, name ->
+                        val adapter = CategoryAdapter(categoryList,categoryId) { id, name ->
                             viewModel.getSubCategoryList(
                                 SharedPreference.get(requireContext()).accessToken.toString(),
                                 request = SubCategoryRequest(category_id = id.toString())

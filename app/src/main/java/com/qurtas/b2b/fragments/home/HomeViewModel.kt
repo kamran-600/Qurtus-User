@@ -10,6 +10,9 @@ import com.qurtas.b2b.dataclass.AddOrRemoveWishlistResponse
 import com.qurtas.b2b.dataclass.BannerResponse
 import com.qurtas.b2b.dataclass.ProductBySubCategoryRequest
 import com.qurtas.b2b.dataclass.ProductBySubCategoryResponse
+import com.qurtas.b2b.dataclass.ProductSearchRequest
+import com.qurtas.b2b.dataclass.ProductSearchResponse
+import com.qurtas.b2b.dataclass.WishListDisplayResponse
 import com.qurtas.b2b.utils.ApiResult
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
@@ -57,6 +60,34 @@ class HomeViewModel @Inject constructor(private val authRepository: AuthReposito
             _subCategoriProductAndSearch.value = ApiResult.Loading
             val response = authRepository.SubCategoryProductAndSearch(accessToken, request)
             _subCategoriProductAndSearch.value = response
+        }
+    }
+
+
+    private val _showWishList: MutableLiveData<ApiResult<WishListDisplayResponse>> =
+        MutableLiveData()
+    val showWishListResponse: LiveData<ApiResult<WishListDisplayResponse>> =
+        _showWishList
+
+    fun showWishList(accessToken: String) {
+        viewModelScope.launch {
+            _showWishList.value = ApiResult.Loading
+            val response = authRepository.showWishList(accessToken)
+            _showWishList.value = response
+        }
+    }
+
+
+    private val _searchProduct: MutableLiveData<ApiResult<ProductSearchResponse>> =
+        MutableLiveData()
+    val searchProductResponse: LiveData<ApiResult<ProductSearchResponse>> =
+        _searchProduct
+
+    fun searchProduct(accessToken: String, request: ProductSearchRequest) {
+        viewModelScope.launch {
+            _searchProduct.value = ApiResult.Loading
+            val response = authRepository.searchProduct(accessToken, request)
+            _searchProduct.value = response
         }
     }
 

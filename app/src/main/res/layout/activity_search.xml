@@ -129,13 +129,30 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="15dp"
                 android:clipToPadding="false"
-                android:orientation="horizontal"
+                android:orientation="vertical"
                 android:paddingStart="8dp"
                 android:paddingEnd="8dp"
+                android:paddingBottom="20dp"
                 app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tvSearchProduct"
-                app:spanCount="1"
+                app:spanCount="2"
                 tools:listitem="@layout/list_item_home" />
+
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvNoDataFound"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="40dp"
+                android:fontFamily="@font/outfit_semi_bold"
+                android:text="No Product Found"
+                android:textColor="@color/black"
+                android:textSize="18sp"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/rvSearchProduct" />
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>

@@ -6,7 +6,9 @@ import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.setFragmentResult
 import androidx.fragment.app.viewModels
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.qurtas.b2b.R
@@ -121,6 +123,7 @@ class HomeFragment : Fragment() {
                     showToast(it.exception.message.toString())
 
                 }
+
                 is ApiResult.Loading -> {
                     ProgressDialogUtils.getInstance().showProgress(requireContext(), false)
                 }
@@ -136,10 +139,12 @@ class HomeFragment : Fragment() {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {
-                    binding.rvFeaturedCategories.adapter = FeaturedCategoriesAdapter(it.data.data) {
-                        requireActivity().findViewById<BottomNavigationView>(R.id.bottomNav).selectedItemId =
-                            R.id.category
-                    }
+                    binding.rvFeaturedCategories.adapter =
+                        FeaturedCategoriesAdapter(it.data.data) { id ->
+                            setFragmentResult("category_request", bundleOf("category_id" to id))
+                            requireActivity().findViewById<BottomNavigationView>(R.id.bottomNav).selectedItemId =
+                                R.id.category
+                        }
                 }
 
                 is ApiResult.APIError -> {

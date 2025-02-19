@@ -1,7 +1,7 @@
 package com.qurtas.b2b.dataclass
 
 data class AddOrRemoveWishlistResponse(
-    val `data`: String,
+    val `data`: Any,
     val message: String,
     val status: String
 )
