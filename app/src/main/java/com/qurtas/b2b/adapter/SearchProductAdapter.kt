@@ -6,20 +6,21 @@ import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.qurtas.b2b.R
-import com.qurtas.b2b.databinding.ListItemHomeBinding
+import com.qurtas.b2b.databinding.ListItemHomeAllBinding
 import com.qurtas.b2b.dataclass.ProductSearchResponse
 import com.qurtas.b2b.utils.SharedPreference
 
 class SearchProductAdapter(
-    private val searchList: List<ProductSearchResponse.Data>, val onClickItem: (productId:String) -> Unit
+    private val searchList: List<ProductSearchResponse.Data>,
+    val onClickItem: (productId: String) -> Unit
 ) : RecyclerView.Adapter<SearchProductAdapter.HomeViewHolder>() {
 
-    inner class HomeViewHolder(val binding: ListItemHomeBinding) :
+    inner class HomeViewHolder(val binding: ListItemHomeAllBinding) :
         RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): HomeViewHolder {
         return HomeViewHolder(
-            ListItemHomeBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+            ListItemHomeAllBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         )
     }
 

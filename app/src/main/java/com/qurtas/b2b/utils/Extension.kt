@@ -33,6 +33,7 @@ import android.os.Looper
 import android.view.KeyEvent
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
+import androidx.core.widget.addTextChangedListener
 import com.google.android.gms.location.*
 
 @SuppressLint("MissingPermission")
@@ -100,19 +101,17 @@ fun log(message: String) {
 
 
 fun EditText.onSearch(action: (String) -> Unit) {
-    this.setOnEditorActionListener { _, actionId, event ->
-        if (actionId == EditorInfo.IME_ACTION_SEARCH || actionId == EditorInfo.IME_ACTION_DONE ||
-            event?.action == KeyEvent.ACTION_DOWN && event.keyCode == KeyEvent.KEYCODE_ENTER
-        ) {
 
-            val query = this.text.toString().trim()
-            if (query.isNotEmpty()) {
-                action(query)
-            }
-            true
-        } else {
-            false
+    this.addTextChangedListener(afterTextChanged = {
+        if (it.isNullOrEmpty()) {
+            action("")
         }
+    })
+    this.setOnEditorActionListener { _, _, _ ->
+
+        val query = this.text.toString().trim()
+        action(query)
+        true
     }
 }
 

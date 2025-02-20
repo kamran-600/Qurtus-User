@@ -7,13 +7,18 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.core.widget.addTextChangedListener
 import com.qurtas.b2b.adapter.ProductAdapter
+import com.qurtas.b2b.adapter.SearchProductAdapter
 import com.qurtas.b2b.databinding.ActivityProductBinding
 import com.qurtas.b2b.dataclass.AddOrRemoveWishlistRequest
 import com.qurtas.b2b.dataclass.ProductBySubCategoryRequest
+import com.qurtas.b2b.dataclass.ProductBySubCategoryResponse
+import com.qurtas.b2b.dataclass.ProductSearchRequest
+import com.qurtas.b2b.dataclass.ProductSearchResponse
 import com.qurtas.b2b.fragments.home.HomeViewModel
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
+import com.qurtas.b2b.utils.onSearch
 import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.statusBarTransparent
 import dagger.hilt.android.AndroidEntryPoint
@@ -40,7 +45,14 @@ class ProductActivity : AppCompatActivity() {
 
     private fun initView() {
         // hit api
-        subCategoryProductAndSearch()
+
+        if (intent.getStringExtra("from_search") == "from_search") {
+            binding.etSearchBar.setText(intent.getStringExtra("search_query"))
+            searchProductApi(intent.getStringExtra("search_query") ?: "")
+        } else {
+            subCategoryProductAndSearch()
+        }
+
 
     }
 
@@ -50,13 +62,48 @@ class ProductActivity : AppCompatActivity() {
             finish()
         }
 
-        binding.etSearchBar.addTextChangedListener {
+        binding.etSearchBar.onSearch {
+            if (intent.getStringExtra("from_search") == "from_search") {
+                searchProductApi(it.toString())
+            } else {
             subCategoryProductAndSearch(it.toString())
+            }
         }
 
     }
 
     private fun observer() {
+
+        viewModel.searchProductResponse.observe(this) {
+            ProgressDialogUtils.getInstance().hideProgress()
+            when (it) {
+                is ApiResult.Success -> {
+                    binding.tvNoDataFound.isVisible = it.data.data.isEmpty()
+                    val adapter = SearchProductAdapter(it.data.data) { productId ->
+                        viewModel.addRemoveWishList(
+                            "Bearer " + SharedPreference.get(this).accessToken.toString(),
+                            request = AddOrRemoveWishlistRequest(product_id = productId),
+                        )
+                    }
+                    binding.rvProduct.adapter = adapter
+//                    showToast(it.data.message)
+                }
+
+                is ApiResult.APIError -> {
+                    showToast(it.string)
+                }
+
+                is ApiResult.Error -> {
+                    showToast(it.exception.message.toString())
+                }
+
+                is ApiResult.Loading -> {
+                    ProgressDialogUtils.getInstance().showProgress(this@ProductActivity, false)
+                }
+            }
+
+        }
+
 
         viewModel.subCategoryProductAndSearchResponse.observe(this) {
             ProgressDialogUtils.getInstance().hideProgress()
@@ -64,7 +111,9 @@ class ProductActivity : AppCompatActivity() {
                 is ApiResult.Success -> {
                     binding.tvNoDataFound.isVisible = it.data.data.isEmpty()
 
-                    val adapter = ProductAdapter(it.data.data) { productId ->
+                    val adapter = ProductAdapter(
+                        itemList = it.data.data
+                    ) { productId ->
                         viewModel.addRemoveWishList(
                             "Bearer " + SharedPreference.get(this).accessToken.toString(),
                             request = AddOrRemoveWishlistRequest(product_id = productId),
@@ -87,13 +136,12 @@ class ProductActivity : AppCompatActivity() {
                 }
             }
         }
-
         viewModel.addRemoveWishListResponse.observe(this) {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {
                     subCategoryProductAndSearch()
-//                    showToast(it.data.message)
+                    showToast(it.data.message)
                 }
 
                 is ApiResult.APIError -> {
@@ -122,4 +170,13 @@ class ProductActivity : AppCompatActivity() {
             )
         )
     }
+
+    private fun searchProductApi(query: String = "") {
+        viewModel.searchProduct(
+            "Bearer " + SharedPreference.get(this).accessToken.toString(),
+            ProductSearchRequest(search = query)
+        )
+    }
+
+
 }

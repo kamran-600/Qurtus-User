@@ -35,14 +35,14 @@
             android:fontFamily="@font/outfit_regular"
             android:text="@string/ahmed_farhan"
             android:textColor="@color/white"
-            android:textSize="15dp"
+            android:textSize="15sp"
             app:layout_constraintBottom_toBottomOf="@+id/iv_user_image"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/iv_user_image"
             app:layout_constraintTop_toTopOf="@+id/iv_user_image" />
 
         <TextView
-                android:id="@+id/tv_user_contact"
+            android:id="@+id/tv_user_contact"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="20dp"
@@ -135,7 +135,7 @@
                     android:layout_marginStart="@dimen/_10sdp"
                     android:text="@string/loyalty_points"
                     android:textColor="@color/project_color"
-                    android:textSize="@dimen/_11ssp"
+                    android:textSize="14sp"
                     app:layout_constraintBottom_toBottomOf="@+id/iv_loyalty"
                     app:layout_constraintStart_toEndOf="@+id/iv_loyalty"
                     app:layout_constraintTop_toTopOf="@+id/iv_loyalty" />
@@ -170,7 +170,7 @@
                     android:layout_marginStart="@dimen/_10sdp"
                     android:text="@string/my_saved_cards"
                     android:textColor="@color/project_color"
-                    android:textSize="@dimen/_11ssp"
+                    android:textSize="14sp"
                     app:layout_constraintBottom_toBottomOf="@+id/iv_my_saved_cards"
                     app:layout_constraintStart_toEndOf="@+id/iv_my_saved_cards"
                     app:layout_constraintTop_toTopOf="@+id/iv_my_saved_cards" />
@@ -187,28 +187,20 @@
                 app:layout_constraintStart_toStartOf="@id/guideline_1"
                 app:layout_constraintTop_toTopOf="parent">
 
-                <ImageView
-                    android:id="@+id/iv_wishlist"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_15sdp"
-                    android:background="@drawable/wishlist"
-                    android:contentDescription="@string/app_name"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
                 <TextView
                     android:id="@+id/tv_wishlist"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_10sdp"
+                    android:drawableStart="@drawable/wishlist"
+                    android:drawablePadding="8dp"
+                    android:gravity="center_vertical|center"
                     android:text="@string/wishlist"
                     android:textColor="@color/project_color"
-                    android:textSize="@dimen/_11ssp"
-                    app:layout_constraintBottom_toBottomOf="@+id/iv_wishlist"
-                    app:layout_constraintStart_toEndOf="@+id/iv_wishlist"
-                    app:layout_constraintTop_toTopOf="@+id/iv_wishlist" />
+                    android:textSize="14sp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -223,28 +215,21 @@
                 app:layout_constraintTop_toBottomOf="@+id/cl_wish_list">
 
 
-                <ImageView
-                    android:id="@+id/iv_saved_addresses"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_15sdp"
-                    android:background="@drawable/saved_addresses"
-                    android:contentDescription="@string/app_name"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
                 <TextView
                     android:id="@+id/tv_saved_addresses"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_marginEnd="5dp"
+                    android:drawableStart="@drawable/saved_addresses"
+                    android:drawablePadding="8dp"
                     android:text="@string/saved_addresses"
                     android:textColor="@color/project_color"
-                    android:textSize="@dimen/_11ssp"
-                    app:layout_constraintBottom_toBottomOf="@+id/iv_saved_addresses"
-                    app:layout_constraintStart_toEndOf="@+id/iv_saved_addresses"
-                    app:layout_constraintTop_toTopOf="@+id/iv_saved_addresses" />
+                    android:textSize="14sp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 

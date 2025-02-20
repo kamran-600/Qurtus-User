@@ -1,5 +1,6 @@
 package com.qurtas.b2b.utils
 
+import com.qurtas.b2b.adapter.ProductHistorySingleClearResponse
 import com.qurtas.b2b.dataclass.AddMoneyCompletePaymentRequest
 import com.qurtas.b2b.dataclass.AddMoneyCompletePaymentResponse
 import com.qurtas.b2b.dataclass.AddMoneyWalletRequest
@@ -24,11 +25,14 @@ import com.qurtas.b2b.dataclass.BannerResponse
 import com.qurtas.b2b.dataclass.GeneratePdfResponse
 import com.qurtas.b2b.dataclass.ProductBySubCategoryRequest
 import com.qurtas.b2b.dataclass.ProductBySubCategoryResponse
+import com.qurtas.b2b.dataclass.ProductHistoryClearAllResponse
 import com.qurtas.b2b.dataclass.ProductSearchRequest
 import com.qurtas.b2b.dataclass.ProductSearchResponse
 import com.qurtas.b2b.dataclass.ResendOtpRequest
 import com.qurtas.b2b.dataclass.WalletTransactionResponse
 import com.qurtas.b2b.dataclass.WishListDisplayResponse
+import com.qurtas.b2b.dataclass.ProductHistoryDisplayResponse
+import com.qurtas.b2b.dataclass.ProductHistorySingleClearRequest
 import okhttp3.MultipartBody
 import retrofit2.Response
 import retrofit2.http.Body
@@ -148,5 +152,25 @@ interface ApiService {
         @Header("Authorization") token: String,
         @Body request: ProductSearchRequest
     ): Response<ProductSearchResponse>
+
+
+    @GET(QurtasConstants.productHistoryDisplay)
+    suspend fun productHistoryDisplay(
+        @Header("Authorization") token: String,
+    ): Response<ProductHistoryDisplayResponse>
+
+
+    @POST(QurtasConstants.productHistorySingleClear)
+    suspend fun productHistorySingleClear(
+        @Header("Authorization") token: String,
+        @Body request: ProductHistorySingleClearRequest
+    ): Response<ProductHistorySingleClearResponse>
+
+
+    @POST(QurtasConstants.productHistoryClearAll)
+    suspend fun productHistoryClearAll(
+        @Header("Authorization") token: String,
+    ): Response<ProductHistoryClearAllResponse>
+
 
 }

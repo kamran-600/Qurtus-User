@@ -4,15 +4,19 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.qurtas.b2b.adapter.ProductHistorySingleClearResponse
 import com.qurtas.b2b.authRepo.AuthRepository
 import com.qurtas.b2b.dataclass.AddOrRemoveWishlistRequest
 import com.qurtas.b2b.dataclass.AddOrRemoveWishlistResponse
 import com.qurtas.b2b.dataclass.BannerResponse
 import com.qurtas.b2b.dataclass.ProductBySubCategoryRequest
 import com.qurtas.b2b.dataclass.ProductBySubCategoryResponse
+import com.qurtas.b2b.dataclass.ProductHistoryClearAllResponse
 import com.qurtas.b2b.dataclass.ProductSearchRequest
 import com.qurtas.b2b.dataclass.ProductSearchResponse
 import com.qurtas.b2b.dataclass.WishListDisplayResponse
+import com.qurtas.b2b.dataclass.ProductHistoryDisplayResponse
+import com.qurtas.b2b.dataclass.ProductHistorySingleClearRequest
 import com.qurtas.b2b.utils.ApiResult
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
@@ -88,6 +92,52 @@ class HomeViewModel @Inject constructor(private val authRepository: AuthReposito
             _searchProduct.value = ApiResult.Loading
             val response = authRepository.searchProduct(accessToken, request)
             _searchProduct.value = response
+        }
+    }
+
+
+    private val _productHistoryDisplay: MutableLiveData<ApiResult<ProductHistoryDisplayResponse>> =
+        MutableLiveData()
+    val productHistoryDisplayResponse: LiveData<ApiResult<ProductHistoryDisplayResponse>> =
+        _productHistoryDisplay
+
+    fun productHistoryDisplay(accessToken: String) {
+        viewModelScope.launch {
+            _productHistoryDisplay.value = ApiResult.Loading
+            val response = authRepository.productHistoryDisplay(accessToken)
+            _productHistoryDisplay.value = response
+        }
+    }
+
+
+    private val _productHistorySingleClear: MutableLiveData<ApiResult<ProductHistorySingleClearResponse>> =
+        MutableLiveData()
+    val productHistorySingleClearResponse: LiveData<ApiResult<ProductHistorySingleClearResponse>> =
+        _productHistorySingleClear
+
+    fun productHistorySingleClear(accessToken: String, request: ProductHistorySingleClearRequest) {
+        viewModelScope.launch {
+            _productHistorySingleClear.value = ApiResult.Loading
+            val response = authRepository.productHistorySingleClear(
+                accessToken = accessToken,
+                request = request
+            )
+            _productHistorySingleClear.value = response
+        }
+    }
+
+
+    private val _productHistoryClearAll: MutableLiveData<ApiResult<ProductHistoryClearAllResponse>> =
+        MutableLiveData()
+    val productHistoryClearAllResponse: LiveData<ApiResult<ProductHistoryClearAllResponse>> =
+        _productHistoryClearAll
+
+
+    fun productHistoryClearAll(accessToken: String) {
+        viewModelScope.launch {
+            _productHistoryClearAll.value = ApiResult.Loading
+            val response = authRepository.productHistoryClearAll(accessToken)
+            _productHistoryClearAll.value = response
         }
     }
 

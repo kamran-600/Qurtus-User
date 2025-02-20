@@ -1,12 +1,17 @@
 package com.qurtas.b2b.adapter
 
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.qurtas.b2b.databinding.RecentlySearchItemBinding
+import com.qurtas.b2b.dataclass.ProductHistoryDisplayResponse
 
-class RecentSearchAdapter : RecyclerView.Adapter<RecentSearchAdapter.ViewHolder>() {
+class RecentSearchAdapter(
+    private val searchList: List<ProductHistoryDisplayResponse.Data>,
+    private val onItemCLick: (name: String) -> Unit,
+    private val onClearItem: (id: String) -> Unit
+) :
+    RecyclerView.Adapter<RecentSearchAdapter.ViewHolder>() {
 
     inner class ViewHolder(val binding: RecentlySearchItemBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -18,13 +23,19 @@ class RecentSearchAdapter : RecyclerView.Adapter<RecentSearchAdapter.ViewHolder>
     }
 
     override fun getItemCount(): Int {
-        return 10
+        return searchList.size
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        val item = searchList[position]
         with(holder.binding) {
-            ivCloseIcon.setOnClickListener {
+            tvSearchItem.text = item.name
 
+            ivCloseIcon.setOnClickListener {
+                onClearItem(item.id.toString())
+            }
+            root.setOnClickListener {
+                onItemCLick(item.name.toString())
             }
         }
     }

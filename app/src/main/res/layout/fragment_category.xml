@@ -63,7 +63,7 @@
         android:background="@drawable/rounded_border_search"
         android:drawableEnd="@drawable/baseline_search_24"
         android:gravity="center_vertical"
-        android:hint="@string/search_here"
+        android:hint="@string/search_category"
         android:inputType="text"
         android:paddingStart="@dimen/_15sdp"
         android:paddingEnd="@dimen/_15sdp"

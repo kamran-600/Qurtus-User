@@ -7,12 +7,15 @@ import com.bumptech.glide.Glide
 import com.qurtas.b2b.R
 import com.qurtas.b2b.databinding.ListItemHomeAllBinding
 import com.qurtas.b2b.dataclass.ProductBySubCategoryResponse
+import com.qurtas.b2b.dataclass.ProductSearchResponse
 import com.qurtas.b2b.utils.SharedPreference
 
 class ProductAdapter(
     val itemList: List<ProductBySubCategoryResponse.Data>,
     val onClickItem: (productId: String) -> Unit
 ) : RecyclerView.Adapter<ProductAdapter.ViewHolder>() {
+
+
     inner class ViewHolder(val binding: ListItemHomeAllBinding) :
         RecyclerView.ViewHolder(binding.root)
 
@@ -61,3 +64,7 @@ class ProductAdapter(
     }
 
 }
+
+
+
+

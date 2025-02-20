@@ -47,8 +47,8 @@
             android:id="@+id/iv_item_image"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@drawable/img"
-            android:contentDescription="@string/app_name"
+            android:scaleType="fitXY"
+            android:src="@drawable/img"
             app:layout_constraintBottom_toTopOf="@+id/cl_left_bottom"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -71,7 +71,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/outfit_medium"
                 android:text="@string/units_left_hurry"
-                android:textColor="#D31D1D"
+                android:textColor="#F93B29"
                 android:textSize="@dimen/_11ssp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -98,6 +98,7 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvName"
         android:layout_width="wrap_content"
@@ -107,7 +108,7 @@
         android:fontFamily="@font/outfit_medium"
         android:text="Documents Folder"
         android:textColor="@color/black"
-        android:textSize="14sp"
+        android:textSize="16sp"
         app:layout_constraintStart_toStartOf="@id/clItem"
         app:layout_constraintTop_toBottomOf="@id/clItem" />
 
@@ -120,7 +121,6 @@
         app:layout_constraintBottom_toBottomOf="@+id/tvName"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/tvName" />
-
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvPrice"
@@ -136,7 +136,6 @@
         app:layout_constraintEnd_toStartOf="@id/tvPriceStrikethrough"
         app:layout_constraintStart_toStartOf="@id/tvName"
         app:layout_constraintTop_toBottomOf="@id/tvName" />
-
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvPriceStrikethrough"
@@ -161,7 +160,6 @@
         app:layout_constraintEnd_toEndOf="@id/tvPriceStrikethrough"
         app:layout_constraintStart_toStartOf="@id/tvPriceStrikethrough"
         app:layout_constraintTop_toTopOf="@id/tvPriceStrikethrough" />
-
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvSold"

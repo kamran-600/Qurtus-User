@@ -1,5 +1,6 @@
 package com.qurtas.b2b.authRepo
 
+import com.qurtas.b2b.adapter.ProductHistorySingleClearResponse
 import com.qurtas.b2b.dataclass.AddMoneyCompletePaymentRequest
 import com.qurtas.b2b.dataclass.AddMoneyCompletePaymentResponse
 import com.qurtas.b2b.dataclass.AddMoneyWalletRequest
@@ -14,6 +15,7 @@ import com.qurtas.b2b.dataclass.LoginResponseDataClass
 import com.qurtas.b2b.dataclass.LogoutResponseDataClass
 import com.qurtas.b2b.dataclass.ProductBySubCategoryRequest
 import com.qurtas.b2b.dataclass.ProductBySubCategoryResponse
+import com.qurtas.b2b.dataclass.ProductHistoryClearAllResponse
 import com.qurtas.b2b.dataclass.ProductSearchRequest
 import com.qurtas.b2b.dataclass.ProductSearchResponse
 import com.qurtas.b2b.dataclass.RegisterUserRequest
@@ -29,6 +31,8 @@ import com.qurtas.b2b.dataclass.VerifyOtpRequest
 import com.qurtas.b2b.dataclass.VerifyOtpResponseDataClass
 import com.qurtas.b2b.dataclass.WalletTransactionResponse
 import com.qurtas.b2b.dataclass.WishListDisplayResponse
+import com.qurtas.b2b.dataclass.ProductHistoryDisplayResponse
+import com.qurtas.b2b.dataclass.ProductHistorySingleClearRequest
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ApiService
 import com.qurtas.b2b.utils.NetworkConnectionInterceptor
@@ -197,6 +201,36 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
     ): ApiResult<ProductSearchResponse> {
         return safeApiCall({
             service.searchProduct(accessToken, request)
+        }, "")
+    }
+
+
+    suspend fun productHistoryDisplay(
+        accessToken: String,
+    ): ApiResult<ProductHistoryDisplayResponse> {
+        return safeApiCall({
+            service.productHistoryDisplay(accessToken)
+        }, "")
+    }
+
+
+
+    suspend fun productHistorySingleClear(
+        accessToken: String,request: ProductHistorySingleClearRequest,
+    ): ApiResult<ProductHistorySingleClearResponse> {
+        return safeApiCall({
+            service.productHistorySingleClear(accessToken,request)
+        }, "")
+    }
+
+
+
+
+    suspend fun productHistoryClearAll(
+        accessToken: String,
+    ): ApiResult<ProductHistoryClearAllResponse> {
+        return safeApiCall({
+            service.productHistoryClearAll(accessToken)
         }, "")
     }
 

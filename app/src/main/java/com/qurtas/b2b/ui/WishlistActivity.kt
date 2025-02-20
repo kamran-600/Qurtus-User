@@ -95,7 +95,7 @@ class WishlistActivity : AppCompatActivity() {
             when (it) {
                 is ApiResult.Success -> {
                     viewModel.showWishList("Bearer " + SharedPreference.get(this).accessToken.toString())
-//                    showToast(it.data.message)
+                    showToast(it.data.message)
                 }
 
                 is ApiResult.APIError -> {
