@@ -1,6 +1,8 @@
 package com.qurtas.b2b.adapter
 
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
@@ -11,7 +13,8 @@ import com.qurtas.b2b.utils.log
 
 class ViewPageAdapter(
     val bannerList: List<BannerResponse.Data>,
-    val onItemClick: (categoryId: Int) -> Unit
+    val onItemClick: (categoryId: Int) -> Unit,
+    private val onItemTouch: (action: MotionEvent) -> Boolean
 ) :
     RecyclerView.Adapter<ViewPageAdapter.ViewHolder>() {
     inner class ViewHolder(val binding: HomePageViewPagerItemBinding) :
@@ -31,6 +34,7 @@ class ViewPageAdapter(
         return bannerList.size
     }
 
+    @SuppressLint("ClickableViewAccessibility")
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = bannerList[position]
         holder.binding.apply {
@@ -39,6 +43,10 @@ class ViewPageAdapter(
 
         holder.binding.root.setOnClickListener {
             onItemClick(item.category_id)
+        }
+
+        holder.binding.root.setOnTouchListener { _, event ->
+            return@setOnTouchListener onItemTouch(event)
         }
     }
 }

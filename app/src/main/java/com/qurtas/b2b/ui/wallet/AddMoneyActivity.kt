@@ -123,8 +123,7 @@ class AddMoneyActivity : AppCompatActivity() {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {
-                    openDialog()
-                    /*   showToast(it.data.message)*/
+                    openDialog()/*   showToast(it.data.message)*/
                 }
 
                 is ApiResult.APIError -> {

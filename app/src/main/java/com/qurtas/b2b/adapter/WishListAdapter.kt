@@ -52,7 +52,8 @@ class WishListAdapter(
                 tvSold.text = "Sold ${productItem.qtysold}"
 
                 tvItemCount.text =
-                    productItem.qty + " " + root.context.getString(R.string.units_left_hurry)
+                    (productItem.qty
+                        ?: "0") + " " + root.context.getString(R.string.units_left_hurry)
 
 
 

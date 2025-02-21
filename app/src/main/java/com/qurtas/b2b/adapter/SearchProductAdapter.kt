@@ -50,7 +50,8 @@ class SearchProductAdapter(
             tvPriceStrikethrough.text = item.mrp
             tvSold.text = "Sold ${item.direct_price}"
 
-            tvItemCount.text = item.qty + " " + root.context.getString(R.string.units_left_hurry)
+            tvItemCount.text =
+                (item.qty ?: "0") + " " + root.context.getString(R.string.units_left_hurry)
 
 
             ivAddFavorite.setOnClickListener {

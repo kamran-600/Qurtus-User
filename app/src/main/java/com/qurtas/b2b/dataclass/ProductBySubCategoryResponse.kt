@@ -21,7 +21,7 @@ data class ProductBySubCategoryResponse(
         val productName_ar: String,
         val productName_en: String,
         val product_id: String,
-        val qty: String,
+        val qty: String?,
         val qtysold: Int,
         val `return`: String,
         val selling_price: String,

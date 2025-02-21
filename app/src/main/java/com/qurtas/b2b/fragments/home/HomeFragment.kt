@@ -3,7 +3,9 @@ package com.qurtas.b2b.fragments.home
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.os.bundleOf
@@ -52,7 +54,6 @@ class HomeFragment : Fragment() {
         binding.viewPager2.isVisible = false
 
 
-
     }
 
     private fun initView() {
@@ -72,6 +73,7 @@ class HomeFragment : Fragment() {
                 autoScrollHandler.postDelayed(this, 2000L)
             }
         }
+
 
         //all Recommended Product item
         binding.rvRecommendedProduct.adapter = RecommendedProductAdapter {
@@ -118,11 +120,34 @@ class HomeFragment : Fragment() {
             when (it) {
                 is ApiResult.Success -> {
                     binding.viewPager2.isVisible = it.data.data.isNotEmpty()
-                    binding.viewPager2.adapter = ViewPageAdapter(it.data.data) { categoryId ->
-                        setFragmentResult("category_request", bundleOf("category_id" to categoryId))
-                        requireActivity().findViewById<BottomNavigationView>(R.id.bottomNav).selectedItemId =
-                            R.id.category
-                    }
+                    binding.viewPager2.adapter =
+                        ViewPageAdapter(it.data.data, onItemClick = { categoryId ->
+                            setFragmentResult(
+                                "category_request",
+                                bundleOf("category_id" to categoryId)
+                            )
+                            requireActivity().findViewById<BottomNavigationView>(R.id.bottomNav).selectedItemId =
+                                R.id.category
+                        }, onItemTouch = {
+                            when (it.action) {
+                                MotionEvent.ACTION_DOWN -> {
+                                    // Stop auto-scroll when the user interacts with the ViewPager
+                                    stopAutoScroll()
+                                    Log.d("TAG", "Stop Scroll")
+                                    true
+                                }
+
+                                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                                    // Resume auto-scroll when the touch is released or canceled
+                                    startAutoScroll()
+                                    Log.d("TAG", "Start Scroll")
+                                    true
+                                }
+
+                                else -> false
+                            }
+                        })
+                    binding.dotsIndicator.attachTo(binding.viewPager2)
                 }
 
                 is ApiResult.APIError -> {
@@ -177,7 +202,7 @@ class HomeFragment : Fragment() {
 
     private fun startAutoScroll() {
 
-        autoScrollHandler.postDelayed(autoScrollRunnable!!, 2000)
+        autoScrollHandler.postDelayed(autoScrollRunnable!!, 3000)
     }
 
     private fun stopAutoScroll() {

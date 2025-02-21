@@ -58,7 +58,7 @@
         android:paddingHorizontal="20dp"
         android:paddingVertical="15dp"
         android:textColor="@color/black"
-        android:textColorHint="#CC000000"
+        android:textColorHint="#99000000"
         android:textSize="14sp"
         app:layout_constraintTop_toBottomOf="@id/clTop" />
 
@@ -144,22 +144,23 @@
                 tools:listitem="@layout/list_item_home" />
 
 
-            <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/tvNoDataFound"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="40dp"
-                android:fontFamily="@font/outfit_semi_bold"
-                android:text="No Product Found"
-                android:textColor="@color/black"
-                android:textSize="18sp"
-                android:visibility="gone"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@id/rvSearchProduct" />
-
-
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvNoDataFound"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="40dp"
+        android:fontFamily="@font/outfit_semi_bold"
+        android:text="No Product Found"
+        android:textColor="@color/black"
+        android:textSize="18sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/etSearchBar" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -135,7 +135,7 @@ class SearchActivity : AppCompatActivity() {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {
-                    showToast(it.data.message)
+//                    showToast(it.data.message)
                     viewModel.productHistoryDisplay("Bearer " + SharedPreference.get(this).accessToken.toString())
                 }
 
@@ -161,7 +161,7 @@ class SearchActivity : AppCompatActivity() {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {
-                    showToast(it.data.message)
+//                    showToast(it.data.message)
                     viewModel.productHistoryDisplay("Bearer " + SharedPreference.get(this).accessToken.toString())
                 }
 

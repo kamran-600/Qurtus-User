@@ -12,25 +12,19 @@ open class SafeApiCall {
         return try {
 
             val response = call.invoke()
-            if (response.isSuccessful) {
+            if (response.isSuccessful && response.body() != null) {
                 ApiResult.Success(response.body()!!)
+            } else if (response.errorBody() != null) {
+                val jsonError =
+                    response.errorBody()?.charStream()?.readText()?.let { JSONObject(it) }
+                val error = jsonError?.getString("message").toString()
+                ApiResult.APIError(error)
             } else {
-                val error = response.code().toString() + " " + response.message()
-                ApiResult.APIError(
-                    errorResponse(
-                        JSONObject(
-                            response.errorBody()?.string() ?: ""
-                        )
-                    )
-                )
+                ApiResult.Error(Exception("$errorMessage: ${response.message()}"))
             }
 
         } catch (e: Exception) {
             ApiResult.Error(Exception("$errorMessage: ${e.message}"))
         }
-    }
-
-    private fun errorResponse(obj: JSONObject): String {
-        return obj.optString("message")
     }
 }
