@@ -17,6 +17,7 @@ import com.qurtas.b2b.ui.product_details.ProductActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
+import com.qurtas.b2b.utils.log
 import com.qurtas.b2b.utils.moveActivity
 import com.qurtas.b2b.utils.showToast
 import dagger.hilt.android.AndroidEntryPoint
@@ -68,7 +69,7 @@ class CategoryFragment : Fragment() {
                     val categoryList = it.data.data
 
                     if (categoryList.isNotEmpty()) {
-                        val adapter = CategoryAdapter(categoryList,categoryId) { id, name ->
+                        val adapter = CategoryAdapter(categoryList, categoryId) { id, name ->
                             viewModel.getSubCategoryList(
                                 SharedPreference.get(requireContext()).accessToken.toString(),
                                 request = SubCategoryRequest(category_id = id.toString())

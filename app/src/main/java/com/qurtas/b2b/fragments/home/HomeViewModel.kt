@@ -29,7 +29,7 @@ class HomeViewModel @Inject constructor(private val authRepository: AuthReposito
 
     private val _banner: MutableLiveData<ApiResult<BannerResponse>> =
         MutableLiveData()
-    val banner: LiveData<ApiResult<BannerResponse>> = _banner
+    val bannerResponse: LiveData<ApiResult<BannerResponse>> = _banner
 
     fun banner(accessToken: String) {
         viewModelScope.launch {

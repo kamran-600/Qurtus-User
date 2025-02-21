@@ -7,8 +7,12 @@ import com.bumptech.glide.Glide
 import com.qurtas.b2b.R
 import com.qurtas.b2b.databinding.HomePageViewPagerItemBinding
 import com.qurtas.b2b.dataclass.BannerResponse
+import com.qurtas.b2b.utils.log
 
-class ViewPageAdapter(val bannerList: List<BannerResponse.Data>) :
+class ViewPageAdapter(
+    val bannerList: List<BannerResponse.Data>,
+    val onItemClick: (categoryId: Int) -> Unit
+) :
     RecyclerView.Adapter<ViewPageAdapter.ViewHolder>() {
     inner class ViewHolder(val binding: HomePageViewPagerItemBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -31,6 +35,10 @@ class ViewPageAdapter(val bannerList: List<BannerResponse.Data>) :
         val item = bannerList[position]
         holder.binding.apply {
             Glide.with(root.context).load(item.banner).into(ivPoster)
+        }
+
+        holder.binding.root.setOnClickListener {
+            onItemClick(item.category_id)
         }
     }
 }

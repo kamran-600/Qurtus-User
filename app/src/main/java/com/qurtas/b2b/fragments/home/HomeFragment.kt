@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.os.bundleOf
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.setFragmentResult
 import androidx.fragment.app.viewModels
@@ -49,6 +50,8 @@ class HomeFragment : Fragment() {
         initView()
         initControl()
         observer()
+        binding.viewPager2.isVisible = false
+
 
 
     }
@@ -108,11 +111,16 @@ class HomeFragment : Fragment() {
 
     private fun observer() {
 
-        viewModelHome.banner.observe(viewLifecycleOwner) {
+        viewModelHome.bannerResponse.observe(viewLifecycleOwner) {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {
-                    binding.viewPager2.adapter = ViewPageAdapter(it.data.data)
+                    binding.viewPager2.isVisible = it.data.data.isNotEmpty()
+                    binding.viewPager2.adapter = ViewPageAdapter(it.data.data) { categoryId ->
+                        setFragmentResult("category_request", bundleOf("category_id" to categoryId))
+                        requireActivity().findViewById<BottomNavigationView>(R.id.bottomNav).selectedItemId =
+                            R.id.category
+                    }
                 }
 
                 is ApiResult.APIError -> {

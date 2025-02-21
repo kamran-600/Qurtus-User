@@ -49,8 +49,8 @@ class WishListAdapter(
 
                 tvPrice.text = productItem.selling_price + " د.ع"
                 tvPriceStrikethrough.text = productItem.mrp
-//                tvSold.text = "Sold ${productItem.qtysold}"
-                tvSold.text = "Sold 0"
+                tvSold.text = "Sold ${productItem.qtysold}"
+
                 tvItemCount.text =
                     productItem.qty + " " + root.context.getString(R.string.units_left_hurry)
 
