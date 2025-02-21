@@ -5,7 +5,6 @@ import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
-import androidx.core.widget.addTextChangedListener
 import com.google.android.flexbox.FlexboxLayoutManager
 import com.google.android.flexbox.JustifyContent
 import com.qurtas.b2b.adapter.RecentSearchAdapter
@@ -20,7 +19,6 @@ import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
 import com.qurtas.b2b.utils.log
-import com.qurtas.b2b.utils.moveActivity
 import com.qurtas.b2b.utils.onSearch
 import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.statusBarTransparent
@@ -67,7 +65,7 @@ class SearchActivity : AppCompatActivity() {
             binding.etSearchBar.clearFocus()
         }
 
-        binding.etSearchBar.onSearch { it ->
+        binding.etSearchBar.onSearch {
             searchProductApi(it)
         }
 
@@ -95,7 +93,7 @@ class SearchActivity : AppCompatActivity() {
 
                     //single item clear
                     binding.rvRecentSearch.adapter =
-                        RecentSearchAdapter(it.data.data.distinctBy { it.name }.reversed(),
+                        RecentSearchAdapter(it.data.data,
                             onClearItem = { id ->
                                 viewModel.productHistorySingleClear(
                                     accessToken = "Bearer " + SharedPreference.get(this).accessToken.toString(),
@@ -251,9 +249,6 @@ class SearchActivity : AppCompatActivity() {
             ProductSearchRequest(search = query)
         )
     }
-
-
-
 
 
 }

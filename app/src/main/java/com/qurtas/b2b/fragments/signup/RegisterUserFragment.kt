@@ -400,6 +400,7 @@ class RegisterUserFragment : Fragment() {
                 is ApiResult.Success -> {
                     showToast(it.data.message.toString())
                     SharedPreference.get(requireContext()).accessToken = it.data.data?.accessToken
+                    SharedPreference.get(requireContext()).profileStatus = it.data.data?.isUserVerified
                     SharedPreference.get(requireContext()).userName = it.data.data?.name
                     SharedPreference.get(requireContext()).userProfile = it.data.data?.profileImage
                     startActivity(Intent(requireContext(), MainActivity::class.java))

@@ -21,7 +21,6 @@ import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
 import com.qurtas.b2b.ui.SearchActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
-import com.qurtas.b2b.utils.QurtasConstants
 import com.qurtas.b2b.utils.SharedPreference
 import com.qurtas.b2b.utils.moveActivity
 import com.qurtas.b2b.utils.showToast
@@ -88,7 +87,10 @@ class HomeFragment : Fragment() {
         viewModelHome.banner("Bearer " + SharedPreference.get(requireContext()).accessToken)
 
 
-        binding.tvUsername.text = "Hi! " + SharedPreference.get(requireContext()).userName
+        binding.tvUsername.text = buildString {
+            append("Hi! ")
+            append(SharedPreference.get(requireContext()).userName)
+        }
 
         startAutoScroll()
     }

@@ -64,9 +64,9 @@ class ProductActivity : AppCompatActivity() {
 
         binding.etSearchBar.onSearch {
             if (intent.getStringExtra("from_search") == "from_search") {
-                searchProductApi(it.toString())
+                searchProductApi(it)
             } else {
-            subCategoryProductAndSearch(it.toString())
+            subCategoryProductAndSearch(it)
             }
         }
 
