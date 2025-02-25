@@ -12,6 +12,7 @@ import com.qurtas.b2b.utils.SharedPreference
 
 class ProductAdapter(
     val itemList: List<ProductBySubCategoryResponse.Data>,
+    val clickOnWishList: (productId: String) -> Unit,
     val onClickItem: (productId: String) -> Unit
 ) : RecyclerView.Adapter<ProductAdapter.ViewHolder>() {
 
@@ -59,6 +60,10 @@ class ProductAdapter(
             }
 
             ivAddFavorite.setOnClickListener {
+                clickOnWishList(item.id.toString())
+            }
+
+            root.setOnClickListener {
                 onClickItem(item.id.toString())
             }
         }

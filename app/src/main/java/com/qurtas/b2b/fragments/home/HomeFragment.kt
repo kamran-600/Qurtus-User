@@ -19,6 +19,7 @@ import com.qurtas.b2b.adapter.FeaturedCategoriesAdapter
 import com.qurtas.b2b.adapter.RecommendedProductAdapter
 import com.qurtas.b2b.adapter.ViewPageAdapter
 import com.qurtas.b2b.databinding.FragmentHomeBinding
+import com.qurtas.b2b.dataclass.AddOrRemoveWishlistRequest
 import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
 import com.qurtas.b2b.ui.SearchActivity
 import com.qurtas.b2b.utils.ApiResult
@@ -82,14 +83,9 @@ class HomeFragment : Fragment() {
         }
 
 
-        //all product item
-//        binding.rvAll.adapter = RecommendedProductAdapter {
-////            moveActivity(ProductDetailsActivity())
-//        }
 
 
         viewModelHome.banner("Bearer " + SharedPreference.get(requireContext()).accessToken)
-
 
         binding.tvUsername.text = buildString {
             append("Hi! ")
@@ -117,6 +113,33 @@ class HomeFragment : Fragment() {
 
     private fun observer() {
 
+
+        //wishlist  response
+        viewModelHome.addRemoveWishListResponse.observe(viewLifecycleOwner) {
+            ProgressDialogUtils.getInstance().hideProgress()
+            when (it) {
+                is ApiResult.Success -> {
+                    viewModelCategory.hitRecommendedProduct("Bearer " + SharedPreference.get(requireContext()).accessToken.toString())
+                    viewModelCategory.hitAllProduct("Bearer " + SharedPreference.get(requireContext()).accessToken.toString())
+
+                    showToast(it.data.message)
+                }
+
+                is ApiResult.APIError -> {
+                    showToast(it.string)
+                }
+
+                is ApiResult.Error -> {
+                    showToast(it.exception.message.toString())
+                }
+
+                is ApiResult.Loading -> {
+                    ProgressDialogUtils.getInstance().showProgress(requireContext(), false)
+                }
+            }
+        }
+
+
         viewModelCategory.recommenedProductData.observe(viewLifecycleOwner) {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
@@ -125,9 +148,16 @@ class HomeFragment : Fragment() {
                     binding.recommendedProducts.isVisible = it.data.data!!.isNotEmpty()
                     binding.tvSeeMore2.isVisible = it.data.data.isNotEmpty()
                     binding.rvRecommendedProduct.adapter =
-                        RecommendedProductAdapter(it.data.data ?: arrayListOf(), onClickItem = {
-
-                        })
+                        RecommendedProductAdapter(
+                            it.data.data ?: arrayListOf(),
+                            onClickItem = {},
+                            wishListOnClick = { productId ->
+                                viewModelHome.addRemoveWishList(
+                                    "Bearer " + SharedPreference.get(requireContext()).accessToken.toString(),
+                                    request = AddOrRemoveWishlistRequest(product_id = productId),
+                                )
+                            },
+                        )
                 }
 
                 is ApiResult.APIError -> {
@@ -152,8 +182,14 @@ class HomeFragment : Fragment() {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {
-                    binding.rvAll.adapter =
-                        RecommendedProductAdapter(it.data.data ?: arrayListOf(), onClickItem = {})
+                    binding.rvAll.adapter = RecommendedProductAdapter(it.data.data ?: arrayListOf(),
+                        onClickItem = {},
+                        wishListOnClick = { productId ->
+                            viewModelHome.addRemoveWishList(
+                                "Bearer " + SharedPreference.get(requireContext()).accessToken.toString(),
+                                request = AddOrRemoveWishlistRequest(product_id = productId),
+                            )
+                        })
                 }
 
                 is ApiResult.APIError -> {
@@ -205,9 +241,6 @@ class HomeFragment : Fragment() {
                 }
             }
         }
-
-
-
 
 
 

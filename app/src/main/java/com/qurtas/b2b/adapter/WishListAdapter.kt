@@ -43,9 +43,8 @@ class WishListAdapter(
 
                 Glide.with(root.context).load(productItem.image).into(ivItemImage)
 
-                tvName.text =
-                    if (SharedPreference.get(root.context).selectedLanguage == "ar") productItem.productName_ar
-                    else productItem.productName_en
+                tvName.text = if (SharedPreference.get(root.context).selectedLanguage == "ar") productItem.productName_ar
+                else productItem.productName_en
 
                 tvPrice.text = productItem.selling_price + " د.ع"
                 tvPriceStrikethrough.text = productItem.mrp

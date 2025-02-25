@@ -26,7 +26,7 @@ class ProductDetailsActivity : AppCompatActivity() {
     }
 
     private fun initView() {
-        binding.rvDesciption.adapter = ProductDescriptionAdapter()
+        binding.rvDescription.adapter = ProductDescriptionAdapter()
         binding.rvSimilarProduct.adapter = SimilarProductAdapter {
 
         }

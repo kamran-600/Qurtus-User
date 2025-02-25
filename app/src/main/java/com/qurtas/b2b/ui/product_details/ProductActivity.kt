@@ -15,9 +15,11 @@ import com.qurtas.b2b.dataclass.ProductBySubCategoryResponse
 import com.qurtas.b2b.dataclass.ProductSearchRequest
 import com.qurtas.b2b.dataclass.ProductSearchResponse
 import com.qurtas.b2b.fragments.home.HomeViewModel
+import com.qurtas.b2b.ui.WishlistActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
+import com.qurtas.b2b.utils.moveActivity
 import com.qurtas.b2b.utils.onSearch
 import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.statusBarTransparent
@@ -66,7 +68,7 @@ class ProductActivity : AppCompatActivity() {
             if (intent.getStringExtra("from_search") == "from_search") {
                 searchProductApi(it)
             } else {
-            subCategoryProductAndSearch(it)
+                subCategoryProductAndSearch(it)
             }
         }
 
@@ -74,6 +76,7 @@ class ProductActivity : AppCompatActivity() {
 
     private fun observer() {
 
+        //search product
         viewModel.searchProductResponse.observe(this) {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
@@ -104,7 +107,7 @@ class ProductActivity : AppCompatActivity() {
 
         }
 
-
+        //sub category
         viewModel.subCategoryProductAndSearchResponse.observe(this) {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
@@ -112,13 +115,15 @@ class ProductActivity : AppCompatActivity() {
                     binding.tvNoDataFound.isVisible = it.data.data.isEmpty()
 
                     val adapter = ProductAdapter(
-                        itemList = it.data.data
-                    ) { productId ->
-                        viewModel.addRemoveWishList(
-                            "Bearer " + SharedPreference.get(this).accessToken.toString(),
-                            request = AddOrRemoveWishlistRequest(product_id = productId),
-                        )
-                    }
+                        itemList = it.data.data,
+                        clickOnWishList = { productId ->
+                            viewModel.addRemoveWishList(
+                                "Bearer " + SharedPreference.get(this).accessToken.toString(),
+                                request = AddOrRemoveWishlistRequest(product_id = productId),
+                            )
+                        },
+                        onClickItem = { moveActivity(ProductDetailsActivity()) },
+                    )
 
                     binding.rvProduct.adapter = adapter
                 }
@@ -136,6 +141,7 @@ class ProductActivity : AppCompatActivity() {
                 }
             }
         }
+        //wishlist  response
         viewModel.addRemoveWishListResponse.observe(this) {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {

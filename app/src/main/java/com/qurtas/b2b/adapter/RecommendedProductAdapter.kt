@@ -10,7 +10,11 @@ import com.qurtas.b2b.databinding.ListItemHomeBinding
 import com.qurtas.b2b.dataclass.RecommendedResponse
 import com.qurtas.b2b.utils.SharedPreference
 
-class RecommendedProductAdapter(val list : ArrayList<RecommendedResponse.Data>,val onClickItem: (Int) -> Unit) :
+class RecommendedProductAdapter(
+    val list: ArrayList<RecommendedResponse.Data>,
+    val onClickItem: (Int) -> Unit,
+    val wishListOnClick: (String) -> Unit
+) :
     RecyclerView.Adapter<RecommendedProductAdapter.HomeViewHolder>() {
 
     inner class HomeViewHolder(val binding: ListItemHomeBinding) :
@@ -27,6 +31,7 @@ class RecommendedProductAdapter(val list : ArrayList<RecommendedResponse.Data>,v
     }
 
     override fun onBindViewHolder(holder: HomeViewHolder, position: Int) {
+        val item = list[position]
         holder.binding.apply {
 
             if (SharedPreference.get(root.context).profileStatus == 1) {
@@ -34,6 +39,10 @@ class RecommendedProductAdapter(val list : ArrayList<RecommendedResponse.Data>,v
                 tvPriceStrikethrough.isVisible = true
                 tvSold.isVisible = true
             }
+            if (item.wishListStatus == 1) ivAddFavorite.setImageResource(R.drawable.heart_fill) else ivAddFavorite.setImageResource(
+                R.drawable.heart
+            )
+
             Glide.with(ivItemImage)
                 .load(list[position].image)
                 .placeholder(R.drawable.img)
@@ -44,6 +53,9 @@ class RecommendedProductAdapter(val list : ArrayList<RecommendedResponse.Data>,v
 
             root.setOnClickListener {
                 onClickItem(position)
+            }
+            ivAddFavorite.setOnClickListener {
+                wishListOnClick(list[position].id.toString())
             }
         }
     }
