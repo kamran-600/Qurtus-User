@@ -2,6 +2,8 @@ package com.qurtas.b2b.ui
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
@@ -23,10 +25,16 @@ import com.qurtas.b2b.utils.onSearch
 import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.statusBarTransparent
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class SearchActivity : AppCompatActivity() {
     private lateinit var binding: ActivitySearchBinding
+    private var searchJob: Job? = null
 
     private val viewModel: HomeViewModel by viewModels()
 
@@ -50,9 +58,9 @@ class SearchActivity : AppCompatActivity() {
 
 
         //hit api
-
-        searchProductApi()
         viewModel.productHistoryDisplay("Bearer " + SharedPreference.get(this).accessToken.toString())
+        viewModel.hitRecentSearch("Bearer " + SharedPreference.get(this).accessToken.toString())
+
 
 
     }
@@ -65,9 +73,35 @@ class SearchActivity : AppCompatActivity() {
             binding.etSearchBar.clearFocus()
         }
 
-        binding.etSearchBar.onSearch {
-            searchProductApi(it)
-        }
+
+
+
+        binding.etSearchBar.addTextChangedListener(object : TextWatcher {
+            override fun afterTextChanged(s: Editable?) {}
+
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                val query = s.toString().trim()
+
+                // Cancel any previous job before starting a new one
+                searchJob?.cancel()
+
+                if (query.isNotEmpty()) {
+                    searchJob = CoroutineScope(Dispatchers.IO).launch {
+                        delay(2000)
+                        searchProductApi(query)
+                    }
+                }
+                else{
+                    viewModel.hitRecentSearch("Bearer " + SharedPreference.get(this@SearchActivity).accessToken.toString())
+                }
+            }
+        })
+
+//        binding.etSearchBar.onSearch {
+//            searchProductApi(it)
+//        }
 
         binding.tvAllClear.setOnClickListener {
             viewModel.productHistoryClearAll("Bearer " + SharedPreference.get(this).accessToken.toString())
@@ -77,6 +111,57 @@ class SearchActivity : AppCompatActivity() {
     }
 
     private fun observer() {
+
+        viewModel.productHistoryDisplayResponse.observe(this) {
+            ProgressDialogUtils.getInstance().hideProgress()
+            when (it) {
+                is ApiResult.Success -> {
+
+                    binding.tvLatestSearchResult.isVisible = it.data.data.isNotEmpty()
+                    binding.tvAllClear.isVisible = it.data.data.isNotEmpty()
+
+                    val layoutManager = FlexboxLayoutManager(this)
+                    layoutManager.justifyContent = JustifyContent.FLEX_START
+                    binding.rvRecentSearch.layoutManager = layoutManager
+
+                    //single item clear
+                    binding.rvRecentSearch.adapter =
+                        RecentSearchAdapter(it.data.data,
+                            onClearItem = { id ->
+                                viewModel.productHistorySingleClear(
+                                    accessToken = "Bearer " + SharedPreference.get(this).accessToken.toString(),
+                                    request = ProductHistorySingleClearRequest(
+                                        id = id
+                                    )
+                                )
+                            },
+                            onItemCLick = { name ->
+                                startActivity(
+                                    Intent(this@SearchActivity, ProductActivity::class.java)
+                                        .putExtra("from_search", "from_search")
+                                        .putExtra("search_query", name)
+                                )
+//                                binding.etSearchBar.setText(name)
+//                                binding.etSearchBar.setSelection(name.length)
+//                                searchProductApi(name)
+                            })
+
+                }
+
+                is ApiResult.APIError -> {
+                    showToast(it.string)
+                }
+
+                is ApiResult.Error -> {
+                    showToast(it.exception.message.toString())
+                }
+
+                is ApiResult.Loading -> {
+                    if (binding.etSearchBar.text.isNullOrEmpty()) ProgressDialogUtils.getInstance()
+                        .showProgress(this@SearchActivity, false)
+                }
+            }
+        }
 
 
         viewModel.productHistoryDisplayResponse.observe(this) {
@@ -181,6 +266,40 @@ class SearchActivity : AppCompatActivity() {
             }
 
         }
+
+        viewModel.recentSearchData.observe(this) {
+            ProgressDialogUtils.getInstance().hideProgress()
+            when (it) {
+                is ApiResult.Success -> {
+                    binding.tvNoDataFound.isVisible = it.data.data.isEmpty()
+                    viewModel.productHistoryDisplay("Bearer " + SharedPreference.get(this).accessToken.toString())
+
+                    binding.rvSearchProduct.adapter =
+                        SearchProductAdapter(it.data.data) { productId ->
+                            viewModel.addRemoveWishList(
+                                "Bearer " + SharedPreference.get(this).accessToken.toString(),
+                                request = AddOrRemoveWishlistRequest(product_id = productId),
+                            )
+                        }
+                }
+
+                is ApiResult.APIError -> {
+                    showToast(it.string)
+                    log(it.string)
+                }
+
+                is ApiResult.Error -> {
+                    showToast(it.exception.message.toString())
+                    log(it.exception.message.toString())
+                }
+
+                is ApiResult.Loading -> {
+                    if (binding.etSearchBar.text.isNullOrEmpty()) ProgressDialogUtils.getInstance()
+                        .showProgress(this@SearchActivity, false)
+                }
+            }
+        }
+
 
         viewModel.searchProductResponse.observe(this) {
             ProgressDialogUtils.getInstance().hideProgress()

@@ -59,7 +59,8 @@ class HomeFragment : Fragment() {
     private fun initView() {
 
         viewModelCategory.getCategoryList(SharedPreference.get(requireContext()).accessToken.toString())
-
+        viewModelCategory.hitRecommendedProduct("Bearer " + SharedPreference.get(requireContext()).accessToken.toString())
+        viewModelCategory.hitAllProduct("Bearer " + SharedPreference.get(requireContext()).accessToken.toString())
 
 
         autoScrollRunnable = object : Runnable {
@@ -70,20 +71,15 @@ class HomeFragment : Fragment() {
 
 
                 binding.viewPager2.setCurrentItem(nextItem, true)
-                autoScrollHandler.postDelayed(this, 2000L)
+                autoScrollHandler.postDelayed(this, 3000L)
             }
         }
 
 
-        //all Recommended Product item
-        binding.rvRecommendedProduct.adapter = RecommendedProductAdapter {
-//            moveActivity(ProductDetailsActivity())
-        }
-
         //all product item
-        binding.rvAll.adapter = RecommendedProductAdapter {
-//            moveActivity(ProductDetailsActivity())
-        }
+//        binding.rvAll.adapter = RecommendedProductAdapter {
+////            moveActivity(ProductDetailsActivity())
+//        }
 
 
         viewModelHome.banner("Bearer " + SharedPreference.get(requireContext()).accessToken)
@@ -114,6 +110,58 @@ class HomeFragment : Fragment() {
     }
 
     private fun observer() {
+
+        viewModelCategory.recommenedProductData.observe(viewLifecycleOwner){
+            ProgressDialogUtils.getInstance().hideProgress()
+            when(it){
+                is ApiResult.Success -> {
+                    binding.rvRecommendedProduct.adapter = RecommendedProductAdapter(it.data.data ?: arrayListOf(), onClickItem = {
+
+                    })
+                }
+                is ApiResult.APIError -> {
+                    showToast(it.string)
+                }
+
+                is ApiResult.Error -> {
+                    showToast(it.exception.message.toString())
+
+                }
+
+                is ApiResult.Loading -> {
+                    ProgressDialogUtils.getInstance().showProgress(requireContext(), false)
+                }
+
+            }
+            //all Recommended Product item
+
+        }
+
+        viewModelCategory.allProductData.observe(viewLifecycleOwner){
+            ProgressDialogUtils.getInstance().hideProgress()
+            when(it){
+                is ApiResult.Success -> {
+                    binding.rvAll.adapter = RecommendedProductAdapter(it.data.data ?: arrayListOf(), onClickItem = {
+                    })
+                }
+                is ApiResult.APIError -> {
+                    showToast(it.string)
+                }
+
+                is ApiResult.Error -> {
+                    showToast(it.exception.message.toString())
+
+                }
+
+                is ApiResult.Loading -> {
+                    ProgressDialogUtils.getInstance().showProgress(requireContext(), false)
+                }
+
+            }
+            //all Recommended Product item
+
+        }
+
 
         viewModelHome.bannerResponse.observe(viewLifecycleOwner) {
             ProgressDialogUtils.getInstance().hideProgress()

@@ -110,6 +110,21 @@ class HomeViewModel @Inject constructor(private val authRepository: AuthReposito
     }
 
 
+    private val _recentSearchData: MutableLiveData<ApiResult<ProductSearchResponse>> =
+        MutableLiveData()
+    val recentSearchData: LiveData<ApiResult<ProductSearchResponse>> =
+        _recentSearchData
+
+    fun hitRecentSearch(accessToken: String) {
+        viewModelScope.launch {
+            _recentSearchData.value = ApiResult.Loading
+            val response = authRepository.hitRecentSearch(accessToken)
+            _recentSearchData.value = response
+        }
+    }
+
+
+
     private val _productHistorySingleClear: MutableLiveData<ApiResult<ProductHistorySingleClearResponse>> =
         MutableLiveData()
     val productHistorySingleClearResponse: LiveData<ApiResult<ProductHistorySingleClearResponse>> =
@@ -140,6 +155,7 @@ class HomeViewModel @Inject constructor(private val authRepository: AuthReposito
             _productHistoryClearAll.value = response
         }
     }
+
 
 
 }

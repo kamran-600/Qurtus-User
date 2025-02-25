@@ -171,7 +171,7 @@
         android:layout_marginTop="10dp"
         android:layout_marginEnd="10dp"
         android:fontFamily="@font/outfit_medium"
-        android:text="Sold 120"
+        android:text="Sold 0"
         android:textColor="#CC000000"
         android:textSize="12sp"
         android:visibility="gone"

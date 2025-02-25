@@ -41,6 +41,8 @@ object QurtasConstants {
     const val productHistoryDisplay = "$API/user/product-history/display"
     const val productHistorySingleClear = "$API/user/product-history/singleClear"
     const val productHistoryClearAll = "$API/user/product-history/clearAll"
+    const val recomendedProducts = "api/user/recommended-product"
+    const val allProduct = "api/user/product/display"
 
 
 }

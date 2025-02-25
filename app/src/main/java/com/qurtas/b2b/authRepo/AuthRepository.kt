@@ -7,6 +7,7 @@ import com.qurtas.b2b.dataclass.AddMoneyWalletRequest
 import com.qurtas.b2b.dataclass.AddMoneyWalletResponse
 import com.qurtas.b2b.dataclass.AddOrRemoveWishlistRequest
 import com.qurtas.b2b.dataclass.AddOrRemoveWishlistResponse
+import com.qurtas.b2b.dataclass.AllProduct
 import com.qurtas.b2b.dataclass.BannerResponse
 import com.qurtas.b2b.dataclass.CategoryResponse
 import com.qurtas.b2b.dataclass.GeneratePdfResponse
@@ -16,8 +17,11 @@ import com.qurtas.b2b.dataclass.LogoutResponseDataClass
 import com.qurtas.b2b.dataclass.ProductBySubCategoryRequest
 import com.qurtas.b2b.dataclass.ProductBySubCategoryResponse
 import com.qurtas.b2b.dataclass.ProductHistoryClearAllResponse
+import com.qurtas.b2b.dataclass.ProductHistoryDisplayResponse
+import com.qurtas.b2b.dataclass.ProductHistorySingleClearRequest
 import com.qurtas.b2b.dataclass.ProductSearchRequest
 import com.qurtas.b2b.dataclass.ProductSearchResponse
+import com.qurtas.b2b.dataclass.RecommendedResponse
 import com.qurtas.b2b.dataclass.RegisterUserRequest
 import com.qurtas.b2b.dataclass.RegisterUserResponseDataClass
 import com.qurtas.b2b.dataclass.ResendOtpRequest
@@ -31,8 +35,6 @@ import com.qurtas.b2b.dataclass.VerifyOtpRequest
 import com.qurtas.b2b.dataclass.VerifyOtpResponseDataClass
 import com.qurtas.b2b.dataclass.WalletTransactionResponse
 import com.qurtas.b2b.dataclass.WishListDisplayResponse
-import com.qurtas.b2b.dataclass.ProductHistoryDisplayResponse
-import com.qurtas.b2b.dataclass.ProductHistorySingleClearRequest
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ApiService
 import com.qurtas.b2b.utils.NetworkConnectionInterceptor
@@ -213,17 +215,22 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
         }, "")
     }
 
-
-
-    suspend fun productHistorySingleClear(
-        accessToken: String,request: ProductHistorySingleClearRequest,
-    ): ApiResult<ProductHistorySingleClearResponse> {
+    suspend fun hitRecentSearch(
+        accessToken: String,
+    ): ApiResult<ProductSearchResponse> {
         return safeApiCall({
-            service.productHistorySingleClear(accessToken,request)
+            service.hitRecentSearchData(accessToken)
         }, "")
     }
 
 
+    suspend fun productHistorySingleClear(
+        accessToken: String, request: ProductHistorySingleClearRequest,
+    ): ApiResult<ProductHistorySingleClearResponse> {
+        return safeApiCall({
+            service.productHistorySingleClear(accessToken, request)
+        }, "")
+    }
 
 
     suspend fun productHistoryClearAll(
@@ -233,5 +240,23 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
             service.productHistoryClearAll(accessToken)
         }, "")
     }
+
+    suspend fun hitRecommendProduct(
+        accessToken: String
+    ): ApiResult<RecommendedResponse> {
+        return safeApiCall({
+            service.hitRecommendedProduct(accessToken)
+        }, "")
+    }
+
+    suspend fun hitAllProduct(
+        accessToken: String,
+        reqAllProduct: AllProduct?= null
+    ): ApiResult<RecommendedResponse> {
+        return safeApiCall({
+            service.hitAllProduct(accessToken, reqAllProduct)
+        }, "")
+    }
+
 
 }

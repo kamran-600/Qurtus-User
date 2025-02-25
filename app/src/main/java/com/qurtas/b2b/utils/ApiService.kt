@@ -21,6 +21,7 @@ import com.qurtas.b2b.dataclass.VerifyOtpResponseDataClass
 import com.qurtas.b2b.dataclass.AddMoneyWalletResponse
 import com.qurtas.b2b.dataclass.AddOrRemoveWishlistRequest
 import com.qurtas.b2b.dataclass.AddOrRemoveWishlistResponse
+import com.qurtas.b2b.dataclass.AllProduct
 import com.qurtas.b2b.dataclass.BannerResponse
 import com.qurtas.b2b.dataclass.GeneratePdfResponse
 import com.qurtas.b2b.dataclass.ProductBySubCategoryRequest
@@ -33,6 +34,7 @@ import com.qurtas.b2b.dataclass.WalletTransactionResponse
 import com.qurtas.b2b.dataclass.WishListDisplayResponse
 import com.qurtas.b2b.dataclass.ProductHistoryDisplayResponse
 import com.qurtas.b2b.dataclass.ProductHistorySingleClearRequest
+import com.qurtas.b2b.dataclass.RecommendedResponse
 import okhttp3.MultipartBody
 import retrofit2.Response
 import retrofit2.http.Body
@@ -159,6 +161,11 @@ interface ApiService {
         @Header("Authorization") token: String,
     ): Response<ProductHistoryDisplayResponse>
 
+    @GET("https://www.qurtas.app/api/user/recent-searches")
+    suspend fun hitRecentSearchData(
+        @Header("Authorization") token: String,
+    ): Response<ProductSearchResponse>
+
 
     @POST(QurtasConstants.productHistorySingleClear)
     suspend fun productHistorySingleClear(
@@ -171,6 +178,17 @@ interface ApiService {
     suspend fun productHistoryClearAll(
         @Header("Authorization") token: String,
     ): Response<ProductHistoryClearAllResponse>
+
+    @GET(QurtasConstants.recomendedProducts)
+    suspend fun hitRecommendedProduct(
+        @Header("Authorization") token: String,
+    ): Response<RecommendedResponse>
+
+    @POST(QurtasConstants.allProduct)
+    suspend fun hitAllProduct(
+        @Header("Authorization") token: String,
+        @Body request: AllProduct?= null
+    ): Response<RecommendedResponse>
 
 
 }
