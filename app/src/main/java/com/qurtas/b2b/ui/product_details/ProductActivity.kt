@@ -16,6 +16,7 @@ import com.qurtas.b2b.dataclass.ProductSearchRequest
 import com.qurtas.b2b.dataclass.ProductSearchResponse
 import com.qurtas.b2b.fragments.home.HomeViewModel
 import com.qurtas.b2b.ui.WishlistActivity
+import com.qurtas.b2b.ui.m4.FilterActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
@@ -60,10 +61,10 @@ class ProductActivity : AppCompatActivity() {
 
 
     private fun initControl() {
-        binding.ivBack.setOnClickListener {
-            finish()
-        }
 
+        binding.tvFilter.setOnClickListener { moveActivity(FilterActivity()) }
+
+        binding.ivBack.setOnClickListener { finish() }
         binding.etSearchBar.onSearch {
             if (intent.getStringExtra("from_search") == "from_search") {
                 searchProductApi(it)

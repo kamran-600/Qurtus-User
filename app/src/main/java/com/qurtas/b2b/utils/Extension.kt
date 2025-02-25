@@ -261,6 +261,16 @@ fun AppCompatActivity.statusBarTransparent() {
         decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
     }
 }
+fun AppCompatActivity.statusBarTransparentBlack() {
+    window.apply {
+        statusBarColor = Color.TRANSPARENT
+        clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
+        addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
+        decorView.systemUiVisibility =
+            View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+    }
+}
+
 
 
 val nameInputFilter = InputFilter { source, start, _, dest, dStart, dEnd ->

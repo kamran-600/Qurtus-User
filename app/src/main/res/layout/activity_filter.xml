@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".ui.m4.FilterActivity">
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvFilter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="60dp"
+        android:fontFamily="@font/outfit_regular"
+        android:text="Filters"
+        android:textColor="#AB000000"
+        android:textSize="14sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:textAllCaps="true" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvClearAll"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="20dp"
+        android:fontFamily="@font/outfit_medium"
+        android:text="@string/clear_all"
+        android:textColor="@color/project_color"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="@+id/tvFilter"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/tvFilter"
+        app:textAllCaps="true" />
+
+    <View
+        android:id="@+id/vTop"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="12dp"
+        android:background="#1A000000"
+        app:layout_constraintTop_toBottomOf="@id/tvFilter" />
+
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guildLine1"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        app:layout_constraintGuide_begin="132dp" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvProductCategoryFilter"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#0D000000"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintBottom_toTopOf="@id/vBtnTopLine"
+        app:layout_constraintEnd_toEndOf="@id/guildLine1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/vTop"
+        tools:itemCount="4"
+        tools:listitem="@layout/filter_category_item" />
+
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_marginTop="12dp"
+        android:background="@color/gray"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvFilter" />
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clCategories"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/vBtnTopLine"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/guildLine1"
+        app:layout_constraintTop_toBottomOf="@id/vTop">
+
+
+        <androidx.appcompat.widget.AppCompatCheckBox
+            android:id="@+id/cbAllCategory"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="15dp"
+            android:background="@null"
+            android:button="@null"
+            android:drawableStart="@drawable/check_box_selector"
+            android:drawablePadding="10dp"
+            android:fontFamily="@font/outfit_medium"
+            android:gravity="center_vertical"
+            android:text="@string/select_all_25"
+            android:textColor="#CC000000"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvFilter"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="-9dp"
+            android:elevation="0.3dp"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/cbAllCategory"
+            tools:itemCount="4"
+            tools:listitem="@layout/filter_category_item" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clRangePrice"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/vBtnTopLine"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/guildLine1"
+        app:layout_constraintTop_toBottomOf="@id/vTop">
+
+        <TextView
+            android:id="@+id/tvSelectPriceRange"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="15dp"
+            android:layout_marginTop="10dp"
+            android:fontFamily="@font/outfit_medium"
+            android:text="Select Price Range"
+            android:textColor="#CC000000"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.slider.RangeSlider
+            android:id="@+id/priceRangeSlider"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:contentDescription="Price Range Slider"
+            android:valueFrom="0"
+            android:valueTo="100"
+            app:labelBehavior="gone"
+            app:layout_constraintTop_toBottomOf="@id/tvSelectPriceRange"
+            app:thumbColor="@color/white"
+            app:thumbHeight="20dp"
+            app:thumbStrokeColor="@color/project_color"
+            app:thumbStrokeWidth="1dp"
+            app:thumbWidth="20dp"
+            app:trackColorActive="@color/project_color"
+            app:trackColorInactive="#98D9D9D9"
+            app:trackHeight="2dp"
+            app:values="@array/default_values" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <!--bottom-->
+    <View
+        android:id="@+id/vBtnTopLine"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/gray"
+        app:layout_constraintBottom_toTopOf="@id/tvClose" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/tvClose"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:fontFamily="@font/outfit_medium"
+        android:gravity="center"
+        android:paddingHorizontal="50dp"
+        android:paddingVertical="14dp"
+        android:text="CLOSE"
+        android:textAllCaps="false"
+        android:textColor="#B3000000"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/vLine2"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <View
+        android:id="@+id/vLine2"
+        android:layout_width="1dp"
+        android:layout_height="0dp"
+        android:background="@color/gray"
+        app:layout_constraintBottom_toBottomOf="@id/tvClose"
+        app:layout_constraintEnd_toStartOf="@id/tvApply"
+        app:layout_constraintStart_toEndOf="@id/tvClose"
+        app:layout_constraintTop_toTopOf="@id/tvClose" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/tvApply"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:fontFamily="@font/outfit_medium"
+        android:gravity="center"
+        android:paddingHorizontal="50dp"
+        android:paddingVertical="14dp"
+        android:text="Apply"
+        android:textAllCaps="true"
+        android:textColor="@color/project_color"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/vLine2" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
