@@ -58,6 +58,12 @@ class HomeFragment : Fragment() {
 
     private fun initView() {
 
+        binding.tvFeaturedCategories.isVisible = false
+        binding.tvSeeMore.isVisible = false
+
+        binding.recommendedProducts.isVisible = false
+        binding.tvSeeMore2.isVisible = false
+
         viewModelCategory.getCategoryList(SharedPreference.get(requireContext()).accessToken.toString())
         viewModelCategory.hitRecommendedProduct("Bearer " + SharedPreference.get(requireContext()).accessToken.toString())
         viewModelCategory.hitAllProduct("Bearer " + SharedPreference.get(requireContext()).accessToken.toString())
@@ -111,14 +117,19 @@ class HomeFragment : Fragment() {
 
     private fun observer() {
 
-        viewModelCategory.recommenedProductData.observe(viewLifecycleOwner){
+        viewModelCategory.recommenedProductData.observe(viewLifecycleOwner) {
             ProgressDialogUtils.getInstance().hideProgress()
-            when(it){
+            when (it) {
                 is ApiResult.Success -> {
-                    binding.rvRecommendedProduct.adapter = RecommendedProductAdapter(it.data.data ?: arrayListOf(), onClickItem = {
 
-                    })
+                    binding.recommendedProducts.isVisible = it.data.data!!.isNotEmpty()
+                    binding.tvSeeMore2.isVisible = it.data.data.isNotEmpty()
+                    binding.rvRecommendedProduct.adapter =
+                        RecommendedProductAdapter(it.data.data ?: arrayListOf(), onClickItem = {
+
+                        })
                 }
+
                 is ApiResult.APIError -> {
                     showToast(it.string)
                 }
@@ -137,13 +148,14 @@ class HomeFragment : Fragment() {
 
         }
 
-        viewModelCategory.allProductData.observe(viewLifecycleOwner){
+        viewModelCategory.allProductData.observe(viewLifecycleOwner) {
             ProgressDialogUtils.getInstance().hideProgress()
-            when(it){
+            when (it) {
                 is ApiResult.Success -> {
-                    binding.rvAll.adapter = RecommendedProductAdapter(it.data.data ?: arrayListOf(), onClickItem = {
-                    })
+                    binding.rvAll.adapter =
+                        RecommendedProductAdapter(it.data.data ?: arrayListOf(), onClickItem = {})
                 }
+
                 is ApiResult.APIError -> {
                     showToast(it.string)
                 }
@@ -171,29 +183,10 @@ class HomeFragment : Fragment() {
                     binding.viewPager2.adapter =
                         ViewPageAdapter(it.data.data, onItemClick = { categoryId ->
                             setFragmentResult(
-                                "category_request",
-                                bundleOf("category_id" to categoryId)
+                                "category_request", bundleOf("category_id" to categoryId)
                             )
                             requireActivity().findViewById<BottomNavigationView>(R.id.bottomNav).selectedItemId =
                                 R.id.category
-                        }, onItemTouch = {
-                            when (it.action) {
-                                MotionEvent.ACTION_DOWN -> {
-                                    // Stop auto-scroll when the user interacts with the ViewPager
-                                    stopAutoScroll()
-                                    Log.d("TAG", "Stop Scroll")
-                                    true
-                                }
-
-                                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                                    // Resume auto-scroll when the touch is released or canceled
-                                    startAutoScroll()
-                                    Log.d("TAG", "Start Scroll")
-                                    true
-                                }
-
-                                else -> false
-                            }
                         })
                     binding.dotsIndicator.attachTo(binding.viewPager2)
                 }
@@ -222,6 +215,8 @@ class HomeFragment : Fragment() {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {
+                    binding.tvFeaturedCategories.isVisible = it.data.data.isNotEmpty()
+                    binding.tvSeeMore.isVisible = it.data.data.isNotEmpty()
                     binding.rvFeaturedCategories.adapter =
                         FeaturedCategoriesAdapter(it.data.data) { id ->
                             setFragmentResult("category_request", bundleOf("category_id" to id))
@@ -250,7 +245,7 @@ class HomeFragment : Fragment() {
 
     private fun startAutoScroll() {
 
-        autoScrollHandler.postDelayed(autoScrollRunnable!!, 3000)
+        autoScrollHandler.postDelayed(autoScrollRunnable!!, 4000)
     }
 
     private fun stopAutoScroll() {

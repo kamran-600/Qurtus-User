@@ -14,7 +14,7 @@ import com.qurtas.b2b.utils.log
 class ViewPageAdapter(
     val bannerList: List<BannerResponse.Data>,
     val onItemClick: (categoryId: Int) -> Unit,
-    private val onItemTouch: (action: MotionEvent) -> Boolean
+
 ) :
     RecyclerView.Adapter<ViewPageAdapter.ViewHolder>() {
     inner class ViewHolder(val binding: HomePageViewPagerItemBinding) :
@@ -41,12 +41,25 @@ class ViewPageAdapter(
             Glide.with(root.context).load(item.banner).into(ivPoster)
         }
 
+//        holder.binding.root.setOnTouchListener { _, event ->
+//            onItemTouch(event)
+//            false
+//        }
+
         holder.binding.root.setOnClickListener {
             onItemClick(item.category_id)
         }
 
+
+    }
+}
+
+
+/*
         holder.binding.root.setOnTouchListener { _, event ->
             return@setOnTouchListener onItemTouch(event)
         }
-    }
-}
+
+        holder.binding.root.setOnClickListener {
+            onItemClick(item.category_id)
+        }*/

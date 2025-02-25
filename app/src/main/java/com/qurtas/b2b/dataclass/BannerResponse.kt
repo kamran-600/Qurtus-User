@@ -13,7 +13,7 @@ data class BannerResponse(
         val id: Int,
         val name_ar: String,
         val name_en: String,
-        val region_id: Int,
+        val region_id: List<String>,
         val start_date: String,
         val status: String,
         val updated_at: String

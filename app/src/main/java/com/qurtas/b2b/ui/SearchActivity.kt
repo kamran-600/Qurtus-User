@@ -54,13 +54,13 @@ class SearchActivity : AppCompatActivity() {
     private fun initView() {
 
         binding.tvLatestSearchResult.isVisible = false
+        binding.tvSearchProduct.isVisible = false
         binding.tvAllClear.isVisible = false
 
 
         //hit api
         viewModel.productHistoryDisplay("Bearer " + SharedPreference.get(this).accessToken.toString())
         viewModel.hitRecentSearch("Bearer " + SharedPreference.get(this).accessToken.toString())
-
 
 
     }
@@ -92,8 +92,7 @@ class SearchActivity : AppCompatActivity() {
                         delay(2000)
                         searchProductApi(query)
                     }
-                }
-                else{
+                } else {
                     viewModel.hitRecentSearch("Bearer " + SharedPreference.get(this@SearchActivity).accessToken.toString())
                 }
             }
@@ -246,8 +245,9 @@ class SearchActivity : AppCompatActivity() {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {
-//                    showToast(it.data.message)
+                    viewModel.hitRecentSearch("Bearer " + SharedPreference.get(this).accessToken.toString())
                     viewModel.productHistoryDisplay("Bearer " + SharedPreference.get(this).accessToken.toString())
+//                    showToast(it.data.message)
                 }
 
                 is ApiResult.APIError -> {
@@ -271,7 +271,11 @@ class SearchActivity : AppCompatActivity() {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {
-                    binding.tvNoDataFound.isVisible = it.data.data.isEmpty()
+
+                    binding.tvSearchProduct.isVisible = it.data.data.isNotEmpty()
+                    binding.tvNoDataFound.isVisible = it.data.data.isNotEmpty()
+
+
                     viewModel.productHistoryDisplay("Bearer " + SharedPreference.get(this).accessToken.toString())
 
                     binding.rvSearchProduct.adapter =
@@ -306,8 +310,8 @@ class SearchActivity : AppCompatActivity() {
             when (it) {
                 is ApiResult.Success -> {
                     binding.tvNoDataFound.isVisible = it.data.data.isEmpty()
+                    binding.tvSearchProduct.isVisible = it.data.data.isNotEmpty()
                     viewModel.productHistoryDisplay("Bearer " + SharedPreference.get(this).accessToken.toString())
-
                     binding.rvSearchProduct.adapter =
                         SearchProductAdapter(it.data.data) { productId ->
                             viewModel.addRemoveWishList(
