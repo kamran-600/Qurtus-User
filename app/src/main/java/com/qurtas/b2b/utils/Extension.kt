@@ -253,6 +253,24 @@ fun Fragment.moveToPreviousPage(fragment: Fragment) {
         })
 }
 
+fun Context.viewPagerTransformation(page: View, position: Float) {
+    if (position < -1) {
+        page.alpha = 0f
+    } else if (position <= 0) {
+        page.alpha = 1f
+        page.translationX = 0f
+        page.scaleX = 1f
+        page.scaleY = 1f
+    } else if (position <= 1) {
+        page.alpha = 1 - position
+        page.translationX = page.width * -position
+        page.scaleX = 1 - 0.25f * position
+        page.scaleY = 1 - 0.25f * position
+    } else {
+        page.alpha = 0f
+    }
+}
+
 fun AppCompatActivity.statusBarTransparent() {
     window.apply {
         statusBarColor = Color.TRANSPARENT
@@ -261,6 +279,7 @@ fun AppCompatActivity.statusBarTransparent() {
         decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
     }
 }
+
 fun AppCompatActivity.statusBarTransparentBlack() {
     window.apply {
         statusBarColor = Color.TRANSPARENT
@@ -270,7 +289,6 @@ fun AppCompatActivity.statusBarTransparentBlack() {
             View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
     }
 }
-
 
 
 val nameInputFilter = InputFilter { source, start, _, dest, dStart, dEnd ->

@@ -27,6 +27,7 @@ import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
 import com.qurtas.b2b.utils.moveActivity
 import com.qurtas.b2b.utils.showToast
+import com.qurtas.b2b.utils.viewPagerTransformation
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -76,7 +77,6 @@ class HomeFragment : Fragment() {
                 if (itemCount <= 1) return
                 val nextItem = (binding.viewPager2.currentItem + 1) % itemCount
 
-
                 binding.viewPager2.setCurrentItem(nextItem, true)
                 autoScrollHandler.postDelayed(this, 3000L)
             }
@@ -97,7 +97,6 @@ class HomeFragment : Fragment() {
 
 
     private fun initControl() {
-
 //        binding.tvSeeMore2.setOnClickListener { moveActivity(ProductActivity()) }
 //        binding.tvSeeMore3.setOnClickListener { moveActivity(ProductActivity()) }
         binding.tvSearchBar.setOnClickListener { moveActivity(SearchActivity()) }
@@ -119,7 +118,11 @@ class HomeFragment : Fragment() {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {
-                    viewModelCategory.hitRecommendedProduct("Bearer " + SharedPreference.get(requireContext()).accessToken.toString())
+                    viewModelCategory.hitRecommendedProduct(
+                        "Bearer " + SharedPreference.get(
+                            requireContext()
+                        ).accessToken.toString()
+                    )
                     viewModelCategory.hitAllProduct("Bearer " + SharedPreference.get(requireContext()).accessToken.toString())
 
                     showToast(it.data.message)

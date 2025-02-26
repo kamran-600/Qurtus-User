@@ -117,6 +117,9 @@
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="clear_all">Clear All</string>
+    <string name="choose_number_of_cartoons">Choose Number of Cartoons</string>
+    <string name="buy_individual_unit">Buy individual Unit</string>
+    <string name="buy_carton_12_pieces">Buy Carton (12 pieces)</string>
 
 
     <array name="default_values">

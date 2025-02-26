@@ -36,16 +36,24 @@ class FilterActivity : AppCompatActivity() {
             when (it) {
                 "Categories" -> {
                     binding.clCategories.isVisible = true
+                    binding.clRangePrice.isVisible = false
                 }
 
-                "Brand" -> {}
+                "Brand" -> {
+                    binding.clCategories.isVisible = true
+                    binding.clRangePrice.isVisible = false
+                }
+
                 "Price Range" -> {
                     binding.clCategories.isVisible = false
                     binding.clRangePrice.isVisible = true
 
                 }
 
-                "Discount Range" -> {}
+                "Discount Range" -> {
+                    binding.clCategories.isVisible = true
+                    binding.clRangePrice.isVisible = false
+                }
 
             }
         }
@@ -54,10 +62,12 @@ class FilterActivity : AppCompatActivity() {
         }
     }
 
-    private fun initControl() {}
+    private fun initControl() {
+        binding.tvClose.setOnClickListener { finish() }
+    }
+
     private fun observer() {}
 
 
+    data class CategoryModel(val name: String)
 }
-
-data class CategoryModel(val name: String)

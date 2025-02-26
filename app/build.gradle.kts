@@ -1,3 +1,5 @@
+import java.util.regex.Pattern.compile
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.jetbrains.kotlin.android)
@@ -99,6 +101,8 @@ dependencies {
     implementation("androidx.credentials:credentials-play-services-auth:1.5.0-rc01")
     implementation("com.google.android.flexbox:flexbox:3.0.0")
     implementation("com.tbuonomo:dotsindicator:5.1.0")
+
+
 
 }
 

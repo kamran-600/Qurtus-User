@@ -273,10 +273,33 @@
                 tools:layout_editor_absoluteX="-191dp" />
 
             <TextView
+                android:id="@+id/tvAvailableBy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="10dp"
+                android:text="Next Available By"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvItemLest" />
+
+            <TextView
+                android:id="@+id/tvAvailableByDate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="20dp"
+                android:text="Tuesday, 25 Jan"
+                android:textColor="@color/project_color"
+                app:layout_constraintBottom_toBottomOf="@id/tvAvailableBy"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tvAvailableBy"
+                app:layout_constraintTop_toTopOf="@id/tvAvailableBy" />
+
+            <TextView
                 android:id="@+id/tvDeliveryToAddressTxt"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="12dp"
                 android:drawableStart="@drawable/location_ic_"
                 android:drawablePadding="6dp"
                 android:fontFamily="@font/outfit_regular"
@@ -284,14 +307,15 @@
                 android:text="Delivery to"
                 android:textColor="@color/black"
                 android:textSize="14sp"
-                app:layout_constraintStart_toStartOf="@id/tvItemLest"
-                app:layout_constraintTop_toBottomOf="@id/tvItemLest" />
+                app:layout_constraintStart_toStartOf="@id/tvAvailableBy"
+                app:layout_constraintTop_toBottomOf="@id/tvAvailableBy" />
 
             <TextView
                 android:id="@+id/tvDeliveryToAddress"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="5dp"
+                android:layout_marginEnd="20dp"
                 android:fontFamily="@font/outfit_medium"
                 android:gravity="center_vertical"
                 android:includeFontPadding="false"
@@ -299,11 +323,13 @@
                 android:textColor="@color/black"
                 android:textSize="14sp"
                 app:layout_constraintBottom_toBottomOf="@id/tvDeliveryToAddressTxt"
+                app:layout_constraintEnd_toStartOf="@id/tvChange"
                 app:layout_constraintStart_toEndOf="@id/tvDeliveryToAddressTxt"
                 app:layout_constraintTop_toTopOf="@id/tvDeliveryToAddressTxt" />
 
 
             <TextView
+                android:id="@+id/tvChange"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="20dp"
@@ -321,8 +347,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
-                android:layout_marginTop="20dp"
-                android:background="@drawable/bg_red_round_6"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_light_red_round_6"
                 android:drawableStart="@drawable/carbon_deliver"
                 android:drawablePadding="8dp"
                 android:fontFamily="@font/outfit_regular"

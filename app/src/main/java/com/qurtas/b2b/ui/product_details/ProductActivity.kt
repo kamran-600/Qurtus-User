@@ -1,21 +1,19 @@
 package com.qurtas.b2b.ui.product_details
 
-import android.content.pm.LauncherApps.ShortcutQuery
 import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
-import androidx.core.widget.addTextChangedListener
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.qurtas.b2b.adapter.ProductAdapter
 import com.qurtas.b2b.adapter.SearchProductAdapter
+import com.qurtas.b2b.adapter.SortByProductBottomSheetAdapter
 import com.qurtas.b2b.databinding.ActivityProductBinding
+import com.qurtas.b2b.databinding.SortByProductBottomsheetBinding
 import com.qurtas.b2b.dataclass.AddOrRemoveWishlistRequest
 import com.qurtas.b2b.dataclass.ProductBySubCategoryRequest
-import com.qurtas.b2b.dataclass.ProductBySubCategoryResponse
 import com.qurtas.b2b.dataclass.ProductSearchRequest
-import com.qurtas.b2b.dataclass.ProductSearchResponse
 import com.qurtas.b2b.fragments.home.HomeViewModel
-import com.qurtas.b2b.ui.WishlistActivity
 import com.qurtas.b2b.ui.m4.FilterActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
@@ -63,6 +61,7 @@ class ProductActivity : AppCompatActivity() {
     private fun initControl() {
 
         binding.tvFilter.setOnClickListener { moveActivity(FilterActivity()) }
+        binding.tvSortBy.setOnClickListener { bottomSheetDialog() }
 
         binding.ivBack.setOnClickListener { finish() }
         binding.etSearchBar.onSearch {
@@ -183,6 +182,20 @@ class ProductActivity : AppCompatActivity() {
             "Bearer " + SharedPreference.get(this).accessToken.toString(),
             ProductSearchRequest(search = query)
         )
+    }
+
+    private fun bottomSheetDialog() {
+        val dialogBinding = SortByProductBottomsheetBinding.inflate(layoutInflater)
+        val dialog = BottomSheetDialog(this)
+        dialog.setContentView(dialogBinding.root)
+        dialog.show()
+
+        dialogBinding.rvSortProduct.adapter = SortByProductBottomSheetAdapter()
+
+        dialogBinding.tvClearAll.setOnClickListener {
+            dialog.dismiss()
+        }
+
     }
 
 

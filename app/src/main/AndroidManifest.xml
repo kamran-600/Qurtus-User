@@ -27,6 +27,12 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
         <activity
+            android:name=".AddToCardActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.m4.ProductImagesActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.m4.FilterActivity"
             android:exported="false" />
         <activity
