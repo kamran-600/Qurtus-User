@@ -85,6 +85,7 @@ fun AppCompatActivity.moveActivity(activity: AppCompatActivity) {
     startActivity(Intent(this, activity::class.java))
 }
 
+
 fun Fragment.moveActivity(activity: AppCompatActivity) {
     startActivity(Intent(requireContext(), activity::class.java))
 }

@@ -1,10 +1,9 @@
 package com.qurtas.b2b
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import com.qurtas.b2b.adapter.AddToCardItemAdapter
+import com.qurtas.b2b.adapter.ProductItemsYouMissedAdapter
 import com.qurtas.b2b.databinding.ActivityAddToCardBinding
 import com.qurtas.b2b.utils.statusBarTransparent
 
@@ -23,8 +22,16 @@ class AddToCardActivity : AppCompatActivity() {
 
     }
 
-    private fun initView() {}
-    private fun initControl() {}
+    private fun initView() {
+        binding.rvAddToCardItem.adapter= AddToCardItemAdapter()
+        binding.rvItemsYouMissed.adapter= ProductItemsYouMissedAdapter()
+    }
+
+
+    private fun initControl() {
+        binding.ivBack.setOnClickListener { finish() }
+    }
+
     private fun observer() {}
 
 }

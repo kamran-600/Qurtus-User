@@ -17,11 +17,11 @@ import com.qurtas.b2b.dataclass.ProductHistorySingleClearRequest
 import com.qurtas.b2b.dataclass.ProductSearchRequest
 import com.qurtas.b2b.fragments.home.HomeViewModel
 import com.qurtas.b2b.ui.product_details.ProductActivity
+import com.qurtas.b2b.ui.product_details.ProductDetailsActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
 import com.qurtas.b2b.utils.log
-import com.qurtas.b2b.utils.onSearch
 import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.statusBarTransparent
 import dagger.hilt.android.AndroidEntryPoint
@@ -125,25 +125,25 @@ class SearchActivity : AppCompatActivity() {
 
                     //single item clear
                     binding.rvRecentSearch.adapter =
-                        RecentSearchAdapter(it.data.data,
-                            onClearItem = { id ->
-                                viewModel.productHistorySingleClear(
-                                    accessToken = "Bearer " + SharedPreference.get(this).accessToken.toString(),
-                                    request = ProductHistorySingleClearRequest(
-                                        id = id
-                                    )
+                        RecentSearchAdapter(it.data.data, onClearItem = { id ->
+                            viewModel.productHistorySingleClear(
+                                accessToken = "Bearer " + SharedPreference.get(this).accessToken.toString(),
+                                request = ProductHistorySingleClearRequest(
+                                    id = id
                                 )
-                            },
-                            onItemCLick = { name ->
-                                startActivity(
-                                    Intent(this@SearchActivity, ProductActivity::class.java)
-                                        .putExtra("from_search", "from_search")
-                                        .putExtra("search_query", name)
-                                )
+                            )
+                        }, onItemCLick = { name ->
+                            startActivity(
+                                Intent(
+                                    this@SearchActivity,
+                                    ProductActivity::class.java
+                                ).putExtra("from_search", "from_search")
+                                    .putExtra("search_query", name)
+                            )
 //                                binding.etSearchBar.setText(name)
 //                                binding.etSearchBar.setSelection(name.length)
 //                                searchProductApi(name)
-                            })
+                        })
 
                 }
 
@@ -177,25 +177,25 @@ class SearchActivity : AppCompatActivity() {
 
                     //single item clear
                     binding.rvRecentSearch.adapter =
-                        RecentSearchAdapter(it.data.data,
-                            onClearItem = { id ->
-                                viewModel.productHistorySingleClear(
-                                    accessToken = "Bearer " + SharedPreference.get(this).accessToken.toString(),
-                                    request = ProductHistorySingleClearRequest(
-                                        id = id
-                                    )
+                        RecentSearchAdapter(it.data.data, onClearItem = { id ->
+                            viewModel.productHistorySingleClear(
+                                accessToken = "Bearer " + SharedPreference.get(this).accessToken.toString(),
+                                request = ProductHistorySingleClearRequest(
+                                    id = id
                                 )
-                            },
-                            onItemCLick = { name ->
-                                startActivity(
-                                    Intent(this@SearchActivity, ProductActivity::class.java)
-                                        .putExtra("from_search", "from_search")
-                                        .putExtra("search_query", name)
-                                )
+                            )
+                        }, onItemCLick = { name ->
+                            startActivity(
+                                Intent(
+                                    this@SearchActivity,
+                                    ProductActivity::class.java
+                                ).putExtra("from_search", "from_search")
+                                    .putExtra("search_query", name)
+                            )
 //                                binding.etSearchBar.setText(name)
 //                                binding.etSearchBar.setSelection(name.length)
 //                                searchProductApi(name)
-                            })
+                        })
 
                 }
 
@@ -271,20 +271,24 @@ class SearchActivity : AppCompatActivity() {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {
-
                     binding.tvSearchProduct.isVisible = it.data.data.isNotEmpty()
-                    binding.tvNoDataFound.isVisible = it.data.data.isNotEmpty()
-
+                    binding.tvNoDataFound.isVisible = it.data.data.isEmpty()
 
                     viewModel.productHistoryDisplay("Bearer " + SharedPreference.get(this).accessToken.toString())
 
                     binding.rvSearchProduct.adapter =
-                        SearchProductAdapter(it.data.data) { productId ->
-                            viewModel.addRemoveWishList(
-                                "Bearer " + SharedPreference.get(this).accessToken.toString(),
-                                request = AddOrRemoveWishlistRequest(product_id = productId),
-                            )
-                        }
+                        SearchProductAdapter(searchList = it.data.data,
+                            onAddFavoriteCLick = { productId ->
+                                viewModel.addRemoveWishList(
+                                    "Bearer " + SharedPreference.get(this).accessToken.toString(),
+                                    request = AddOrRemoveWishlistRequest(product_id = productId),
+                                )
+                            },
+                            onClickItem = { productId ->
+                                startActivity(Intent(this, ProductDetailsActivity::class.java).putExtra("productId", productId))
+                            })
+
+
                 }
 
                 is ApiResult.APIError -> {
@@ -313,12 +317,14 @@ class SearchActivity : AppCompatActivity() {
                     binding.tvSearchProduct.isVisible = it.data.data.isNotEmpty()
                     viewModel.productHistoryDisplay("Bearer " + SharedPreference.get(this).accessToken.toString())
                     binding.rvSearchProduct.adapter =
-                        SearchProductAdapter(it.data.data) { productId ->
+                        SearchProductAdapter(it.data.data, onAddFavoriteCLick = { productId ->
                             viewModel.addRemoveWishList(
                                 "Bearer " + SharedPreference.get(this).accessToken.toString(),
                                 request = AddOrRemoveWishlistRequest(product_id = productId),
                             )
-                        }
+                        }, onClickItem = {productId->
+                            startActivity(Intent(this, ProductDetailsActivity::class.java).putExtra("productId", productId))
+                        })
                 }
 
                 is ApiResult.APIError -> {

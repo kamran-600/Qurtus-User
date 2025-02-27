@@ -1,0 +1,89 @@
+package com.qurtas.b2b.dataclass
+
+data class ProductDetailsResponse(
+    val `data`: Data,
+    val message: String,
+    val status: String
+) {
+    data class Data(
+        val similarproducts: List<Similarproduct>,
+        val singleProductDetails: SingleProductDetails
+    ) {
+        data class Similarproduct(
+            val about: String?,
+            val brand_id: Int,
+            val cart_qty_limit: String,
+            val cartonmrp: String?,
+            val cartonsellingprice: String?,
+            val category_id: Int,
+            val created_at: String,
+            val days: String,
+            val deleted_at: String?,
+            val description_ar: String,
+            val description_en: String,
+            val direct_price: String,
+            val id: Int,
+            val image: String,
+            val mrp: String,
+            val productName_ar: String,
+            val productName_en: String,
+            val product_id: String,
+            val qty: String?,
+            val `return`: String,
+            val selling_price: String,
+            val status: String,
+            val subcategory_id: Int,
+            val updated_at: String
+        )
+
+        data class SingleProductDetails(
+            val about: String?,
+            val about_details: List<AboutDetail>,
+            val brand_id: Int,
+            val cart_qty_limit: String,
+            val cartonmrp: String,
+            val cartonsellingprice: String,
+            val category_id: Int,
+            val created_at: String,
+            val days: String,
+            val deleted_at: String?,
+            val description_ar: String,
+            val description_en: String,
+            val direct_price: String,
+            val id: Int,
+            val image: String,
+            val mrp: String,
+            val productName_ar: String,
+            val productName_en: String,
+            val product_id: String,
+            val product_image: List<ProductImage>,
+            val qty: String,
+            val `return`: String,
+            val selling_price: String,
+            val status: String,
+            val subcategory_id: Int,
+            val updated_at: String
+        ) {
+            data class AboutDetail(
+                val created_at: String,
+                val id: Int,
+                val name_ar: String,
+                val name_en: String,
+                val product_id: Int,
+                val status: String,
+                val type_ar: String,
+                val type_en: String,
+                val updated_at: String
+            )
+
+            data class ProductImage(
+                val created_at: String,
+                val id: Int,
+                val image: String,
+                val product_id: Int,
+                val status: String,
+                val updated_at: String
+            )
+        }
+    }
+}

@@ -1,5 +1,6 @@
 package com.qurtas.b2b.ui.product_details
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -82,12 +83,19 @@ class ProductActivity : AppCompatActivity() {
             when (it) {
                 is ApiResult.Success -> {
                     binding.tvNoDataFound.isVisible = it.data.data.isEmpty()
-                    val adapter = SearchProductAdapter(it.data.data) { productId ->
-                        viewModel.addRemoveWishList(
-                            "Bearer " + SharedPreference.get(this).accessToken.toString(),
-                            request = AddOrRemoveWishlistRequest(product_id = productId),
-                        )
-                    }
+                    val adapter =
+                        SearchProductAdapter(it.data.data, onAddFavoriteCLick = { productId ->
+                            viewModel.addRemoveWishList(
+                                "Bearer " + SharedPreference.get(this).accessToken.toString(),
+                                request = AddOrRemoveWishlistRequest(product_id = productId),
+                            )
+                        }, onClickItem = { productId ->
+                            startActivity(
+                                Intent(this, ProductDetailsActivity::class.java).putExtra(
+                                    "productId", productId
+                                )
+                            )
+                        })
                     binding.rvProduct.adapter = adapter
 //                    showToast(it.data.message)
                 }
@@ -122,7 +130,13 @@ class ProductActivity : AppCompatActivity() {
                                 request = AddOrRemoveWishlistRequest(product_id = productId),
                             )
                         },
-                        onClickItem = { moveActivity(ProductDetailsActivity()) },
+                        onClickItem = { productId ->
+                            startActivity(
+                                Intent(
+                                    this, ProductDetailsActivity::class.java
+                                ).putExtra("productId", productId)
+                            )
+                        },
                     )
 
                     binding.rvProduct.adapter = adapter

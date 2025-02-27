@@ -6,7 +6,6 @@
     <string name="select_language">Select Language</string>
     <string name="select_and_confirm_to_experience_the_app_in_your_preferred_language">Select and confirm to experience the App in your\npreferred language</string>
     <string name="text_continue">Continue</string>
-    <string name="last_5_pieces_left_hurry_up">Last 5 pieces left, <b>Hurry Up !</b></string>
     <string name="text_english">English</string>
     <string name="text_arabic">Arabic</string>
     <string name="_4_5_120_reviews"><b>4.5 </b> (120 Reviews)</string>
@@ -120,6 +119,8 @@
     <string name="choose_number_of_cartoons">Choose Number of Cartoons</string>
     <string name="buy_individual_unit">Buy individual Unit</string>
     <string name="buy_carton_12_pieces">Buy Carton (12 pieces)</string>
+    <string name="apply_coupons">Apply Coupons</string>
+    <string name="next_available_by_tues_day_25_jan">Next Available By <font color="#FF6600">Tues day, 25 Jan</font></string>
 
 
     <array name="default_values">

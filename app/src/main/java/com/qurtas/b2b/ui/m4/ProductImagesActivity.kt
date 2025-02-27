@@ -1,20 +1,23 @@
 package com.qurtas.b2b.ui.m4
 
 import android.os.Bundle
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import com.qurtas.b2b.R
 import com.qurtas.b2b.adapter.ProductMultipleImage
 import com.qurtas.b2b.adapter.ViewPagerProductImagesAdapter
 import com.qurtas.b2b.databinding.ActivityProductImagesBinding
+import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
 import com.qurtas.b2b.utils.statusBarTransparentBlack
 import com.qurtas.b2b.utils.viewPagerTransformation
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class ProductImagesActivity : AppCompatActivity() {
     private lateinit var binding: ActivityProductImagesBinding
+    private val viewModel by viewModels<CategorySubCategoryViewModel>()
 
-    val images = listOf(
-        R.drawable.pages, R.drawable.img, R.drawable.img_, R.drawable.img
-    )
+    private lateinit var imageList: ArrayList<String>
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,14 +34,12 @@ class ProductImagesActivity : AppCompatActivity() {
 
 
     private fun initView() {
+        imageList = intent.getStringArrayListExtra("imageList")!!
 
+        binding.viewPagerProductImage.adapter = ViewPagerProductImagesAdapter(imageList)
+        binding.viewPagerProductImage.setPageTransformer { page, position -> viewPagerTransformation(page, position) }
 
-        binding.viewPagerProductImage.adapter = ViewPagerProductImagesAdapter(images)
-        binding.viewPagerProductImage.setPageTransformer { page, position ->
-            viewPagerTransformation(page, position)
-        }
-
-        binding.rvProductMultipleImage.adapter = ProductMultipleImage()
+        binding.rvProductMultipleImage.adapter = ProductMultipleImage(imageList)
     }
 
 
@@ -46,7 +47,7 @@ class ProductImagesActivity : AppCompatActivity() {
         binding.ivBack.setOnClickListener { finish() }
 
         binding.btnNext.setOnClickListener {
-            if (binding.viewPagerProductImage.currentItem < images.size - 1) {
+            if (binding.viewPagerProductImage.currentItem < imageList.size - 1) {
                 binding.viewPagerProductImage.currentItem += 1
             }
         }
@@ -60,6 +61,9 @@ class ProductImagesActivity : AppCompatActivity() {
 
     }
 
-    private fun observer() {}
+    private fun observer() {
+
+
+    }
 
 }

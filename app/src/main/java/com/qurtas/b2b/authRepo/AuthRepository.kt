@@ -16,6 +16,8 @@ import com.qurtas.b2b.dataclass.LoginResponseDataClass
 import com.qurtas.b2b.dataclass.LogoutResponseDataClass
 import com.qurtas.b2b.dataclass.ProductBySubCategoryRequest
 import com.qurtas.b2b.dataclass.ProductBySubCategoryResponse
+import com.qurtas.b2b.dataclass.ProductDetailsRequest
+import com.qurtas.b2b.dataclass.ProductDetailsResponse
 import com.qurtas.b2b.dataclass.ProductHistoryClearAllResponse
 import com.qurtas.b2b.dataclass.ProductHistoryDisplayResponse
 import com.qurtas.b2b.dataclass.ProductHistorySingleClearRequest
@@ -251,10 +253,20 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
 
     suspend fun hitAllProduct(
         accessToken: String,
-        reqAllProduct: AllProduct?= null
+        reqAllProduct: AllProduct? = null
     ): ApiResult<RecommendedResponse> {
         return safeApiCall({
             service.hitAllProduct(accessToken, reqAllProduct)
+        }, "")
+    }
+
+
+    suspend fun productDetails(
+        accessToken: String,
+        request: ProductDetailsRequest
+    ): ApiResult<ProductDetailsResponse> {
+        return safeApiCall({
+            service.productDetails(accessToken, request)
         }, "")
     }
 

@@ -44,5 +44,8 @@ object QurtasConstants {
     const val recomendedProducts = "api/user/recommended-product"
     const val allProduct = "api/user/product/display"
 
+    // M4
+    const val productDetails = "api/user/product-details"
+
 
 }

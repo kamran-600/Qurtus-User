@@ -19,6 +19,7 @@
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/productImage"
                 android:layout_width="wrap_content"
+                android:scaleType="centerCrop"
                 android:layout_height="wrap_content"
                 app:srcCompat="@drawable/img_" />
         </FrameLayout>

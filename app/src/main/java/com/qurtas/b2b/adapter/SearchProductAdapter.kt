@@ -12,6 +12,7 @@ import com.qurtas.b2b.utils.SharedPreference
 
 class SearchProductAdapter(
     private val searchList: List<ProductSearchResponse.Data>,
+    val onAddFavoriteCLick: (productId: String) -> Unit,
     val onClickItem: (productId: String) -> Unit
 ) : RecyclerView.Adapter<SearchProductAdapter.HomeViewHolder>() {
 
@@ -55,6 +56,9 @@ class SearchProductAdapter(
 
 
             ivAddFavorite.setOnClickListener {
+                onAddFavoriteCLick(item.id.toString())
+            }
+            root.setOnClickListener {
                 onClickItem(item.id.toString())
             }
 

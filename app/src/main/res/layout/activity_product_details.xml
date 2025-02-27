@@ -98,7 +98,7 @@
                 android:layout_marginTop="40dp"
                 android:scaleType="fitXY"
                 app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/pages" />
+                />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/tvSimilarProduct"
@@ -140,7 +140,7 @@
                 app:layout_constraintTop_toBottomOf="@id/productImage" />
 
             <TextView
-                android:id="@+id/tvOfficeDocumentsFolderTxt"
+                android:id="@+id/tvProductName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
@@ -155,7 +155,7 @@
 
 
             <TextView
-                android:id="@+id/tvOfficeDocumentsFolder"
+                android:id="@+id/tvProductAbout"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
@@ -168,7 +168,7 @@
                 android:textSize="12sp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvOfficeDocumentsFolderTxt" />
+                app:layout_constraintTop_toBottomOf="@id/tvProductName" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/tvPercentageOffer"
@@ -185,7 +185,7 @@
                 android:textColor="#F93B29"
                 android:textSize="14sp"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvOfficeDocumentsFolder" />
+                app:layout_constraintTop_toBottomOf="@id/tvProductAbout" />
 
 
             <androidx.appcompat.widget.AppCompatTextView
@@ -254,7 +254,7 @@
 
 
             <TextView
-                android:id="@+id/tvItemLest"
+                android:id="@+id/tvRemainingProduct"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
@@ -266,39 +266,48 @@
                 android:gravity="center_vertical"
                 android:paddingHorizontal="20dp"
                 android:paddingVertical="11dp"
-                android:text="@string/last_5_pieces_left_hurry_up"
                 android:textColor="@color/red_text_color"
                 android:textSize="14sp"
                 app:layout_constraintTop_toBottomOf="@id/tvOfflinePriceTxt"
                 tools:layout_editor_absoluteX="-191dp" />
 
             <TextView
-                android:id="@+id/tvAvailableBy"
+                android:id="@+id/tvOutOfStock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/bg_red_round_6"
+                android:drawableStart="@drawable/watch_ic"
+                android:drawablePadding="10dp"
+                android:fontFamily="@font/outfit_regular"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="11dp"
+                android:text="This item is out of stock at the moment !"
+                android:textColor="@color/red_text_color"
+                android:textSize="14sp"
+                android:visibility="gone"
+                app:layout_constraintTop_toBottomOf="@id/tvOfflinePriceTxt"
+                tools:layout_editor_absoluteX="-191dp" />
+
+            <TextView
+                android:id="@+id/tvAvailableByDate"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="10dp"
-                android:text="Next Available By"
+                android:text="@string/next_available_by_tues_day_25_jan"
+                android:visibility="gone"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvItemLest" />
+                app:layout_constraintTop_toBottomOf="@id/tvRemainingProduct" />
 
-            <TextView
-                android:id="@+id/tvAvailableByDate"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="5dp"
-                android:layout_marginEnd="20dp"
-                android:text="Tuesday, 25 Jan"
-                android:textColor="@color/project_color"
-                app:layout_constraintBottom_toBottomOf="@id/tvAvailableBy"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/tvAvailableBy"
-                app:layout_constraintTop_toTopOf="@id/tvAvailableBy" />
 
             <TextView
                 android:id="@+id/tvDeliveryToAddressTxt"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
                 android:layout_marginTop="12dp"
                 android:drawableStart="@drawable/location_ic_"
                 android:drawablePadding="6dp"
@@ -307,8 +316,8 @@
                 android:text="Delivery to"
                 android:textColor="@color/black"
                 android:textSize="14sp"
-                app:layout_constraintStart_toStartOf="@id/tvAvailableBy"
-                app:layout_constraintTop_toBottomOf="@id/tvAvailableBy" />
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvAvailableByDate" />
 
             <TextView
                 android:id="@+id/tvDeliveryToAddress"
@@ -352,6 +361,7 @@
                 android:drawableStart="@drawable/carbon_deliver"
                 android:drawablePadding="8dp"
                 android:fontFamily="@font/outfit_regular"
+                android:visibility="gone"
                 android:gravity="center_vertical"
                 android:paddingHorizontal="10dp"
                 android:paddingVertical="8dp"
@@ -752,8 +762,6 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/tvBuyNow"
         app:layout_constraintStart_toStartOf="parent" />
-
-
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/tvBuyNow"
         android:layout_width="0dp"

@@ -15,6 +15,7 @@ import androidx.fragment.app.setFragmentResult
 import androidx.fragment.app.viewModels
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.qurtas.b2b.R
+import com.qurtas.b2b.adapter.AllProductAdapter
 import com.qurtas.b2b.adapter.FeaturedCategoriesAdapter
 import com.qurtas.b2b.adapter.RecommendedProductAdapter
 import com.qurtas.b2b.adapter.ViewPageAdapter
@@ -150,17 +151,16 @@ class HomeFragment : Fragment() {
 
                     binding.recommendedProducts.isVisible = it.data.data!!.isNotEmpty()
                     binding.tvSeeMore2.isVisible = it.data.data.isNotEmpty()
-                    binding.rvRecommendedProduct.adapter =
-                        RecommendedProductAdapter(
-                            it.data.data ?: arrayListOf(),
-                            onClickItem = {},
-                            wishListOnClick = { productId ->
-                                viewModelHome.addRemoveWishList(
-                                    "Bearer " + SharedPreference.get(requireContext()).accessToken.toString(),
-                                    request = AddOrRemoveWishlistRequest(product_id = productId),
-                                )
-                            },
-                        )
+                    binding.rvRecommendedProduct.adapter = RecommendedProductAdapter(
+                        it.data.data ?: arrayListOf(),
+                        onClickItem = {},
+                        wishListOnClick = { productId ->
+                            viewModelHome.addRemoveWishList(
+                                "Bearer " + SharedPreference.get(requireContext()).accessToken.toString(),
+                                request = AddOrRemoveWishlistRequest(product_id = productId),
+                            )
+                        },
+                    )
                 }
 
                 is ApiResult.APIError -> {
@@ -185,7 +185,7 @@ class HomeFragment : Fragment() {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {
-                    binding.rvAll.adapter = RecommendedProductAdapter(it.data.data ?: arrayListOf(),
+                    binding.rvAll.adapter = AllProductAdapter(it.data.data ?: arrayListOf(),
                         onClickItem = {},
                         wishListOnClick = { productId ->
                             viewModelHome.addRemoveWishList(

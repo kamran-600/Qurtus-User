@@ -1,5 +1,6 @@
 package com.qurtas.b2b.utils
 
+import com.qurtas.b2b.dataclass.ProductDetailsResponse
 import com.qurtas.b2b.adapter.ProductHistorySingleClearResponse
 import com.qurtas.b2b.dataclass.AddMoneyCompletePaymentRequest
 import com.qurtas.b2b.dataclass.AddMoneyCompletePaymentResponse
@@ -26,6 +27,7 @@ import com.qurtas.b2b.dataclass.BannerResponse
 import com.qurtas.b2b.dataclass.GeneratePdfResponse
 import com.qurtas.b2b.dataclass.ProductBySubCategoryRequest
 import com.qurtas.b2b.dataclass.ProductBySubCategoryResponse
+import com.qurtas.b2b.dataclass.ProductDetailsRequest
 import com.qurtas.b2b.dataclass.ProductHistoryClearAllResponse
 import com.qurtas.b2b.dataclass.ProductSearchRequest
 import com.qurtas.b2b.dataclass.ProductSearchResponse
@@ -91,15 +93,13 @@ interface ApiService {
 
     @POST(QurtasConstants.allsubCategory)
     suspend fun allSubCategory(
-        @Header("Authorization") token: String,
-        @Body subCategoryRequest: SubCategoryRequest
+        @Header("Authorization") token: String, @Body subCategoryRequest: SubCategoryRequest
     ): Response<SubCategoryResponse>
 
 
     @POST(QurtasConstants.addMoneywallet)
     suspend fun addMoneywallet(
-        @Header("Authorization") token: String,
-        @Body addMoneyWalletRequest: AddMoneyWalletRequest
+        @Header("Authorization") token: String, @Body addMoneyWalletRequest: AddMoneyWalletRequest
     ): Response<AddMoneyWalletResponse>
 
 
@@ -131,15 +131,13 @@ interface ApiService {
 
     @POST(QurtasConstants.addOrRemove_wishlist)
     suspend fun addRemoveWishList(
-        @Header("Authorization") token: String,
-        @Body request: AddOrRemoveWishlistRequest
+        @Header("Authorization") token: String, @Body request: AddOrRemoveWishlistRequest
     ): Response<AddOrRemoveWishlistResponse>
 
 
     @POST(QurtasConstants.subCategoriProductAndSearch)
     suspend fun SubCategoryProductAndSearch(
-        @Header("Authorization") token: String,
-        @Body request: ProductBySubCategoryRequest
+        @Header("Authorization") token: String, @Body request: ProductBySubCategoryRequest
     ): Response<ProductBySubCategoryResponse>
 
 
@@ -151,8 +149,7 @@ interface ApiService {
 
     @POST(QurtasConstants.searchProduct)
     suspend fun searchProduct(
-        @Header("Authorization") token: String,
-        @Body request: ProductSearchRequest
+        @Header("Authorization") token: String, @Body request: ProductSearchRequest
     ): Response<ProductSearchResponse>
 
 
@@ -169,8 +166,7 @@ interface ApiService {
 
     @POST(QurtasConstants.productHistorySingleClear)
     suspend fun productHistorySingleClear(
-        @Header("Authorization") token: String,
-        @Body request: ProductHistorySingleClearRequest
+        @Header("Authorization") token: String, @Body request: ProductHistorySingleClearRequest
     ): Response<ProductHistorySingleClearResponse>
 
 
@@ -186,9 +182,16 @@ interface ApiService {
 
     @POST(QurtasConstants.allProduct)
     suspend fun hitAllProduct(
-        @Header("Authorization") token: String,
-        @Body request: AllProduct?= null
+        @Header("Authorization") token: String, @Body request: AllProduct? = null
     ): Response<RecommendedResponse>
+
+
+    //M4
+    @POST(QurtasConstants.productDetails)
+    suspend fun productDetails(
+        @Header("Authorization") token: String,
+        @Body request: ProductDetailsRequest
+    ): Response<ProductDetailsResponse>
 
 
 }

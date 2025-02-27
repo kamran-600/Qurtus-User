@@ -7,6 +7,8 @@ import androidx.lifecycle.viewModelScope
 import com.qurtas.b2b.authRepo.AuthRepository
 import com.qurtas.b2b.dataclass.AllProduct
 import com.qurtas.b2b.dataclass.CategoryResponse
+import com.qurtas.b2b.dataclass.ProductDetailsRequest
+import com.qurtas.b2b.dataclass.ProductDetailsResponse
 import com.qurtas.b2b.dataclass.ProductHistoryClearAllResponse
 import com.qurtas.b2b.dataclass.RecommendedResponse
 import com.qurtas.b2b.dataclass.SubCategoryRequest
@@ -32,12 +34,11 @@ class CategorySubCategoryViewModel @Inject constructor(private val authRepositor
         }
     }
 
-    private val _recommendedProduct : MutableLiveData<ApiResult<RecommendedResponse>> =
+    private val _recommendedProduct: MutableLiveData<ApiResult<RecommendedResponse>> =
         MutableLiveData()
-    val recommenedProductData : LiveData<ApiResult<RecommendedResponse>>
-            = _recommendedProduct
+    val recommenedProductData: LiveData<ApiResult<RecommendedResponse>> = _recommendedProduct
 
-    fun hitRecommendedProduct(accessToken: String){
+    fun hitRecommendedProduct(accessToken: String) {
         viewModelScope.launch {
             _recommendedProduct.value = ApiResult.Loading
             val response = authRepository.hitRecommendProduct(accessToken)
@@ -45,19 +46,17 @@ class CategorySubCategoryViewModel @Inject constructor(private val authRepositor
         }
     }
 
-    private val _allProduct : MutableLiveData<ApiResult<RecommendedResponse>> =
+    private val _allProduct: MutableLiveData<ApiResult<RecommendedResponse>> =
         MutableLiveData()
-    val allProductData : LiveData<ApiResult<RecommendedResponse>>
-            = _allProduct
+    val allProductData: LiveData<ApiResult<RecommendedResponse>> = _allProduct
 
-    fun hitAllProduct(accessToken: String){
+    fun hitAllProduct(accessToken: String) {
         viewModelScope.launch {
             _allProduct.value = ApiResult.Loading
-            val response = authRepository.hitAllProduct(accessToken , AllProduct(search = ""))
+            val response = authRepository.hitAllProduct(accessToken, AllProduct(search = ""))
             _allProduct.value = response
         }
     }
-
 
 
     private val _allSubCategoryListResponse: MutableLiveData<ApiResult<SubCategoryResponse>> =
@@ -72,4 +71,21 @@ class CategorySubCategoryViewModel @Inject constructor(private val authRepositor
             _allSubCategoryListResponse.value = response
         }
     }
+
+    //M4 api
+
+    private val _productDetailsResponse: MutableLiveData<ApiResult<ProductDetailsResponse>> =
+        MutableLiveData()
+    val productDetailsResponse: LiveData<ApiResult<ProductDetailsResponse>> =
+        _productDetailsResponse
+
+    fun productDetailsHitApi(accessToken: String, request: ProductDetailsRequest) {
+        viewModelScope.launch {
+            _productDetailsResponse.value = ApiResult.Loading
+            val response = authRepository.productDetails(accessToken, request)
+            _productDetailsResponse.value = response
+        }
+    }
+
+
 }
