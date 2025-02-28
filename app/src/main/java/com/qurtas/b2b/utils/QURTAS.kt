@@ -46,6 +46,7 @@ object QurtasConstants {
 
     // M4
     const val productDetails = "api/user/product-details"
+    const val brandList = "api/user/product/brand-list"
 
 
 }

@@ -4,26 +4,33 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
-import com.qurtas.b2b.databinding.ListItemHomeBinding
+import com.bumptech.glide.Glide
+import com.qurtas.b2b.R
+import com.qurtas.b2b.databinding.ListItemHomeAllBinding
+import com.qurtas.b2b.dataclass.ProductDetailsResponse
 import com.qurtas.b2b.utils.SharedPreference
 
-class SimilarProductAdapter(val onClickItem: (Int) -> Unit) :
-    RecyclerView.Adapter<SimilarProductAdapter.HomeViewHolder>() {
+class SimilarProductAdapter(
+    val similarProductList: List<ProductDetailsResponse.Data.Similarproduct>,
+    val onAddFavoriteClick: (Int) -> Unit,
+    val onClickItem: (Int) -> Unit
+) : RecyclerView.Adapter<SimilarProductAdapter.HomeViewHolder>() {
 
-    inner class HomeViewHolder(val binding: ListItemHomeBinding) :
+    inner class HomeViewHolder(val binding: ListItemHomeAllBinding) :
         RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): HomeViewHolder {
         return HomeViewHolder(
-            ListItemHomeBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+            ListItemHomeAllBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         )
     }
 
     override fun getItemCount(): Int {
-        return 5
+        return similarProductList.size
     }
 
     override fun onBindViewHolder(holder: HomeViewHolder, position: Int) {
+        val item = similarProductList[position]
         holder.binding.apply {
 
             if (SharedPreference.get(root.context).profileStatus == 1) {
@@ -32,8 +39,27 @@ class SimilarProductAdapter(val onClickItem: (Int) -> Unit) :
                 tvPriceStrikethrough.isVisible = true
                 tvSold.isVisible = true
             }
+
+            /* if (item.wishListStatus == 1) ivAddFavorite.setImageResource(R.drawable.heart_fill) else ivAddFavorite.setImageResource(
+                 R.drawable.heart
+             )*/
+
+            Glide.with(root.context).load(item.image).into(ivItemImage)
+            if (SharedPreference.get(root.context).selectedLanguage == "ar") {
+                tvName.text = item.productName_ar
+            } else tvName.text = item.productName_en
+
+            tvSold.text = "Sold 0"
+            tvPrice.text = item.selling_price + " د.ع"
+            tvPriceStrikethrough.text = item.mrp
+            tvItemCount.text =
+                (item.qty ?: "0") + " " + root.context.getString(R.string.units_left_hurry)
+
             root.setOnClickListener {
-                onClickItem(position)
+                onClickItem(item.id)
+            }
+            ivAddFavorite.setOnClickListener {
+                onAddFavoriteClick(item.id)
             }
         }
     }

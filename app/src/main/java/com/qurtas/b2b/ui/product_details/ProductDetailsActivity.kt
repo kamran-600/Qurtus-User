@@ -14,11 +14,14 @@ import com.qurtas.b2b.AddToCardActivity
 import com.qurtas.b2b.activity.MainActivity
 import com.qurtas.b2b.adapter.ProductDescriptionAdapter
 import com.qurtas.b2b.adapter.ProductDetailRatingAdapter
+import com.qurtas.b2b.adapter.ProductItemDetailsAdapter
 import com.qurtas.b2b.adapter.SimilarProductAdapter
 import com.qurtas.b2b.databinding.ActivityProductDetailsBinding
 import com.qurtas.b2b.databinding.AddToCardDialogBinding
+import com.qurtas.b2b.dataclass.AddOrRemoveWishlistRequest
 import com.qurtas.b2b.dataclass.ProductDetailsRequest
 import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
+import com.qurtas.b2b.fragments.home.HomeViewModel
 import com.qurtas.b2b.ui.WishlistActivity
 import com.qurtas.b2b.ui.m4.ProductImagesActivity
 import com.qurtas.b2b.utils.ApiResult
@@ -33,6 +36,7 @@ import dagger.hilt.android.AndroidEntryPoint
 class ProductDetailsActivity : AppCompatActivity() {
     private lateinit var binding: ActivityProductDetailsBinding
     private val viewModel by viewModels<CategorySubCategoryViewModel>()
+    private val homeViewModel by viewModels<HomeViewModel>()
     private lateinit var imageList: ArrayList<String>
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -50,7 +54,6 @@ class ProductDetailsActivity : AppCompatActivity() {
 
     private fun initView() {
         binding.rvDescription.adapter = ProductDescriptionAdapter()
-        binding.rvSimilarProduct.adapter = SimilarProductAdapter {}
         binding.rvRatingList.adapter = ProductDetailRatingAdapter()
 
         viewModel.productDetailsHitApi(
@@ -72,8 +75,7 @@ class ProductDetailsActivity : AppCompatActivity() {
         binding.productImage.setOnClickListener {
             startActivity(
                 Intent(
-                    this,
-                    ProductImagesActivity::class.java
+                    this, ProductImagesActivity::class.java
                 ).putStringArrayListExtra("imageList", imageList)
             )
         }
@@ -98,8 +100,29 @@ class ProductDetailsActivity : AppCompatActivity() {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {
-                    imageList =
-                        it.data.data.singleProductDetails.product_image.map { it.image } as ArrayList<String>
+                    imageList = it.data.data.singleProductDetails.product_image.map { it.image } as ArrayList<String>
+
+                    //product details
+                    binding.rvProductDescriptionDetail.adapter= ProductItemDetailsAdapter(it.data.data.singleProductDetails.about_details)
+
+
+                    //similar product list
+                    binding.rvSimilarProduct.adapter =
+                        SimilarProductAdapter(it.data.data.similarproducts,
+                            onAddFavoriteClick = { productId ->
+                                homeViewModel.addRemoveWishList(
+                                    "Bearer " + SharedPreference.get(this).accessToken.toString(),
+                                    request = AddOrRemoveWishlistRequest(product_id = productId.toString()),
+                                )
+                            },
+                            onClickItem = { productId ->
+                                /*startActivity(
+                                    Intent(this, ProductDetailsActivity::class.java).putExtra(
+                                        "productId", productId
+                                    )
+                                )*/
+                            })
+
                     binding.apply {
                         Glide.with(this@ProductDetailsActivity)
                             .load(it.data.data.singleProductDetails.image).into(productImage)
@@ -137,6 +160,29 @@ class ProductDetailsActivity : AppCompatActivity() {
                         .showProgress(this@ProductDetailsActivity, false)
                 }
             }
+        }
+
+        homeViewModel.addRemoveWishListResponse.observe(this) {
+            ProgressDialogUtils.getInstance().hideProgress()
+            when (it) {
+                is ApiResult.Success -> {
+                    showToast(it.data.message)
+                }
+
+                is ApiResult.APIError -> {
+                    showToast(it.string)
+                }
+
+                is ApiResult.Error -> {
+                    showToast(it.exception.message.toString())
+                }
+
+                is ApiResult.Loading -> {
+                    ProgressDialogUtils.getInstance()
+                        .showProgress(this@ProductDetailsActivity, false)
+                }
+            }
+
         }
 
     }

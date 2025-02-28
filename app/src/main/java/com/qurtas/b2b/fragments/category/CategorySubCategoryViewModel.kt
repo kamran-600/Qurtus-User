@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.qurtas.b2b.authRepo.AuthRepository
 import com.qurtas.b2b.dataclass.AllProduct
 import com.qurtas.b2b.dataclass.CategoryResponse
+import com.qurtas.b2b.dataclass.ProductBrandListResponse
 import com.qurtas.b2b.dataclass.ProductDetailsRequest
 import com.qurtas.b2b.dataclass.ProductDetailsResponse
 import com.qurtas.b2b.dataclass.ProductHistoryClearAllResponse
@@ -84,6 +85,20 @@ class CategorySubCategoryViewModel @Inject constructor(private val authRepositor
             _productDetailsResponse.value = ApiResult.Loading
             val response = authRepository.productDetails(accessToken, request)
             _productDetailsResponse.value = response
+        }
+    }
+
+
+    private val _brandListResponse: MutableLiveData<ApiResult<ProductBrandListResponse>> =
+        MutableLiveData()
+    val brandListResponse: LiveData<ApiResult<ProductBrandListResponse>> =
+        _brandListResponse
+
+    fun brandListHitApi(accessToken: String) {
+        viewModelScope.launch {
+            _brandListResponse.value = ApiResult.Loading
+            val response = authRepository.brandList(accessToken)
+            _brandListResponse.value = response
         }
     }
 

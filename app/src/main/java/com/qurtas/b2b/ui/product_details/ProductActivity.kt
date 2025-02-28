@@ -14,6 +14,7 @@ import com.qurtas.b2b.databinding.SortByProductBottomsheetBinding
 import com.qurtas.b2b.dataclass.AddOrRemoveWishlistRequest
 import com.qurtas.b2b.dataclass.ProductBySubCategoryRequest
 import com.qurtas.b2b.dataclass.ProductSearchRequest
+import com.qurtas.b2b.dataclass.SortingListModelRequest
 import com.qurtas.b2b.fragments.home.HomeViewModel
 import com.qurtas.b2b.ui.m4.FilterActivity
 import com.qurtas.b2b.utils.ApiResult
@@ -31,6 +32,8 @@ class ProductActivity : AppCompatActivity() {
 
     private val viewModel: HomeViewModel by viewModels()
 
+    var selectedPosition = -1
+
 
     private lateinit var binding: ActivityProductBinding
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -46,13 +49,22 @@ class ProductActivity : AppCompatActivity() {
     }
 
     private fun initView() {
-        // hit api
 
+
+//        putStringArrayListExtra("categoryListList", categoryFilterList as ArrayList<String>)
+//        putExtra("discountList", discountRangeList as ArrayList<String>)
+
+
+        // hit api
         if (intent.getStringExtra("from_search") == "from_search") {
             binding.etSearchBar.setText(intent.getStringExtra("search_query"))
             searchProductApi(intent.getStringExtra("search_query") ?: "")
         } else {
-            subCategoryProductAndSearch()
+            subCategoryProductAndSearch(
+                min_price = intent.getIntExtra("minPrice", 0),
+                max_price = intent.getIntExtra("maxPrice", 0),
+                brand_id = intent?.getStringArrayListExtra("brandList")?.toList() ?: emptyList(),
+            )
         }
 
 
@@ -61,7 +73,9 @@ class ProductActivity : AppCompatActivity() {
 
     private fun initControl() {
 
+
         binding.tvFilter.setOnClickListener { moveActivity(FilterActivity()) }
+
         binding.tvSortBy.setOnClickListener { bottomSheetDialog() }
 
         binding.ivBack.setOnClickListener { finish() }
@@ -180,13 +194,23 @@ class ProductActivity : AppCompatActivity() {
 
     }
 
-    private fun subCategoryProductAndSearch(query: String = "") {
+    private fun subCategoryProductAndSearch(
+        query: String = "",
+        brand_id: List<String> = emptyList(),
+        min_price: Int = 0,
+        max_price: Int = 0,
+        sort_by: String = ""
+    ) {
         viewModel.subCategoryProductAndSearch(
             accessToken = "Bearer " + SharedPreference.get(this).accessToken.toString(),
             request = ProductBySubCategoryRequest(
+                brand_id = brand_id,
                 category_id = intent.getStringExtra("categoryId").toString(),
-                search = query,
-                subcategory_id = intent.getStringExtra("subCategoryId").toString()
+                max_price = max_price,
+                min_price = min_price,
+                sort_by = sort_by,
+                subcategory_id = intent.getStringExtra("subCategoryId").toString(),
+                search = query
             )
         )
     }
@@ -199,16 +223,44 @@ class ProductActivity : AppCompatActivity() {
     }
 
     private fun bottomSheetDialog() {
+        val sortingList = listOf(
+            SortingListModelRequest("Recommended"),
+            SortingListModelRequest("Price - Low to High"),
+            SortingListModelRequest("Price - High to Low"),
+            SortingListModelRequest("Best Rating"),
+            SortingListModelRequest("Popularity")
+        )
         val dialogBinding = SortByProductBottomsheetBinding.inflate(layoutInflater)
         val dialog = BottomSheetDialog(this)
         dialog.setContentView(dialogBinding.root)
         dialog.show()
 
-        dialogBinding.rvSortProduct.adapter = SortByProductBottomSheetAdapter()
+        dialogBinding.rvSortProduct.adapter = SortByProductBottomSheetAdapter(sortingList,
+            selectedPosition = selectedPosition,
+            onItemClicked = { position ->
+                dialog.dismiss()
+                selectedPosition = position
+                subCategoryProductAndSearch(sort_by = getSortingKey(selectedPosition))
+            })
 
         dialogBinding.tvClearAll.setOnClickListener {
             dialog.dismiss()
+            selectedPosition = -1
+            subCategoryProductAndSearch(sort_by = getSortingKey(-1))
         }
+
+    }
+
+    private fun getSortingKey(position: Int): String {
+        val sortOption = when (position) {
+            0 -> "recommended"
+            1 -> "low_to_high"
+            2 -> "high_to_low"
+            3 -> "best_rating"
+            4 -> "popularity"
+            else -> ""
+        }
+        return sortOption
 
     }
 

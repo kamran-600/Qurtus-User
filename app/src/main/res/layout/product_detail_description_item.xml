@@ -6,21 +6,21 @@
     android:paddingBottom="8dp">
 
     <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tv_lorem"
+        android:id="@+id/tvName"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
-        android:layout_marginTop="20dp"
-        android:fontFamily="@font/outfit_semi_bold"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/outfit_medium"
         android:text="Lorem"
         android:textColor="#000"
         android:textSize="14sp"
-        app:layout_constraintEnd_toStartOf="@+id/tv_lorem_value"
+        app:layout_constraintEnd_toStartOf="@+id/tvNameValue"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tv_lorem_value"
+        android:id="@+id/tvNameValue"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
@@ -29,8 +29,8 @@
         android:gravity="end"
         android:text="Round Neck"
         android:textColor="@color/black"
-        app:layout_constraintBottom_toBottomOf="@+id/tv_lorem"
+        app:layout_constraintBottom_toBottomOf="@+id/tvName"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/tv_lorem"
-        app:layout_constraintTop_toTopOf="@id/tv_lorem" />
+        app:layout_constraintStart_toEndOf="@id/tvName"
+        app:layout_constraintTop_toTopOf="@id/tvName" />
 </androidx.constraintlayout.widget.ConstraintLayout>

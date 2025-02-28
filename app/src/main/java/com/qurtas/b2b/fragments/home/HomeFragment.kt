@@ -1,5 +1,6 @@
 package com.qurtas.b2b.fragments.home
 
+import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -23,6 +24,7 @@ import com.qurtas.b2b.databinding.FragmentHomeBinding
 import com.qurtas.b2b.dataclass.AddOrRemoveWishlistRequest
 import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
 import com.qurtas.b2b.ui.SearchActivity
+import com.qurtas.b2b.ui.product_details.ProductDetailsActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference

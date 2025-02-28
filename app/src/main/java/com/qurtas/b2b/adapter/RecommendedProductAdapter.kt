@@ -12,7 +12,7 @@ import com.qurtas.b2b.utils.SharedPreference
 
 class RecommendedProductAdapter(
     val list: ArrayList<RecommendedResponse.Data>,
-    val onClickItem: (Int) -> Unit,
+    val onClickItem: (String) -> Unit,
     val wishListOnClick: (String) -> Unit
 ) :
     RecyclerView.Adapter<RecommendedProductAdapter.HomeViewHolder>() {
@@ -52,7 +52,7 @@ class RecommendedProductAdapter(
             tvPriceStrikethrough.text = "${list[position].mrp} د.ع "
 
             root.setOnClickListener {
-                onClickItem(position)
+                onClickItem(list[position].product_id.toString())
             }
             ivAddFavorite.setOnClickListener {
                 wishListOnClick(list[position].id.toString())

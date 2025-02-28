@@ -1,5 +1,6 @@
 package com.qurtas.b2b.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.viewModels
@@ -9,10 +10,12 @@ import com.qurtas.b2b.adapter.WishListAdapter
 import com.qurtas.b2b.databinding.ActivityWishlistBinding
 import com.qurtas.b2b.dataclass.AddOrRemoveWishlistRequest
 import com.qurtas.b2b.fragments.home.HomeViewModel
+import com.qurtas.b2b.ui.product_details.ProductDetailsActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
 import com.qurtas.b2b.utils.log
+import com.qurtas.b2b.utils.moveActivity
 import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.statusBarTransparent
 import dagger.hilt.android.AndroidEntryPoint
@@ -65,12 +68,21 @@ class WishlistActivity : AppCompatActivity() {
                     binding.tvWishItemCount.isVisible = it.data.data.isNotEmpty()
 
 
-                    binding.rvWishlist.adapter = WishListAdapter(it.data.data) { productId ->
-                        viewModel.addRemoveWishList(
-                            "Bearer " + SharedPreference.get(this).accessToken.toString(),
-                            request = AddOrRemoveWishlistRequest(product_id = productId),
-                        )
-                    }
+                    binding.rvWishlist.adapter =
+                        WishListAdapter(it.data.data,
+                            onAddFavoriteClick = { productId ->
+                                viewModel.addRemoveWishList(
+                                    "Bearer " + SharedPreference.get(this).accessToken.toString(),
+                                    request = AddOrRemoveWishlistRequest(product_id = productId),
+                                )
+                            }, onClickItem = { productId ->
+                                startActivity(
+                                    Intent(
+                                        this,
+                                        ProductDetailsActivity::class.java
+                                    ).putExtra("productId", productId)
+                                )
+                            })
                 }
 
                 is ApiResult.APIError -> {

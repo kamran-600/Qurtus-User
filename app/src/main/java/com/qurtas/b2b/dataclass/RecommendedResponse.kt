@@ -6,7 +6,7 @@ data class RecommendedResponse(
     val status: String?
 ) {
     data class Data(
-        val about: Any?,
+        val about: String?,
         val brand_id: Int?,
         val cart_qty_limit: String?,
         val cartonmrp: String?,
@@ -14,7 +14,7 @@ data class RecommendedResponse(
         val category_id: Int?,
         val created_at: String?,
         val days: String?,
-        val deleted_at: Any?,
+        val deleted_at: String?,
         val description_ar: String?,
         val description_en: String?,
         val direct_price: String?,

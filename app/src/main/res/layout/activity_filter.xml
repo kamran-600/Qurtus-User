@@ -90,7 +90,7 @@
             android:id="@+id/cbAllCategory"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="15dp"
+            android:layout_marginStart="8dp"
             android:background="@null"
             android:button="@null"
             android:drawableStart="@drawable/check_box_selector"
@@ -141,15 +141,40 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <TextView
+            android:id="@+id/tvMinPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="10dp"
+            android:fontFamily="@font/outfit_medium"
+            android:text="200 د.ع"
+            android:textColor="#E6000000"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="@id/priceRangeSlider"
+            app:layout_constraintTop_toBottomOf="@id/tvSelectPriceRange" />
+
+        <TextView
+            android:id="@+id/tvMaxPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="8dp"
+            android:fontFamily="@font/outfit_medium"
+            android:text="2000 د.ع"
+            android:textColor="#E6000000"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="@id/priceRangeSlider"
+            app:layout_constraintTop_toBottomOf="@id/tvSelectPriceRange" />
+
         <com.google.android.material.slider.RangeSlider
             android:id="@+id/priceRangeSlider"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
             android:contentDescription="Price Range Slider"
-            android:valueFrom="0"
-            android:valueTo="100"
-            app:layout_constraintTop_toBottomOf="@id/tvSelectPriceRange"
+            android:valueFrom="200"
+            android:valueTo="2000"
+            app:layout_constraintTop_toBottomOf="@id/tvMinPrice"
             app:thumbColor="@color/white"
             app:thumbHeight="20dp"
             app:thumbStrokeColor="@color/project_color"

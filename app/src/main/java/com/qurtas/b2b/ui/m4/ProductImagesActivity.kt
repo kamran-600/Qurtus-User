@@ -1,8 +1,10 @@
 package com.qurtas.b2b.ui.m4
 
 import android.os.Bundle
+import android.view.View
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.viewpager2.widget.ViewPager2
 import com.qurtas.b2b.adapter.ProductMultipleImage
 import com.qurtas.b2b.adapter.ViewPagerProductImagesAdapter
 import com.qurtas.b2b.databinding.ActivityProductImagesBinding
@@ -37,9 +39,27 @@ class ProductImagesActivity : AppCompatActivity() {
         imageList = intent.getStringArrayListExtra("imageList")!!
 
         binding.viewPagerProductImage.adapter = ViewPagerProductImagesAdapter(imageList)
-        binding.viewPagerProductImage.setPageTransformer { page, position -> viewPagerTransformation(page, position) }
+        binding.viewPagerProductImage.registerOnPageChangeCallback(object :
+            ViewPager2.OnPageChangeCallback() {
 
-        binding.rvProductMultipleImage.adapter = ProductMultipleImage(imageList)
+            override fun onPageSelected(position: Int) {
+                super.onPageSelected(position)
+                ProductMultipleImage.selectedPosition = position
+                binding.rvProductMultipleImage.adapter?.notifyDataSetChanged()
+            }
+        })
+
+
+        binding.viewPagerProductImage.setPageTransformer { page, position ->
+            viewPagerTransformation(
+                page,
+                position
+            )
+        }
+
+        binding.rvProductMultipleImage.adapter = ProductMultipleImage(imageList) { position ->
+            binding.viewPagerProductImage.currentItem = position
+        }
     }
 
 

@@ -12,6 +12,7 @@ import com.qurtas.b2b.utils.SharedPreference
 
 class WishListAdapter(
     private val wishList: List<WishListDisplayResponse.Data>,
+    private val onAddFavoriteClick: (productId: String) -> Unit,
     private val onClickItem: (productId: String) -> Unit
 ) : RecyclerView.Adapter<WishListAdapter.ViewHolder>() {
 
@@ -43,8 +44,9 @@ class WishListAdapter(
 
                 Glide.with(root.context).load(productItem.image).into(ivItemImage)
 
-                tvName.text = if (SharedPreference.get(root.context).selectedLanguage == "ar") productItem.productName_ar
-                else productItem.productName_en
+                tvName.text =
+                    if (SharedPreference.get(root.context).selectedLanguage == "ar") productItem.productName_ar
+                    else productItem.productName_en
 
                 tvPrice.text = productItem.selling_price + " د.ع"
                 tvPriceStrikethrough.text = productItem.mrp
@@ -56,11 +58,15 @@ class WishListAdapter(
 
 
 
-
-
                 ivAddFavorite.setOnClickListener {
+                    onAddFavoriteClick(productItem.id.toString())
+                }
+
+                root.setOnClickListener {
                     onClickItem(productItem.id.toString())
                 }
+
+
             } else {
                 // Handle empty product list case
             }

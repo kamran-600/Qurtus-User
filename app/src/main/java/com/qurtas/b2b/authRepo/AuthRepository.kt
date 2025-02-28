@@ -14,6 +14,7 @@ import com.qurtas.b2b.dataclass.GeneratePdfResponse
 import com.qurtas.b2b.dataclass.LoginRequest
 import com.qurtas.b2b.dataclass.LoginResponseDataClass
 import com.qurtas.b2b.dataclass.LogoutResponseDataClass
+import com.qurtas.b2b.dataclass.ProductBrandListResponse
 import com.qurtas.b2b.dataclass.ProductBySubCategoryRequest
 import com.qurtas.b2b.dataclass.ProductBySubCategoryResponse
 import com.qurtas.b2b.dataclass.ProductDetailsRequest
@@ -267,6 +268,15 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
     ): ApiResult<ProductDetailsResponse> {
         return safeApiCall({
             service.productDetails(accessToken, request)
+        }, "")
+    }
+
+
+    suspend fun brandList(
+        accessToken: String,
+    ): ApiResult<ProductBrandListResponse> {
+        return safeApiCall({
+            service.brandList(accessToken)
         }, "")
     }
 

@@ -25,6 +25,7 @@ import com.qurtas.b2b.dataclass.AddOrRemoveWishlistResponse
 import com.qurtas.b2b.dataclass.AllProduct
 import com.qurtas.b2b.dataclass.BannerResponse
 import com.qurtas.b2b.dataclass.GeneratePdfResponse
+import com.qurtas.b2b.dataclass.ProductBrandListResponse
 import com.qurtas.b2b.dataclass.ProductBySubCategoryRequest
 import com.qurtas.b2b.dataclass.ProductBySubCategoryResponse
 import com.qurtas.b2b.dataclass.ProductDetailsRequest
@@ -192,6 +193,12 @@ interface ApiService {
         @Header("Authorization") token: String,
         @Body request: ProductDetailsRequest
     ): Response<ProductDetailsResponse>
+
+
+    @GET(QurtasConstants.brandList)
+    suspend fun brandList(
+        @Header("Authorization") token: String,
+    ): Response<ProductBrandListResponse>
 
 
 }

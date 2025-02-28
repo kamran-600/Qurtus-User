@@ -13,7 +13,7 @@
         android:layout_marginTop="15dp"
         android:fontFamily="@font/outfit_regular"
         android:text="Brand"
-        android:textColor="@color/text_color_black_gray"
+        android:textColor="#F17A7474"
         android:textSize="14sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />

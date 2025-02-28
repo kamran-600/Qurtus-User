@@ -97,8 +97,7 @@
                 android:layout_marginHorizontal="25dp"
                 android:layout_marginTop="40dp"
                 android:scaleType="fitXY"
-                app:layout_constraintTop_toTopOf="parent"
-                />
+                app:layout_constraintTop_toTopOf="parent" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/tvSimilarProduct"
@@ -361,13 +360,13 @@
                 android:drawableStart="@drawable/carbon_deliver"
                 android:drawablePadding="8dp"
                 android:fontFamily="@font/outfit_regular"
-                android:visibility="gone"
                 android:gravity="center_vertical"
                 android:paddingHorizontal="10dp"
                 android:paddingVertical="8dp"
                 android:text="Delivery by Tuesday, 31st Dec"
                 android:textColor="#B3000000"
                 android:textSize="14sp"
+                android:visibility="gone"
                 app:layout_constraintTop_toBottomOf="@id/tvDeliveryToAddressTxt" />
 
             <androidx.appcompat.widget.AppCompatImageView
@@ -416,7 +415,6 @@
                 android:layout_marginTop="10dp"
                 android:fontFamily="@font/outfit_regular"
                 android:gravity="center"
-                android:text="X Days Return\nAvailable"
                 android:textColor="#B3000000"
                 android:textSize="11sp"
                 app:layout_constraintEnd_toEndOf="@id/ivReturnAvailable"
@@ -550,12 +548,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="10dp"
                 android:orientation="vertical"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 app:layout_constraintTop_toBottomOf="@id/tv_details"
                 tools:itemCount="4"
-                tools:listitem="@layout/product_deatail_description_item" />
+                tools:listitem="@layout/product_detail_description_item" />
 
 
             <androidx.appcompat.widget.AppCompatTextView
@@ -563,7 +561,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
-                android:layout_marginTop="30dp"
+                android:layout_marginTop="15dp"
                 android:fontFamily="@font/outfit_semi_bold"
                 android:text="Description"
                 android:textColor="#000"
@@ -762,6 +760,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/tvBuyNow"
         app:layout_constraintStart_toStartOf="parent" />
+
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/tvBuyNow"
         android:layout_width="0dp"
@@ -800,7 +799,6 @@
         android:textAllCaps="false"
         android:textColor="#FF6600"
         android:textSize="18sp"
-        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent" />
 
 
