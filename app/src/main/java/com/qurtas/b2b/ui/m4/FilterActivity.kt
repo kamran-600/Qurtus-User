@@ -25,11 +25,11 @@ class FilterActivity : AppCompatActivity() {
     private lateinit var binding: ActivityFilterBinding
 
 
-    private lateinit var categoryFilterList: List<String>
-    private lateinit var brandList: List<Int>
+    private var categoryFilterList: List<String>? = emptyList()
+    private var brandList: List<Int>? = emptyList()
     private var minPrice: Int? = 0
     private var maxPrice: Int? = 0
-    private lateinit var discountRangeList: List<String>?
+    private var discountRangeList: List<String>? = emptyList()
 
     private val categoryViewModel by viewModels<CategorySubCategoryViewModel>()
 
@@ -130,9 +130,11 @@ class FilterActivity : AppCompatActivity() {
             startActivity(Intent(this, ProductActivity::class.java).apply {
                 putExtra("minPrice", minPrice)
                 putExtra("maxPrice", maxPrice)
-                putStringArrayListExtra("categoryListList", categoryFilterList as ArrayList<String>)
-                putStringArrayListExtra("brandList", brandList?.map { it.toString() } as ArrayList<String>)
-                putStringArrayListExtra("discountList", discountRangeList as ArrayList<String>)
+                putExtra("categoryListList", categoryFilterList?.toTypedArray())
+                putExtra(
+                    "brandList",
+                    brandList?.map { it.toString() }?.toTypedArray())
+                putExtra("discountList", discountRangeList?.toTypedArray())
             })
             finish()
         }
