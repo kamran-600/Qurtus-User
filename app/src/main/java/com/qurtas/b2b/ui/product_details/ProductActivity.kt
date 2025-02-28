@@ -60,11 +60,13 @@ class ProductActivity : AppCompatActivity() {
             binding.etSearchBar.setText(intent.getStringExtra("search_query"))
             searchProductApi(intent.getStringExtra("search_query") ?: "")
         } else {
-            subCategoryProductAndSearch(
-                min_price = intent.getIntExtra("minPrice", 0),
-                max_price = intent.getIntExtra("maxPrice", 0),
-                brand_id = intent?.getStringArrayListExtra("brandList")?.toList() ?: emptyList(),
-            )
+            intent?.getStringArrayListExtra("brandList")?.toList()?.let {
+                subCategoryProductAndSearch(
+                    min_price = intent.getIntExtra("minPrice", 0),
+                    max_price = intent.getIntExtra("maxPrice", 0),
+                    brand_id = it,
+                )
+            }
         }
 
 

@@ -25,11 +25,11 @@ class FilterActivity : AppCompatActivity() {
     private lateinit var binding: ActivityFilterBinding
 
 
-    private var categoryFilterList: List<String>? = emptyList()
-    private var brandList: List<Int>? = emptyList()
+    private lateinit var categoryFilterList: List<String>
+    private lateinit var brandList: List<Int>
     private var minPrice: Int? = 0
     private var maxPrice: Int? = 0
-    private var discountRangeList: List<String>? = emptyList()
+    private lateinit var discountRangeList: List<String>?
 
     private val categoryViewModel by viewModels<CategorySubCategoryViewModel>()
 
