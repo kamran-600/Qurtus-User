@@ -799,6 +799,7 @@
         android:textAllCaps="false"
         android:textColor="#FF6600"
         android:textSize="18sp"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent" />
 
 

@@ -124,7 +124,7 @@
 
 
     <array name="default_values">
-        <item>200</item>
-        <item>2000</item>
+        <item>100</item>
+        <item>6000</item>
     </array>
 </resources>

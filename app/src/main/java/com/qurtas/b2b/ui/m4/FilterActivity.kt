@@ -19,20 +19,40 @@ import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.statusBarTransparentBlack
 import dagger.hilt.android.AndroidEntryPoint
 
-
 @AndroidEntryPoint
 class FilterActivity : AppCompatActivity() {
     private lateinit var binding: ActivityFilterBinding
 
+    private var categoryFilterList: List<String>? = null
+    private var brandList: List<Int>? = null
+    private var discountRangeList: List<String>? = null
+    private var minPrice: Int? = null
+    private var maxPrice: Int? = null
 
-    private var categoryFilterList: List<String>? = emptyList()
-    private var brandList: List<Int>? = emptyList()
-    private var minPrice: Int? = 0
-    private var maxPrice: Int? = 0
-    private var discountRangeList: List<String>? = emptyList()
+    val discountList = listOf(
+        FilterDataModel("10%"),
+        FilterDataModel("20%"),
+        FilterDataModel("30%"),
+        FilterDataModel("40%"),
+        FilterDataModel("50%")
+    )
+
+    val categoryList = listOf(
+        FilterDataModel("Pens"),
+        FilterDataModel("Folders"),
+        FilterDataModel("Table Lamps"),
+        FilterDataModel("Files"),
+        FilterDataModel("Pen Holders")
+    )
+
+    val filterList = listOf(
+        FilterDataModel("Categories"),
+        FilterDataModel("Brand"),
+        FilterDataModel("Price Range"),
+        FilterDataModel("Discount Range")
+    )
 
     private val categoryViewModel by viewModels<CategorySubCategoryViewModel>()
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,143 +63,147 @@ class FilterActivity : AppCompatActivity() {
 
         initView()
         initControl()
-        observer()
-
+        observeViewModel()
     }
-
 
     private fun initView() {
 
-        val discountList = listOf(
-            FilterDataModel("10%"),
-            FilterDataModel("20%"),
-            FilterDataModel("30%"),
-            FilterDataModel("40%"),
-            FilterDataModel("50%")
-        )
 
-        val categoryList = listOf(
-            FilterDataModel("Pens"),
-            FilterDataModel("Folders"),
-            FilterDataModel("Table Lamps"),
-            FilterDataModel("Files"),
-            FilterDataModel("Pen Holders")
-        )
-
-
-        val filterList = listOf(
-            FilterDataModel("Categories"),
-            FilterDataModel("Brand"),
-            FilterDataModel("Price Range"),
-            FilterDataModel("Discount Range")
-        )
-        binding.rvProductCategoryFilter.adapter = ProductCategoryFilterAdapter(filterList) {
-            if (binding.cbAllCategory.isChecked) binding.cbAllCategory.isChecked = false
-            when (it) {
-                "Categories" -> {
-                    binding.clCategories.isVisible = true
-                    binding.clRangePrice.isVisible = false
-                    val adapter = CategoryAndDiscountListAdapter(categoryList) { namesList ->
-                        categoryFilterList = namesList
-                        binding.cbAllCategory.isChecked = discountList.size == namesList.size
+        binding.rvProductCategoryFilter.adapter =
+            ProductCategoryFilterAdapter(filterList) { selectedFilter ->
+                binding.cbAllCategory.isChecked = false
+                when (selectedFilter) {
+                    "Categories" -> {
+                        showCategoryFilter(categoryList, discountList)
                     }
 
-                    binding.rvFilter.adapter = adapter
-                    binding.cbAllCategory.setOnClickListener {
-                        adapter.makeAllSelectedUnSelected()
+                    "Brand" -> {
+                        showBrandFilter()
+                    }
+
+                    "Price Range" -> {
+                        showPriceRangeFilter()
+                    }
+
+                    "Discount Range" -> {
+                        showDiscountRangeFilter(discountList)
                     }
                 }
-
-                "Brand" -> {
-                    binding.clCategories.isVisible = true
-                    binding.clRangePrice.isVisible = false
-                    categoryViewModel.brandListHitApi("Bearer " + SharedPreference.get(this).accessToken.toString())
-                }
-
-                "Price Range" -> {
-                    binding.clCategories.isVisible = false
-                    binding.clRangePrice.isVisible = true
-
-                }
-
-                "Discount Range" -> {
-                    binding.clCategories.isVisible = true
-                    binding.clRangePrice.isVisible = false
-                    val adapter = CategoryAndDiscountListAdapter(discountList) { discountRangList ->
-                        discountRangeList = discountRangList
-                        binding.cbAllCategory.isChecked = discountList.size == discountRangList.size
-
-                    }
-                    binding.rvFilter.adapter = adapter
-                    binding.cbAllCategory.setOnClickListener {
-                        adapter.makeAllSelectedUnSelected()
-                    }
-                }
-
             }
+    }
+
+    private fun showCategoryFilter(
+        categoryList: List<FilterDataModel>,
+        discountList: List<FilterDataModel>
+    ) {
+        binding.clCategories.isVisible = true
+        binding.clRangePrice.isVisible = false
+        val adapter = CategoryAndDiscountListAdapter(categoryList) { selectedCategories ->
+            categoryFilterList = selectedCategories
+            binding.cbAllCategory.isChecked = categoryList.size == selectedCategories.size
         }
+        binding.rvFilter.adapter = adapter
+        binding.cbAllCategory.setOnClickListener { adapter.makeAllSelectedUnSelected() }
+    }
 
+    private fun showBrandFilter() {
+        binding.clCategories.isVisible = true
+        binding.clRangePrice.isVisible = false
+        val accessToken = SharedPreference.get(this).accessToken
+        categoryViewModel.brandListHitApi("Bearer $accessToken")
+    }
 
+    private fun showPriceRangeFilter() {
+        binding.clCategories.isVisible = false
+        binding.clRangePrice.isVisible = true
+    }
+
+    private fun showDiscountRangeFilter(discountList: List<FilterDataModel>) {
+        binding.clCategories.isVisible = true
+        binding.clRangePrice.isVisible = false
+        val adapter = CategoryAndDiscountListAdapter(discountList) { selectedDiscounts ->
+            discountRangeList = selectedDiscounts
+            binding.cbAllCategory.isChecked = discountList.size == selectedDiscounts.size
+        }
+        binding.rvFilter.adapter = adapter
+        binding.cbAllCategory.setOnClickListener { adapter.makeAllSelectedUnSelected() }
     }
 
     private fun initControl() {
-
         binding.tvClose.setOnClickListener { finish() }
+        binding.tvClearAll.setOnClickListener {
+            clearAllFilter()
+        }
 
         binding.tvApply.setOnClickListener {
-            startActivity(Intent(this, ProductActivity::class.java).apply {
-                putExtra("minPrice", minPrice)
-                putExtra("maxPrice", maxPrice)
-                putExtra("categoryListList", categoryFilterList?.toTypedArray())
-                putExtra(
-                    "brandList",
-                    brandList?.map { it.toString() }?.toTypedArray())
-                putExtra("discountList", discountRangeList?.toTypedArray())
-            })
+            val intent = Intent(this, ProductActivity::class.java).apply {
+                putExtra("minPrice", minPrice ?: 0)
+                putExtra("maxPrice", maxPrice ?: 0)
+
+                when {
+                    !categoryFilterList.isNullOrEmpty() -> {
+                        putStringArrayListExtra("categoryFilterList", ArrayList(categoryFilterList))
+                    }
+
+                    !brandList.isNullOrEmpty() -> {
+                        putIntegerArrayListExtra("brandList", ArrayList(brandList))
+                    }
+
+                    !discountRangeList.isNullOrEmpty() -> {
+                        putStringArrayListExtra("discountRangeList", ArrayList(discountRangeList))
+                    }
+                }
+            }
+            startActivity(intent)
             finish()
         }
 
-        binding.priceRangeSlider.addOnChangeListener(RangeSlider.OnChangeListener { slider, value, fromUser ->
-            minPrice = slider.values[0].toString().toInt()
-            maxPrice = slider.values[1].toString().toInt()
-            binding.tvMinPrice.text = minPrice.toString()
-            binding.tvMaxPrice.text = maxPrice.toString()
-        })
-
-
+        binding.priceRangeSlider.addOnChangeListener { slider, _, _ ->
+            minPrice = slider.values[0].toInt()
+            maxPrice = slider.values[1].toInt()
+            binding.tvMinPrice.text = minPrice.toString() + " د.ع"
+            binding.tvMaxPrice.text = maxPrice.toString() + " د.ع"
+        }
     }
 
-
-    private fun observer() {
-        categoryViewModel.brandListResponse.observe(this) {
+    private fun observeViewModel() {
+        categoryViewModel.brandListResponse.observe(this) { result ->
             ProgressDialogUtils.getInstance().hideProgress()
-            when (it) {
+            when (result) {
                 is ApiResult.Success -> {
-                    val adapter = FilterBrandListAdapter(it.data.data) { brandIdList ->
-                        brandList = brandIdList
-                        binding.cbAllCategory.isChecked = it.data.data.size == brandIdList.size
+                    val adapter = FilterBrandListAdapter(result.data.data) { selectedBrands ->
+                        brandList = selectedBrands
+                        binding.cbAllCategory.isChecked =
+                            result.data.data.size == selectedBrands.size
                     }
                     binding.rvFilter.adapter = adapter
-                    binding.cbAllCategory.setOnClickListener {
-                        adapter.makeAllSelectedUnSelected()
-                    }
-
-//                    showToast(it.data.message)
+                    binding.cbAllCategory.setOnClickListener { adapter.makeAllSelectedUnSelected() }
                 }
 
                 is ApiResult.APIError -> {
-                    showToast(it.string)
+                    showToast(result.string)
                 }
 
                 is ApiResult.Error -> {
-                    showToast(it.exception.message.toString())
+                    showToast(result.exception.message ?: "An error occurred")
                 }
 
                 is ApiResult.Loading -> {
                     ProgressDialogUtils.getInstance().showProgress(this@FilterActivity, false)
                 }
             }
+        }
+    }
 
+    private fun clearAllFilter() {
+        recreate()
+//        showCategoryFilter(categoryList, discountList)
+//        showBrandFilter()
+//        showPriceRangeFilter()
+//        showDiscountRangeFilter(discountList)
+
+        if (binding.cbAllCategory.isChecked) {
+            binding.cbAllCategory.isChecked = false
         }
 
     }

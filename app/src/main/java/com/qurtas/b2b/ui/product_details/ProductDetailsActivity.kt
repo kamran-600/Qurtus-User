@@ -210,7 +210,8 @@ class ProductDetailsActivity : AppCompatActivity() {
             dialogBinding.BuyCartonBtn.isSelected = false
         }
         dialogBinding.continueBtn.setOnClickListener {
-            moveActivity(AddToCardActivity())
+            dialog.dismiss()
+//            moveActivity(AddToCardActivity())
         }
     }
 

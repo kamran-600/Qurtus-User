@@ -20,6 +20,7 @@ import com.qurtas.b2b.ui.m4.FilterActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
+import com.qurtas.b2b.utils.log
 import com.qurtas.b2b.utils.moveActivity
 import com.qurtas.b2b.utils.onSearch
 import com.qurtas.b2b.utils.showToast
@@ -32,6 +33,11 @@ class ProductActivity : AppCompatActivity() {
 
     private val viewModel: HomeViewModel by viewModels()
 
+
+//    private var categoryFilterList: List<String>? = null
+//    private var brandList: List<Int>? = null
+//    private var discountRangeList: List<String>? = null
+
     var selectedPosition = -1
 
 
@@ -42,6 +48,8 @@ class ProductActivity : AppCompatActivity() {
         setContentView(binding.root)
         statusBarTransparent()
 
+
+
         initView()
         initControl()
         observer()
@@ -50,9 +58,15 @@ class ProductActivity : AppCompatActivity() {
 
     private fun initView() {
 
+//
+//        // Retrieve data from Intent
 
-//        putStringArrayListExtra("categoryListList", categoryFilterList as ArrayList<String>)
-//        putExtra("discountList", discountRangeList as ArrayList<String>)
+//        categoryFilterList = intent.getStringArrayListExtra("categoryFilterList")?.toList()
+//        brandList = intent.getIntegerArrayListExtra("brandList")?.toList()
+//        discountRangeList = intent.getStringArrayListExtra("discountRangeList")?.toList()
+//        brand_id = brandList.orEmpty().map { it.toString() }
+//        min_price = minPrice!!,
+//        max_price = maxPrice!!,
 
 
         // hit api
@@ -60,16 +74,14 @@ class ProductActivity : AppCompatActivity() {
             binding.etSearchBar.setText(intent.getStringExtra("search_query"))
             searchProductApi(intent.getStringExtra("search_query") ?: "")
         } else {
-            intent?.getStringArrayExtra("brandList")?.toList()?.let {
-                subCategoryProductAndSearch(
-                    min_price = intent.getIntExtra("minPrice", 0),
-                    max_price = intent.getIntExtra("maxPrice", 0),
-                    brand_id = it,
-                )
-            }
+
+            subCategoryProductAndSearch(
+                min_price = intent.getIntExtra("minPrice", 0),
+                max_price = intent.getIntExtra("maxPrice", 0),
+                brand_id = intent.getIntegerArrayListExtra("brandList") ?: emptyList()
+            )
+
         }
-
-
     }
 
 
@@ -85,7 +97,7 @@ class ProductActivity : AppCompatActivity() {
             if (intent.getStringExtra("from_search") == "from_search") {
                 searchProductApi(it)
             } else {
-                subCategoryProductAndSearch(it)
+                subCategoryProductAndSearch(query = it)
             }
         }
 
@@ -197,21 +209,21 @@ class ProductActivity : AppCompatActivity() {
     }
 
     private fun subCategoryProductAndSearch(
-        query: String = "",
-        brand_id: List<String> = emptyList(),
         min_price: Int = 0,
         max_price: Int = 0,
-        sort_by: String = ""
+        brand_id: List<Int> = emptyList(),
+        sort_by: String = "",
+        query: String = ""
     ) {
         viewModel.subCategoryProductAndSearch(
             accessToken = "Bearer " + SharedPreference.get(this).accessToken.toString(),
             request = ProductBySubCategoryRequest(
-                brand_id = brand_id,
-                category_id = intent.getStringExtra("categoryId").toString(),
+                brand_id = brand_id.map { it.toString() },
+                category_id = SharedPreference.get(this).categoryId.toString(),
                 max_price = max_price,
                 min_price = min_price,
                 sort_by = sort_by,
-                subcategory_id = intent.getStringExtra("subCategoryId").toString(),
+                subcategory_id = SharedPreference.get(this).subCategoryId.toString(),
                 search = query
             )
         )
@@ -237,7 +249,8 @@ class ProductActivity : AppCompatActivity() {
         dialog.setContentView(dialogBinding.root)
         dialog.show()
 
-        dialogBinding.rvSortProduct.adapter = SortByProductBottomSheetAdapter(sortingList,
+        dialogBinding.rvSortProduct.adapter = SortByProductBottomSheetAdapter(
+            sortingList,
             selectedPosition = selectedPosition,
             onItemClicked = { position ->
                 dialog.dismiss()

@@ -105,14 +105,11 @@ class CategoryFragment : Fragment() {
                 is ApiResult.Success -> {
                     binding.rvCategoryItems.adapter =
                         SubCategoryItemAdapter(it.data.data) { subCategoryId: Int, categoryId: Int ->
-                            startActivity(
-                                Intent(
-                                    requireContext(),
-                                    ProductActivity::class.java
-                                )
+                            SharedPreference.get(requireContext()).categoryId=categoryId.toString()
+                            SharedPreference.get(requireContext()).subCategoryId=subCategoryId.toString()
+                            startActivity(Intent(requireContext(), ProductActivity::class.java)
                                     .putExtra("subCategoryId", subCategoryId.toString())
-                                    .putExtra("categoryId", categoryId.toString())
-                            )
+                                    .putExtra("categoryId", categoryId.toString()))
                         }
                 }
 
