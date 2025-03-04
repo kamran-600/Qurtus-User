@@ -90,8 +90,7 @@
                 android:layout_marginBottom="-40dp"
                 android:scaleType="centerCrop"
                 app:layout_constraintBottom_toBottomOf="@id/tvSimilarProduct"
-                app:layout_constraintTop_toTopOf="parent"
-                app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Medium" />
+                app:layout_constraintTop_toTopOf="parent" />
 
             <View
                 android:id="@+id/vGrayBackground"

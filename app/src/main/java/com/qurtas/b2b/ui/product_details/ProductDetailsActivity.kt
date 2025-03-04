@@ -44,6 +44,7 @@ class ProductDetailsActivity : AppCompatActivity() {
     private lateinit var imageList: ArrayList<String>
 
     private lateinit var notifyDataAdapter: () -> Unit
+    private lateinit var productRemainingItem: String
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -80,12 +81,11 @@ class ProductDetailsActivity : AppCompatActivity() {
         }
         binding.ivWishlist.setOnClickListener { moveActivity(WishlistActivity()) }
         binding.tvAddToCard.setOnClickListener { openDialog() }
-        binding.tvBuyNow.setOnClickListener { openDialog() }
+        binding.tvBuyNow.setOnClickListener { openDialog("buyNow") }
         binding.productImage.setOnClickListener {
             startActivity(
                 Intent(
-                    this,
-                    ProductImagesActivity::class.java
+                    this, ProductImagesActivity::class.java
                 ).putStringArrayListExtra("imageList", imageList)
             )
         }
@@ -124,24 +124,23 @@ class ProductDetailsActivity : AppCompatActivity() {
 
 
                     //similar product list
-                    val adapter =
-                        SimilarProductAdapter(it.data.data.similarproducts,
-                            onAddFavoriteClick = { productId, notifyAdapter ->
-                                notifyDataAdapter = notifyAdapter
+                    val adapter = SimilarProductAdapter(it.data.data.similarproducts,
+                        onAddFavoriteClick = { productId, notifyAdapter ->
+                            notifyDataAdapter = notifyAdapter
 
-                                homeViewModel.addRemoveWishList(
-                                    "Bearer " + SharedPreference.get(this).accessToken.toString(),
-                                    request = AddOrRemoveWishlistRequest(product_id = productId.toString()),
-                                )
+                            homeViewModel.addRemoveWishList(
+                                "Bearer " + SharedPreference.get(this).accessToken.toString(),
+                                request = AddOrRemoveWishlistRequest(product_id = productId.toString()),
+                            )
 
-                            },
-                            onClickItem = { productId ->
-                                startActivity(
-                                    Intent(this, ProductDetailsActivity::class.java).putExtra(
-                                        "productId", productId
-                                    )
+                        },
+                        onClickItem = { productId ->
+                            startActivity(
+                                Intent(this, ProductDetailsActivity::class.java).putExtra(
+                                    "productId", productId
                                 )
-                            })
+                            )
+                        })
                     binding.rvSimilarProduct.adapter = adapter
 
 
@@ -158,7 +157,8 @@ class ProductDetailsActivity : AppCompatActivity() {
                             it.data.data.singleProductDetails.direct_price + " د.ع"
                         tvReturnAvailable.text =
                             if (it.data.data.singleProductDetails.`return` == "0") it.data.data.singleProductDetails.days else it.data.data.singleProductDetails.days + " Days Return\nAvailable"
-                        quantityAvailability(it.data.data.singleProductDetails.qty)
+                        productRemainingItem = it.data.data.singleProductDetails.qty?:"0"
+                        quantityAvailability(productRemainingItem)
                         tvPercentageOffer.text =
                             (it.data.data.singleProductDetails.discount ?: "0") + "% Off"
 
@@ -213,13 +213,17 @@ class ProductDetailsActivity : AppCompatActivity() {
 
     }
 
-    private fun openDialog() {
+    private fun openDialog(key: String? = "") {
         val dialogBinding = AddToCardDialogBinding.inflate(layoutInflater)
         val dialog = MaterialAlertDialogBuilder(this).create()
         dialog.setView(dialogBinding.root)
         dialog.setCancelable(false)
         dialog.show()
 
+        if (key == "buyNow") {
+            dialogBinding.continueBtn.text = "Buy Now"
+        }
+        dialogBinding.BuyCartonBtn.text = "Buy Carton (${productRemainingItem ?: 0} pieces)"
 
         dialogBinding.ivClose.setOnClickListener {
             dialog.dismiss()

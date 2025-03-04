@@ -20,6 +20,14 @@ import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
+import com.facebook.AccessToken
+import com.facebook.CallbackManager
+import com.facebook.FacebookCallback
+import com.facebook.FacebookException
+import com.facebook.GraphRequest
+import com.facebook.login.LoginManager
+import com.facebook.login.LoginResult
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.pixplicity.easyprefs.library.Prefs
 import com.qurtas.b2b.R
@@ -53,6 +61,7 @@ import kotlinx.coroutines.launch
 import java.io.File
 
 
+@Suppress("DEPRECATION")
 @AndroidEntryPoint
 class RegisterUserFragment : Fragment() {
 
@@ -60,6 +69,8 @@ class RegisterUserFragment : Fragment() {
     private val binding get() = _binding!!
     private val registerUserViewModel: RegisterUserViewModel by viewModels()
     private var cameraImageUri: Uri? = null
+
+    private lateinit var callbackManager: CallbackManager
 
     private var uploadedDocumentData: String? = null
 
@@ -74,6 +85,9 @@ class RegisterUserFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        callbackManager = CallbackManager.Factory.create()
+        setupFacebookLogin()
+
 
         initView()
         initControl()
@@ -159,7 +173,8 @@ class RegisterUserFragment : Fragment() {
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
         // Handle result here
-        GoogleSignInUtils.doGoogleSignIn(context = requireContext(),
+        GoogleSignInUtils.doGoogleSignIn(
+            context = requireContext(),
             scope = lifecycleScope,
             launcher = null,
             login = {})
@@ -191,6 +206,10 @@ class RegisterUserFragment : Fragment() {
                     }
 
                 })
+        }
+
+        binding.llFacebook.setOnClickListener {
+            LoginManager.getInstance().logInWithReadPermissions(this, listOf("email", "public_profile"))
         }
     }
 
@@ -400,7 +419,8 @@ class RegisterUserFragment : Fragment() {
                 is ApiResult.Success -> {
                     showToast(it.data.message.toString())
                     SharedPreference.get(requireContext()).accessToken = it.data.data?.accessToken
-                    SharedPreference.get(requireContext()).profileStatus = it.data.data?.isUserVerified
+                    SharedPreference.get(requireContext()).profileStatus =
+                        it.data.data?.isUserVerified
                     SharedPreference.get(requireContext()).userName = it.data.data?.name
                     SharedPreference.get(requireContext()).userProfile = it.data.data?.profileImage
                     startActivity(Intent(requireContext(), MainActivity::class.java))
@@ -486,5 +506,68 @@ class RegisterUserFragment : Fragment() {
             }
         }
     }
+
+
+    private fun setupFacebookLogin() {
+        LoginManager.getInstance()
+            .registerCallback(callbackManager, object : FacebookCallback<LoginResult> {
+                override fun onSuccess(result: LoginResult) {
+                    Log.d("FB_LOGIN", "Login successful")
+                    fetchFacebookUserProfile()
+                }
+
+                override fun onCancel() {
+                    Log.d("FB_LOGIN", "Login cancelled by user")
+                }
+
+                override fun onError(error: FacebookException) {
+                    Log.e("FB_LOGIN", "Login error: ${error.localizedMessage}", error)
+                }
+            })
+    }
+
+    private fun fetchFacebookUserProfile() {
+        val accessToken = AccessToken.getCurrentAccessToken()
+
+        if (accessToken == null || accessToken.isExpired) {
+            Log.e("FB_PROFILE", "Access token is missing or expired")
+            return
+        }
+
+        val request = GraphRequest.newMeRequest(accessToken) { jsonObject, response ->
+            if (response?.error != null) {
+                Log.e("FB_PROFILE", "Graph API error: ${response.error!!.errorMessage}")
+                return@newMeRequest
+            }
+
+            try {
+                val name = jsonObject?.optString("name", "Unknown") ?: "Unknown"
+                val email = jsonObject?.optString("email", "No email available") ?: "No email"
+                val id = jsonObject?.getString("id") ?: ""
+
+                Log.d("FB_PROFILE", "Name: $name, Email: $email, ID: $id")
+                val profilePictureUrl = "https://graph.facebook.com/$id/picture?type=large"
+
+
+
+
+            } catch (e: Exception) {
+                Log.e("FB_PROFILE", "Failed to parse profile", e)
+            }
+        }
+
+        val parameters = Bundle().apply {
+            putString("fields", "id,name,email,picture")
+        }
+        request.parameters = parameters
+        request.executeAsync()
+    }
+
+    // Required to pass login result to Facebook SDK
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        callbackManager.onActivityResult(requestCode, resultCode, data)
+    }
+
 
 }

@@ -95,7 +95,7 @@
             android:fontFamily="@font/outfit_medium"
             android:includeFontPadding="false"
             android:paddingVertical="16dp"
-            android:text="@string/text_continue"
+            android:text="Add to cart"
             android:textColor="@color/white"
             android:textSize="16sp"
             app:layout_constraintEnd_toEndOf="parent"

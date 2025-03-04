@@ -2,6 +2,7 @@ package com.qurtas.b2b.adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.text.HtmlCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.qurtas.b2b.databinding.ProductDescriptionItemBinding
 import com.qurtas.b2b.dataclass.ProductDetailsResponse
@@ -29,8 +30,9 @@ class ProductDescriptionAdapter(private val productDescriptionList: List<Product
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = productDescriptionList[position]
         with(holder.binding) {
-            tvTitle.text =
-                if (SharedPreference.get(root.context).selectedLanguage == "ar") item.name_ar else item.name_ar
+            val titleHtml = HtmlCompat.fromHtml(if (SharedPreference.get(root.context).selectedLanguage == "ar") item.name_ar else item.name_en, HtmlCompat.FROM_HTML_MODE_LEGACY)
+            tvTitle.text = titleHtml
+
         }
 
     }

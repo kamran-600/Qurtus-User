@@ -45,7 +45,7 @@ class CategoryListAdapter(
                     selectedPosition = holder.absoluteAdapterPosition
                     notifyItemChanged(prevSelectedPosition)
                     notifyItemChanged(selectedPosition)
-                    onClickItem(item.name_en)
+                    onClickItem(item.id.toString())
                 }
             }
         }

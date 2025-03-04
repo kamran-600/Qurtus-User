@@ -1,6 +1,9 @@
 <resources>
     <string name="app_name">QURTAS</string>
 
+    <string name="facebook_app_id" translatable="false">1180808723666917</string>
+    <string name="fb_login_protocol_scheme" translatable="false">fb1180808723666917</string>
+    <string name="facebook_client_token" translatable="false">c7f8d17c2cdb4abdd01e95511b9ed254</string>
 
     <string name="web_client_id" translatable="false">997140433100-i17670m6mgs7bfsa5kqgkcu4g2rkf72c.apps.googleusercontent.com</string>
     <string name="select_language">Select Language</string>
@@ -125,6 +128,6 @@
 
     <array name="default_values">
         <item>0.01</item>
-        <item>1000</item>
+        <item>1000.0</item>
     </array>
 </resources>

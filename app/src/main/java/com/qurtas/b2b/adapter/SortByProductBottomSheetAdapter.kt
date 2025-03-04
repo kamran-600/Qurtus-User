@@ -35,7 +35,7 @@ class SortByProductBottomSheetAdapter(
             if (position == selectedPosition) {
                 tvItemName.setTextColor(Color.BLACK)
             } else {
-                tvItemName.setTextColor(Color.parseColor("#5E7A7474"))
+                tvItemName.setTextColor(Color.parseColor("#CC000000"))
             }
 
             root.setOnClickListener {

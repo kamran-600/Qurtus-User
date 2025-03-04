@@ -90,10 +90,10 @@ fun Fragment.moveActivity(activity: AppCompatActivity) {
 }
 
 
-fun Double?.formatTwoDigits(): Double? {
+fun Double?.formatTwoDigits(): Double {
     return when {
         this == null -> {
-            null
+            0.0
         }
 
         this % 1.0 == 0.0

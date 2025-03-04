@@ -23,6 +23,8 @@ import com.qurtas.b2b.utils.log
 import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.statusBarTransparentBlack
 import dagger.hilt.android.AndroidEntryPoint
+import java.util.ArrayList
+import java.util.Locale
 
 @AndroidEntryPoint
 class FilterActivity : AppCompatActivity() {
@@ -72,6 +74,13 @@ class FilterActivity : AppCompatActivity() {
 
     private fun initView() {
 
+        selectedCategory = intent.getStringExtra("categoryId")
+        discountRangePrice = intent.getStringExtra("discountRange")
+        minPrice = intent.getDoubleExtra("minPrice", 0.0)
+        maxPrice = intent.getDoubleExtra("maxPrice", 1000.0)
+        brandList = intent.getIntegerArrayListExtra("brandList") ?: emptyList()
+
+
         binding.rvProductCategoryFilter.adapter =
             ProductCategoryFilterAdapter(filterList) { selectedFilter ->
                 binding.cbAllCategory.isChecked = false
@@ -104,12 +113,9 @@ class FilterActivity : AppCompatActivity() {
         binding.clRangePrice.isVisible = false
 
 //        binding.cbAllCategory.text = "Select All(${categoryList.size})"
-        if (selectedCategory == null) {
-            selectedCategory =
-                categoryList.find { it.id.toString() == intent.getStringExtra("categoryId") }?.name_en
-        }
+
         val selectedCategoryIndex =
-            categoryList.indexOf(categoryList.find { it.name_en == selectedCategory })
+            categoryList.indexOf(categoryList.find { it.id.toString() == selectedCategory })
         val adapter = CategoryListAdapter(categoryList, selectedCategoryIndex) { selectedCategory ->
             this.selectedCategory = selectedCategory
         }
@@ -139,7 +145,11 @@ class FilterActivity : AppCompatActivity() {
         binding.cbAllCategory.isVisible = false
         binding.clCategories.isVisible = true
         binding.clRangePrice.isVisible = false
-        val adapter = DiscountListAdapter(discountList) { selectedDiscount ->
+
+        val selectedDiscountName = "Upto ${discountRangePrice}%"
+        val selectedDiscountPosition= discountList.indexOf(discountList.find { it.name == selectedDiscountName })
+
+        val adapter = DiscountListAdapter(discountList, selectedDiscountPosition) { selectedDiscount ->
             discountRangePrice = selectedDiscount
         }
         binding.rvFilter.adapter = adapter
@@ -156,12 +166,12 @@ class FilterActivity : AppCompatActivity() {
 
         binding.tvApply.setOnClickListener {
             val intent = Intent(this, ProductActivity::class.java).apply {
-                putExtra("minPrice", minPrice?.formatTwoDigits() ?: -1.0)
-                putExtra("maxPrice", maxPrice?.formatTwoDigits() ?: -1.0)
+                putExtra("minPrice", minPrice?.formatTwoDigits())
+                putExtra("maxPrice", maxPrice?.formatTwoDigits())
 
                 when {
                     !selectedCategory.isNullOrEmpty() -> {
-                        putExtra("categoryName", selectedCategory)
+                        putExtra("categoryId", selectedCategory)
                     }
 
                     !brandList.isNullOrEmpty() -> {
@@ -177,6 +187,10 @@ class FilterActivity : AppCompatActivity() {
             }
             startActivity(intent)
         }
+
+        binding.priceRangeSlider.values = listOf(minPrice?.toFloat() ?: 0.01f, maxPrice?.toFloat() ?: 1000.0f)
+        binding.tvMinPrice.text = String.format(Locale.getDefault(),"%.2f", binding.priceRangeSlider.values[0]) + " د.ع"
+        binding.tvMaxPrice.text = String.format(Locale.getDefault(),"%.2f", binding.priceRangeSlider.values[1]) + " د.ع"
 
         binding.priceRangeSlider.addOnChangeListener { slider, _, _ ->
             minPrice = slider.values[0].toDouble()
@@ -218,10 +232,10 @@ class FilterActivity : AppCompatActivity() {
             when (result) {
                 is ApiResult.Success -> {
                     binding.cbAllCategory.text = "Select All(${result.data.data.size})"
-                    val adapter = FilterBrandListAdapter(result.data.data) { selectedBrands ->
+                    binding.cbAllCategory.isChecked = result.data.data.size == brandList?.size
+                    val adapter = FilterBrandListAdapter(result.data.data, brandList?.toMutableList() ?: mutableListOf() ) { selectedBrands ->
                         brandList = selectedBrands
-                        binding.cbAllCategory.isChecked =
-                            result.data.data.size == selectedBrands.size
+                        binding.cbAllCategory.isChecked = result.data.data.size == brandList?.size
                     }
                     binding.rvFilter.adapter = adapter
                     binding.tvFilter.setOnClickListener { adapter.clearAll() }

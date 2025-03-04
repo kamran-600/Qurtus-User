@@ -26,6 +26,7 @@ import com.qurtas.b2b.utils.onSearch
 import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.statusBarTransparent
 import dagger.hilt.android.AndroidEntryPoint
+import java.util.ArrayList
 
 
 @AndroidEntryPoint
@@ -61,7 +62,7 @@ class ProductActivity : AppCompatActivity() {
 //
 //        // Retrieve data from Intent
 
-        log(intent.getStringExtra("categoryName").toString())
+        log(intent.getStringExtra("categoryId").toString())
 //        brandList = intent.getIntegerArrayListExtra("brandList")?.toList()
 //        discountRangeList = intent.getStringArrayListExtra("discountRangeList")?.toList()
 //        brand_id = brandList.orEmpty().map { it.toString() }
@@ -73,22 +74,13 @@ class ProductActivity : AppCompatActivity() {
             binding.etSearchBar.setText(intent.getStringExtra("search_query"))
             searchProductApi(intent.getStringExtra("search_query") ?: "")
         } else {
+            subCategoryProductAndSearch(
+                min_price = intent.getDoubleExtra("minPrice", 0.0),
+                max_price = intent.getDoubleExtra("maxPrice", 0.0),
+                brand_id = intent.getIntegerArrayListExtra("brandList") ?: emptyList(),
+                discount = intent.getStringExtra("discountRange")
+            )
 
-            if (intent.getDoubleExtra("minPrice", -1.0) == -1.0
-                && intent.getDoubleExtra("maxPrice", -1.0) == -1.0
-            ) {
-                subCategoryProductAndSearch(
-                    brand_id = intent.getIntegerArrayListExtra("brandList") ?: emptyList(),
-                    discount = intent.getStringExtra("discountRange")
-                )
-            } else {
-                subCategoryProductAndSearch(
-                    min_price = intent.getDoubleExtra("minPrice", 0.0),
-                    max_price = intent.getDoubleExtra("maxPrice", 0.0),
-                    brand_id = intent.getIntegerArrayListExtra("brandList") ?: emptyList(),
-                    discount = intent.getStringExtra("discountRange")
-                )
-            }
         }
     }
 
@@ -98,8 +90,13 @@ class ProductActivity : AppCompatActivity() {
 
         binding.tvFilter.setOnClickListener {
             startActivity(
-                Intent(this, FilterActivity::class.java)
-                    .putExtra("categoryId", intent.getStringExtra("categoryId"))
+                Intent(this, FilterActivity::class.java).apply {
+                    putExtra("minPrice", intent.getDoubleExtra("minPrice", 0.01) )
+                    putExtra("maxPrice", intent.getDoubleExtra("maxPrice", 1000.0) )
+                    putExtra("categoryId", intent.getStringExtra("categoryId") )
+                    putExtra("discountRange", intent.getStringExtra("discountRange") )
+                    putIntegerArrayListExtra("brandList", intent.getIntegerArrayListExtra("brandList"))
+                }
             )
         }
 
@@ -292,6 +289,16 @@ class ProductActivity : AppCompatActivity() {
         }
         return sortOption
 
+    }
+
+    override fun onPause() {
+        super.onPause()
+        subCategoryProductAndSearch(
+            min_price = intent.getDoubleExtra("minPrice", 0.0),
+            max_price = intent.getDoubleExtra("maxPrice", 0.0),
+            brand_id = intent.getIntegerArrayListExtra("brandList") ?: emptyList(),
+            discount = intent.getStringExtra("discountRange")
+        )
     }
 
 

@@ -11,10 +11,10 @@ import com.qurtas.b2b.utils.log
 
 class DiscountListAdapter(
     private val list: List<FilterActivity.FilterDataModel>,
+    private var selectedPosition  : Int = -1,
     private val onClickItem: (String) -> Unit
 ) : RecyclerView.Adapter<DiscountListAdapter.ViewHolder>() {
 
-    private var selectedPosition = -1
 
     inner class ViewHolder(val binding: FilterCategoryItemBinding) :
         RecyclerView.ViewHolder(binding.root)

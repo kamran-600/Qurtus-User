@@ -102,6 +102,9 @@ dependencies {
     implementation("com.google.android.flexbox:flexbox:3.0.0")
     implementation("com.tbuonomo:dotsindicator:5.1.0")
 
+    //fb auth
+    implementation("com.facebook.android:facebook-android-sdk:16.0.0")
+
 
 
 }
