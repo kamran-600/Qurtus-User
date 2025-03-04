@@ -3,10 +3,12 @@ package com.qurtas.b2b.adapter
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.qurtas.b2b.R
 import com.qurtas.b2b.databinding.ProductDescriptionItemBinding
+import com.qurtas.b2b.dataclass.ProductDetailsResponse
+import com.qurtas.b2b.utils.SharedPreference
 
-class ProductDescriptionAdapter : RecyclerView.Adapter<ProductDescriptionAdapter.ViewHolder>() {
+class ProductDescriptionAdapter(private val productDescriptionList: List<ProductDetailsResponse.Data.SingleProductDetails.Productdetail>) :
+    RecyclerView.Adapter<ProductDescriptionAdapter.ViewHolder>() {
     inner class ViewHolder(val binding: ProductDescriptionItemBinding) :
         RecyclerView.ViewHolder(binding.root)
 
@@ -21,11 +23,14 @@ class ProductDescriptionAdapter : RecyclerView.Adapter<ProductDescriptionAdapter
     }
 
     override fun getItemCount(): Int {
-        return 5
+        return productDescriptionList.size
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        val item = productDescriptionList[position]
         with(holder.binding) {
+            tvTitle.text =
+                if (SharedPreference.get(root.context).selectedLanguage == "ar") item.name_ar else item.name_ar
         }
 
     }

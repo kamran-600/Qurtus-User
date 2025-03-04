@@ -18,6 +18,7 @@ data class ProductSearchResponse(
         val direct_price: String,
         val id: Int,
         val image: String,
+        val discount: String?,
         val mrp: String,
         val productName_ar: String,
         val productName_en: String,

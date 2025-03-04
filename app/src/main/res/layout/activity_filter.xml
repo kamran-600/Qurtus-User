@@ -14,6 +14,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
         android:layout_marginTop="60dp"
+        android:enabled="false"
         android:fontFamily="@font/outfit_regular"
         android:text="Filters"
         android:textColor="#AB000000"
@@ -50,7 +51,7 @@
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        app:layout_constraintGuide_begin="132dp" />
+        app:layout_constraintGuide_percent=".30" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvProductCategoryFilter"
@@ -97,7 +98,7 @@
             android:drawablePadding="10dp"
             android:fontFamily="@font/outfit_medium"
             android:gravity="center_vertical"
-            android:text="@string/select_all_25"
+            android:text="@string/select_all"
             android:textColor="#CC000000"
             android:textSize="14sp"
             app:layout_constraintStart_toStartOf="parent"
@@ -109,6 +110,7 @@
             android:layout_height="0dp"
             android:layout_marginTop="-9dp"
             android:elevation="0.3dp"
+            android:paddingTop="10dp"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -148,11 +150,12 @@
             android:layout_marginStart="8dp"
             android:layout_marginTop="10dp"
             android:fontFamily="@font/outfit_medium"
-            android:text="200 د.ع"
+            android:text="0.01 USD"
             android:textColor="#E6000000"
             android:textSize="14sp"
             app:layout_constraintStart_toStartOf="@id/priceRangeSlider"
             app:layout_constraintTop_toBottomOf="@id/tvSelectPriceRange" />
+        <!--android:text="200 د.ع"-->
 
         <TextView
             android:id="@+id/tvMaxPrice"
@@ -161,7 +164,7 @@
             android:layout_marginTop="10dp"
             android:layout_marginEnd="8dp"
             android:fontFamily="@font/outfit_medium"
-            android:text="2000 د.ع"
+            android:text="1000 USD"
             android:textColor="#E6000000"
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="@id/priceRangeSlider"
@@ -172,8 +175,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:contentDescription="Price Range Slider"
-            android:valueFrom="100"
-            android:valueTo="6000"
+            android:valueFrom="0.01"
+            android:valueTo="1000"
             app:labelBehavior="gone"
             app:layout_constraintTop_toBottomOf="@id/tvMinPrice"
             app:thumbColor="@color/white"

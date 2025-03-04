@@ -10,21 +10,24 @@
         android:layout_width="99dp"
         android:layout_height="99dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toTopOf="parent"
+        app:strokeWidth="0dp">
 
         <FrameLayout
+            android:id="@+id/imgLayout"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="match_parent"
+            android:background="@drawable/image_selected_bg"
+            android:padding="2dp">
 
             <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/productImages"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="@drawable/image_selected_bg"
-                android:padding="2dp"
+                android:padding="1dp"
                 android:scaleType="fitXY"
                 android:src="@drawable/img_"
-                app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Medium" />
+                app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Small" />
         </FrameLayout>
     </com.google.android.material.card.MaterialCardView>
 </androidx.constraintlayout.widget.ConstraintLayout>

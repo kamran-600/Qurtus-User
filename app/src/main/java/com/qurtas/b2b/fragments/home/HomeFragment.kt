@@ -56,7 +56,6 @@ class HomeFragment : Fragment() {
         initView()
         initControl()
         observer()
-        binding.viewPager2.isVisible = false
 
 
     }
@@ -65,7 +64,7 @@ class HomeFragment : Fragment() {
 
         binding.tvFeaturedCategories.isVisible = false
         binding.tvSeeMore.isVisible = false
-
+        binding.viewPager2.isVisible = false
         binding.recommendedProducts.isVisible = false
         binding.tvSeeMore2.isVisible = false
 
@@ -155,7 +154,13 @@ class HomeFragment : Fragment() {
                     binding.tvSeeMore2.isVisible = it.data.data.isNotEmpty()
                     binding.rvRecommendedProduct.adapter = RecommendedProductAdapter(
                         it.data.data ?: arrayListOf(),
-                        onClickItem = {},
+                        onClickItem = { productId ->
+                            startActivity(
+                                Intent(
+                                    requireContext(), ProductDetailsActivity::class.java
+                                ).putExtra("productId", productId)
+                            )
+                        },
                         wishListOnClick = { productId ->
                             viewModelHome.addRemoveWishList(
                                 "Bearer " + SharedPreference.get(requireContext()).accessToken.toString(),
@@ -188,7 +193,13 @@ class HomeFragment : Fragment() {
             when (it) {
                 is ApiResult.Success -> {
                     binding.rvAll.adapter = AllProductAdapter(it.data.data ?: arrayListOf(),
-                        onClickItem = {},
+                        onClickItem = { productId ->
+                            startActivity(
+                                Intent(
+                                    requireContext(), ProductDetailsActivity::class.java
+                                ).putExtra("productId", productId)
+                            )
+                        },
                         wishListOnClick = { productId ->
                             viewModelHome.addRemoveWishList(
                                 "Bearer " + SharedPreference.get(requireContext()).accessToken.toString(),

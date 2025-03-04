@@ -34,6 +34,7 @@ data class WishListDisplayResponse(
             val productName_en: String,
             val product_id: String,
             val qty: String,
+            val discount: String?,
             val qtysold: Int,
             val `return`: String,
             val selling_price: String,

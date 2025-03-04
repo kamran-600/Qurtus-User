@@ -2,19 +2,24 @@ package com.qurtas.b2b.ui.m4
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
-import com.google.android.material.slider.RangeSlider
-import com.qurtas.b2b.adapter.CategoryAndDiscountListAdapter
+import androidx.recyclerview.widget.RecyclerView
+import com.qurtas.b2b.adapter.CategoryListAdapter
+import com.qurtas.b2b.adapter.DiscountListAdapter
 import com.qurtas.b2b.adapter.FilterBrandListAdapter
 import com.qurtas.b2b.adapter.ProductCategoryFilterAdapter
 import com.qurtas.b2b.databinding.ActivityFilterBinding
+import com.qurtas.b2b.dataclass.CategoryResponse
 import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
 import com.qurtas.b2b.ui.product_details.ProductActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
+import com.qurtas.b2b.utils.formatTwoDigits
+import com.qurtas.b2b.utils.log
 import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.statusBarTransparentBlack
 import dagger.hilt.android.AndroidEntryPoint
@@ -22,28 +27,27 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class FilterActivity : AppCompatActivity() {
     private lateinit var binding: ActivityFilterBinding
+    private val viewModelCategory: CategorySubCategoryViewModel by viewModels()
 
-    private var categoryFilterList: List<String>? = null
+    private var selectedCategory: String? = null
     private var brandList: List<Int>? = null
-    private var discountRangeList: List<String>? = null
-    private var minPrice: Int? = null
-    private var maxPrice: Int? = null
+    private var discountRangePrice: String? = null
+    private var minPrice: Double? = null
+    private var maxPrice: Double? = null
+
 
     val discountList = listOf(
-        FilterDataModel("10%"),
-        FilterDataModel("20%"),
-        FilterDataModel("30%"),
-        FilterDataModel("40%"),
-        FilterDataModel("50%")
+        FilterDataModel("Upto 3%"),
+        FilterDataModel("Upto 5%"),
+        FilterDataModel("Upto 7%"),
+        FilterDataModel("Upto 10%"),
+        FilterDataModel("Upto 12%"),
+        FilterDataModel("Upto 15%"),
+        FilterDataModel("Upto 20%"),
+        FilterDataModel("Upto 30%"),
+        FilterDataModel("Upto 50%"),
     )
 
-    val categoryList = listOf(
-        FilterDataModel("Pens"),
-        FilterDataModel("Folders"),
-        FilterDataModel("Table Lamps"),
-        FilterDataModel("Files"),
-        FilterDataModel("Pen Holders")
-    )
 
     val filterList = listOf(
         FilterDataModel("Categories"),
@@ -68,13 +72,13 @@ class FilterActivity : AppCompatActivity() {
 
     private fun initView() {
 
-
         binding.rvProductCategoryFilter.adapter =
             ProductCategoryFilterAdapter(filterList) { selectedFilter ->
                 binding.cbAllCategory.isChecked = false
                 when (selectedFilter) {
                     "Categories" -> {
-                        showCategoryFilter(categoryList, discountList)
+                        binding.cbAllCategory.visibility = View.GONE
+                        viewModelCategory.getCategoryList(SharedPreference.get(this).accessToken.toString())
                     }
 
                     "Brand" -> {
@@ -92,23 +96,36 @@ class FilterActivity : AppCompatActivity() {
             }
     }
 
+
     private fun showCategoryFilter(
-        categoryList: List<FilterDataModel>,
-        discountList: List<FilterDataModel>
+        categoryList: List<CategoryResponse.Data>
     ) {
         binding.clCategories.isVisible = true
         binding.clRangePrice.isVisible = false
-        val adapter = CategoryAndDiscountListAdapter(categoryList) { selectedCategories ->
-            categoryFilterList = selectedCategories
-            binding.cbAllCategory.isChecked = categoryList.size == selectedCategories.size
+
+//        binding.cbAllCategory.text = "Select All(${categoryList.size})"
+        if (selectedCategory == null) {
+            selectedCategory =
+                categoryList.find { it.id.toString() == intent.getStringExtra("categoryId") }?.name_en
+        }
+        val selectedCategoryIndex =
+            categoryList.indexOf(categoryList.find { it.name_en == selectedCategory })
+        val adapter = CategoryListAdapter(categoryList, selectedCategoryIndex) { selectedCategory ->
+            this.selectedCategory = selectedCategory
         }
         binding.rvFilter.adapter = adapter
-        binding.cbAllCategory.setOnClickListener { adapter.makeAllSelectedUnSelected() }
+        binding.tvFilter.setOnClickListener {
+            adapter.clearAll()
+            finish()
+        }
+
     }
+
 
     private fun showBrandFilter() {
         binding.clCategories.isVisible = true
         binding.clRangePrice.isVisible = false
+        binding.cbAllCategory.visibility = View.VISIBLE
         val accessToken = SharedPreference.get(this).accessToken
         categoryViewModel.brandListHitApi("Bearer $accessToken")
     }
@@ -119,14 +136,16 @@ class FilterActivity : AppCompatActivity() {
     }
 
     private fun showDiscountRangeFilter(discountList: List<FilterDataModel>) {
+        binding.cbAllCategory.isVisible = false
         binding.clCategories.isVisible = true
         binding.clRangePrice.isVisible = false
-        val adapter = CategoryAndDiscountListAdapter(discountList) { selectedDiscounts ->
-            discountRangeList = selectedDiscounts
-            binding.cbAllCategory.isChecked = discountList.size == selectedDiscounts.size
+        val adapter = DiscountListAdapter(discountList) { selectedDiscount ->
+            discountRangePrice = selectedDiscount
         }
         binding.rvFilter.adapter = adapter
-        binding.cbAllCategory.setOnClickListener { adapter.makeAllSelectedUnSelected() }
+        binding.tvFilter.setOnClickListener { adapter.clearAll() }
+//
+//        binding.cbAllCategory.setOnClickListener { adapter.makeAllSelectedUnSelected() }
     }
 
     private fun initControl() {
@@ -137,46 +156,76 @@ class FilterActivity : AppCompatActivity() {
 
         binding.tvApply.setOnClickListener {
             val intent = Intent(this, ProductActivity::class.java).apply {
-                putExtra("minPrice", minPrice ?: 0)
-                putExtra("maxPrice", maxPrice ?: 0)
+                putExtra("minPrice", minPrice?.formatTwoDigits() ?: -1.0)
+                putExtra("maxPrice", maxPrice?.formatTwoDigits() ?: -1.0)
 
                 when {
-                    !categoryFilterList.isNullOrEmpty() -> {
-                        putStringArrayListExtra("categoryFilterList", ArrayList(categoryFilterList))
+                    !selectedCategory.isNullOrEmpty() -> {
+                        putExtra("categoryName", selectedCategory)
                     }
 
                     !brandList.isNullOrEmpty() -> {
                         putIntegerArrayListExtra("brandList", ArrayList(brandList))
                     }
 
-                    !discountRangeList.isNullOrEmpty() -> {
-                        putStringArrayListExtra("discountRangeList", ArrayList(discountRangeList))
+                    !discountRangePrice.isNullOrEmpty() -> {
+                        putExtra("discountRange", discountRangePrice)
                     }
                 }
+                flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+
             }
             startActivity(intent)
-            finish()
         }
 
         binding.priceRangeSlider.addOnChangeListener { slider, _, _ ->
-            minPrice = slider.values[0].toInt()
-            maxPrice = slider.values[1].toInt()
-            binding.tvMinPrice.text = minPrice.toString() + " د.ع"
-            binding.tvMaxPrice.text = maxPrice.toString() + " د.ع"
+            minPrice = slider.values[0].toDouble()
+            maxPrice = slider.values[1].toDouble()
+            binding.tvMinPrice.text = String.format("%.2f", minPrice) + " د.ع"
+            binding.tvMaxPrice.text = String.format("%.2f", maxPrice) + " د.ع"
         }
     }
 
     private fun observeViewModel() {
+
+        viewModelCategory.allCategoryListResponse.observe(this) {
+            ProgressDialogUtils.getInstance().hideProgress()
+            when (it) {
+                is ApiResult.Success -> {
+                    showCategoryFilter(it.data.data)
+                }
+
+                is ApiResult.APIError -> {
+                    showToast(it.string)
+                }
+
+                is ApiResult.Error -> {
+                    showToast(it.exception.message.toString())
+                }
+
+                is ApiResult.Loading -> {
+                    ProgressDialogUtils.getInstance().showProgress(this, false)
+                }
+
+            }
+
+        }
+
+
+
         categoryViewModel.brandListResponse.observe(this) { result ->
             ProgressDialogUtils.getInstance().hideProgress()
             when (result) {
                 is ApiResult.Success -> {
+                    binding.cbAllCategory.text = "Select All(${result.data.data.size})"
                     val adapter = FilterBrandListAdapter(result.data.data) { selectedBrands ->
                         brandList = selectedBrands
                         binding.cbAllCategory.isChecked =
                             result.data.data.size == selectedBrands.size
                     }
                     binding.rvFilter.adapter = adapter
+                    binding.tvFilter.setOnClickListener { adapter.clearAll() }
+
                     binding.cbAllCategory.setOnClickListener { adapter.makeAllSelectedUnSelected() }
                 }
 
@@ -196,12 +245,10 @@ class FilterActivity : AppCompatActivity() {
     }
 
     private fun clearAllFilter() {
-        recreate()
-//        showCategoryFilter(categoryList, discountList)
-//        showBrandFilter()
-//        showPriceRangeFilter()
-//        showDiscountRangeFilter(discountList)
-
+        binding.tvFilter.performClick()
+        brandList = emptyList()
+        selectedCategory = null
+        discountRangePrice = null
         if (binding.cbAllCategory.isChecked) {
             binding.cbAllCategory.isChecked = false
         }

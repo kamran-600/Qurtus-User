@@ -59,6 +59,15 @@ class FilterBrandListAdapter(
             selectedPositions.clear()
             selectedPositions.addAll(brandList.indices)
         }
+        val selectedBrands = selectedPositions.map { brandList[it].id }
+        onClickItem(selectedBrands)
+        notifyDataSetChanged()
+    }
+
+    fun clearAll() {
+        selectedPositions.clear()
+        val selectedBrands = selectedPositions.map { brandList[it].id }
+        onClickItem(selectedBrands)
         notifyDataSetChanged()
     }
 }

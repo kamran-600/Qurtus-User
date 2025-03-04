@@ -22,6 +22,7 @@ data class ProductDetailsResponse(
             val description_ar: String,
             val description_en: String,
             val direct_price: String,
+            val discount: String?,
             val id: Int,
             val image: String,
             val mrp: String,
@@ -29,16 +30,18 @@ data class ProductDetailsResponse(
             val productName_en: String,
             val product_id: String,
             val qty: String?,
+            val qtysold: Int,
             val `return`: String,
             val selling_price: String,
             val status: String,
             val subcategory_id: Int,
-            val updated_at: String
+            val updated_at: String,
+            var wishListStatus: Int
         )
 
         data class SingleProductDetails(
             val about: String?,
-            val about_details: List<AboutDetail>,
+            val aboutproducts: List<Aboutproduct>,
             val brand_id: Int,
             val cart_qty_limit: String,
             val cartonmrp: String,
@@ -50,6 +53,7 @@ data class ProductDetailsResponse(
             val description_ar: String,
             val description_en: String,
             val direct_price: String,
+            val discount: String?,
             val id: Int,
             val image: String,
             val mrp: String,
@@ -57,6 +61,7 @@ data class ProductDetailsResponse(
             val productName_en: String,
             val product_id: String,
             val product_image: List<ProductImage>,
+            val productdetails: List<Productdetail>,
             val qty: String,
             val `return`: String,
             val selling_price: String,
@@ -64,15 +69,13 @@ data class ProductDetailsResponse(
             val subcategory_id: Int,
             val updated_at: String
         ) {
-            data class AboutDetail(
+            data class Aboutproduct(
+                val about_ar: String,
+                val about_en: String,
                 val created_at: String,
                 val id: Int,
-                val name_ar: String,
-                val name_en: String,
-                val product_id: Int,
+                val product_id: String,
                 val status: String,
-                val type_ar: String,
-                val type_en: String,
                 val updated_at: String
             )
 
@@ -82,6 +85,18 @@ data class ProductDetailsResponse(
                 val image: String,
                 val product_id: Int,
                 val status: String,
+                val updated_at: String
+            )
+
+            data class Productdetail(
+                val created_at: String,
+                val id: Int,
+                val name_ar: String,
+                val name_en: String,
+                val product_id: Int,
+                val status: String,
+                val type_ar: String,
+                val type_en: String,
                 val updated_at: String
             )
         }

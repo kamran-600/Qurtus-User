@@ -2,13 +2,12 @@ package com.qurtas.b2b.ui.m4
 
 import android.os.Bundle
 import android.view.View
-import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.viewpager2.widget.ViewPager2
-import com.qurtas.b2b.adapter.ProductMultipleImage
+import com.qurtas.b2b.adapter.ProductMultipleImageAdapter
 import com.qurtas.b2b.adapter.ViewPagerProductImagesAdapter
 import com.qurtas.b2b.databinding.ActivityProductImagesBinding
-import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
 import com.qurtas.b2b.utils.statusBarTransparentBlack
 import com.qurtas.b2b.utils.viewPagerTransformation
 import dagger.hilt.android.AndroidEntryPoint
@@ -16,7 +15,8 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class ProductImagesActivity : AppCompatActivity() {
     private lateinit var binding: ActivityProductImagesBinding
-    private val viewModel by viewModels<CategorySubCategoryViewModel>()
+
+    private lateinit var pagerCallback: ViewPager2.OnPageChangeCallback
 
     private lateinit var imageList: ArrayList<String>
 
@@ -39,27 +39,56 @@ class ProductImagesActivity : AppCompatActivity() {
         imageList = intent.getStringArrayListExtra("imageList")!!
 
         binding.viewPagerProductImage.adapter = ViewPagerProductImagesAdapter(imageList)
-        binding.viewPagerProductImage.registerOnPageChangeCallback(object :
-            ViewPager2.OnPageChangeCallback() {
+
+        pagerCallback = object : ViewPager2.OnPageChangeCallback() {
 
             override fun onPageSelected(position: Int) {
                 super.onPageSelected(position)
-                ProductMultipleImage.selectedPosition = position
+                binding.rvProductMultipleImage.smoothScrollToPosition(position)
+
+                if (binding.viewPagerProductImage.currentItem == 0) {
+                    binding.btnPrevious.visibility = View.INVISIBLE
+                } else {
+                    binding.btnPrevious.visibility = View.VISIBLE
+                }
+                if (binding.viewPagerProductImage.currentItem == imageList.size - 1) {
+                    binding.btnNext.visibility = View.INVISIBLE
+                } else {
+                    binding.btnNext.visibility = View.VISIBLE
+                }
+                ProductMultipleImageAdapter.selectedPosition = position
                 binding.rvProductMultipleImage.adapter?.notifyDataSetChanged()
             }
-        })
+        }
+
+        binding.viewPagerProductImage.registerOnPageChangeCallback(pagerCallback)
 
 
         binding.viewPagerProductImage.setPageTransformer { page, position ->
             viewPagerTransformation(
-                page,
-                position
+                page, position
             )
         }
 
-        binding.rvProductMultipleImage.adapter = ProductMultipleImage(imageList) { position ->
-            binding.viewPagerProductImage.currentItem = position
-        }
+        binding.rvProductMultipleImage.adapter =
+            ProductMultipleImageAdapter(imageList) { position ->
+                binding.viewPagerProductImage.setCurrentItem(position, true)
+                val layoutManager =
+                    binding.rvProductMultipleImage.layoutManager as LinearLayoutManager
+                val lastVisible = layoutManager.findLastVisibleItemPosition()
+                val firstVisible = layoutManager.findFirstVisibleItemPosition()
+                if (position == lastVisible) {
+                    val targetPos =
+                        (position + 1).coerceAtMost(binding.rvProductMultipleImage.adapter!!.itemCount - 1)
+                    binding.rvProductMultipleImage.smoothScrollToPosition(targetPos)
+                }
+                if (position == firstVisible && position > 0) {
+                    val targetPos =
+                        (position - 1).coerceAtMost(binding.rvProductMultipleImage.adapter!!.itemCount - 1)
+                    binding.rvProductMultipleImage.smoothScrollToPosition(targetPos)
+
+                }
+            }
     }
 
 
@@ -74,6 +103,7 @@ class ProductImagesActivity : AppCompatActivity() {
 
         // Handle Previous Button Click
         binding.btnPrevious.setOnClickListener {
+
             if (binding.viewPagerProductImage.currentItem > 0) {
                 binding.viewPagerProductImage.currentItem -= 1
             }
@@ -85,5 +115,11 @@ class ProductImagesActivity : AppCompatActivity() {
 
 
     }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        binding.viewPagerProductImage.unregisterOnPageChangeCallback(pagerCallback)
+    }
+
 
 }

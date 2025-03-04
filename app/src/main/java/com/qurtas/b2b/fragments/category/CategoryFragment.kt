@@ -107,6 +107,7 @@ class CategoryFragment : Fragment() {
                         SubCategoryItemAdapter(it.data.data) { subCategoryId: Int, categoryId: Int ->
                             SharedPreference.get(requireContext()).categoryId=categoryId.toString()
                             SharedPreference.get(requireContext()).subCategoryId=subCategoryId.toString()
+
                             startActivity(Intent(requireContext(), ProductActivity::class.java)
                                     .putExtra("subCategoryId", subCategoryId.toString())
                                     .putExtra("categoryId", categoryId.toString()))

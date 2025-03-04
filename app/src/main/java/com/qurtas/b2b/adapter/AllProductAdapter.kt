@@ -12,7 +12,7 @@ import com.qurtas.b2b.utils.SharedPreference
 
 class AllProductAdapter(
     val list: ArrayList<RecommendedResponse.Data>,
-    val onClickItem: (Int) -> Unit,
+    val onClickItem: (String) -> Unit,
     val wishListOnClick: (String) -> Unit
 ) :
     RecyclerView.Adapter<AllProductAdapter.HomeViewHolder>() {
@@ -44,18 +44,20 @@ class AllProductAdapter(
             )
 
             Glide.with(ivItemImage)
-                .load(list[position].image)
+                .load(item.image)
                 .placeholder(R.drawable.img)
                 .into(ivItemImage)
-            tvName.text = list[position].productName_en
-            tvPrice.text = "${list[position].selling_price}د.ع "
-            tvPriceStrikethrough.text = "${list[position].mrp} د.ع "
-
+            tvName.text = item.productName_en
+            tvPrice.text = "${item.selling_price}د.ع "
+            tvPriceStrikethrough.text = "${item.mrp} د.ع "
+            tvItemCount.text = (item.qty
+                ?: "0") + " ${root.context.getString(R.string.units_left_hurry)}"
+            tvItemDiscount.text = (item.discount ?: "0") + " % OFF"
             root.setOnClickListener {
-                onClickItem(position)
+                onClickItem(item.id.toString())
             }
             ivAddFavorite.setOnClickListener {
-                wishListOnClick(list[position].id.toString())
+                wishListOnClick(item.id.toString())
             }
         }
     }

@@ -61,13 +61,12 @@ class ProductActivity : AppCompatActivity() {
 //
 //        // Retrieve data from Intent
 
-//        categoryFilterList = intent.getStringArrayListExtra("categoryFilterList")?.toList()
+        log(intent.getStringExtra("categoryName").toString())
 //        brandList = intent.getIntegerArrayListExtra("brandList")?.toList()
 //        discountRangeList = intent.getStringArrayListExtra("discountRangeList")?.toList()
 //        brand_id = brandList.orEmpty().map { it.toString() }
 //        min_price = minPrice!!,
 //        max_price = maxPrice!!,
-
 
         // hit api
         if (intent.getStringExtra("from_search") == "from_search") {
@@ -75,12 +74,21 @@ class ProductActivity : AppCompatActivity() {
             searchProductApi(intent.getStringExtra("search_query") ?: "")
         } else {
 
-            subCategoryProductAndSearch(
-                min_price = intent.getIntExtra("minPrice", 0),
-                max_price = intent.getIntExtra("maxPrice", 0),
-                brand_id = intent.getIntegerArrayListExtra("brandList") ?: emptyList()
-            )
-
+            if (intent.getDoubleExtra("minPrice", -1.0) == -1.0
+                && intent.getDoubleExtra("maxPrice", -1.0) == -1.0
+            ) {
+                subCategoryProductAndSearch(
+                    brand_id = intent.getIntegerArrayListExtra("brandList") ?: emptyList(),
+                    discount = intent.getStringExtra("discountRange")
+                )
+            } else {
+                subCategoryProductAndSearch(
+                    min_price = intent.getDoubleExtra("minPrice", 0.0),
+                    max_price = intent.getDoubleExtra("maxPrice", 0.0),
+                    brand_id = intent.getIntegerArrayListExtra("brandList") ?: emptyList(),
+                    discount = intent.getStringExtra("discountRange")
+                )
+            }
         }
     }
 
@@ -88,7 +96,12 @@ class ProductActivity : AppCompatActivity() {
     private fun initControl() {
 
 
-        binding.tvFilter.setOnClickListener { moveActivity(FilterActivity()) }
+        binding.tvFilter.setOnClickListener {
+            startActivity(
+                Intent(this, FilterActivity::class.java)
+                    .putExtra("categoryId", intent.getStringExtra("categoryId"))
+            )
+        }
 
         binding.tvSortBy.setOnClickListener { bottomSheetDialog() }
 
@@ -209,11 +222,12 @@ class ProductActivity : AppCompatActivity() {
     }
 
     private fun subCategoryProductAndSearch(
-        min_price: Int = 0,
-        max_price: Int = 0,
+        min_price: Double? = null,
+        max_price: Double? = null,
         brand_id: List<Int> = emptyList(),
         sort_by: String = "",
-        query: String = ""
+        query: String = "",
+        discount: String? = ""
     ) {
         viewModel.subCategoryProductAndSearch(
             accessToken = "Bearer " + SharedPreference.get(this).accessToken.toString(),
@@ -224,7 +238,8 @@ class ProductActivity : AppCompatActivity() {
                 min_price = min_price,
                 sort_by = sort_by,
                 subcategory_id = SharedPreference.get(this).subCategoryId.toString(),
-                search = query
+                search = query,
+                discount = discount
             )
         )
     }

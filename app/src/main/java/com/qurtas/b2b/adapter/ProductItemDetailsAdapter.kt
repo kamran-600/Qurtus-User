@@ -6,7 +6,7 @@ import com.qurtas.b2b.databinding.ProductDetailDescriptionItemBinding
 import com.qurtas.b2b.dataclass.ProductDetailsResponse
 import com.qurtas.b2b.utils.SharedPreference
 
-class ProductItemDetailsAdapter(val aboutDetailsList: List<ProductDetailsResponse.Data.SingleProductDetails.AboutDetail>) :
+class ProductItemDetailsAdapter(val aboutDetailsList: List<ProductDetailsResponse.Data.SingleProductDetails.Productdetail>) :
     RecyclerView.Adapter<ProductItemDetailsAdapter.ViewHolder>() {
 
     inner class ViewHolder(val binding: ProductDetailDescriptionItemBinding) :
@@ -30,8 +30,10 @@ class ProductItemDetailsAdapter(val aboutDetailsList: List<ProductDetailsRespons
         val item = aboutDetailsList[position]
         holder.binding.apply {
 
-            if (SharedPreference.get(root.context).selectedLanguage == "ar") tvName.text = item.name_ar else tvName.text = item.name_en
-            if (SharedPreference.get(root.context).selectedLanguage == "ar") tvNameValue.text = item.type_ar else tvNameValue.text = item.type_en
+            tvName.text =
+                if (SharedPreference.get(root.context).selectedLanguage == "ar") item.name_ar else item.name_en
+            tvNameValue.text =
+                if (SharedPreference.get(root.context).selectedLanguage == "ar") item.type_ar else item.type_en
 
         }
     }

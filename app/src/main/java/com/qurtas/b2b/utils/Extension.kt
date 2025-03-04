@@ -35,6 +35,7 @@ import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import androidx.core.widget.addTextChangedListener
 import com.google.android.gms.location.*
+import java.util.Locale
 
 @SuppressLint("MissingPermission")
 fun Context.getLatLong(callback: (Double?, Double?) -> Unit) {
@@ -55,9 +56,7 @@ fun Context.getLatLong(callback: (Double?, Double?) -> Unit) {
     }
 
     fusedLocationClient.requestLocationUpdates(
-        locationRequest,
-        locationCallback,
-        Looper.getMainLooper()
+        locationRequest, locationCallback, Looper.getMainLooper()
     )
 }
 
@@ -90,6 +89,31 @@ fun Fragment.moveActivity(activity: AppCompatActivity) {
     startActivity(Intent(requireContext(), activity::class.java))
 }
 
+
+fun Double?.formatTwoDigits(): Double? {
+    return when {
+        this == null -> {
+            null
+        }
+
+        this % 1.0 == 0.0
+
+        -> {
+            // No decimal point needed
+            String.format(Locale.getDefault(), "%.0f", this).toDouble()
+        }
+
+        this * 10 % 1.0 == 0.0 -> {
+            // One decimal point (e.g., 2.5 -> "2.5")
+            String.format(Locale.getDefault(), "%.1f", this).toDouble()
+        }
+
+        else -> {
+            // Two decimal points (e.g., 2.53 -> "2.53")
+            String.format(Locale.getDefault(), "%.2f", this).toDouble()
+        }
+    }
+}
 
 fun Context.showToast(message: String) {
     Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
@@ -245,7 +269,8 @@ fun Fragment.addFragment(fragment: Fragment) {
 }
 
 fun Fragment.moveToPreviousPage(fragment: Fragment) {
-    requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner,
+    requireActivity().onBackPressedDispatcher.addCallback(
+        viewLifecycleOwner,
         object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 requireActivity().supportFragmentManager.beginTransaction()

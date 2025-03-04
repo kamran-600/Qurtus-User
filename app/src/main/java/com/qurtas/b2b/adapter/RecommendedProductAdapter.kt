@@ -44,18 +44,20 @@ class RecommendedProductAdapter(
             )
 
             Glide.with(ivItemImage)
-                .load(list[position].image)
+                .load(item.image)
                 .placeholder(R.drawable.img)
                 .into(ivItemImage)
-            tvName.text = list[position].productName_en
-            tvPrice.text = "${list[position].selling_price}د.ع "
-            tvPriceStrikethrough.text = "${list[position].mrp} د.ع "
+            tvName.text = item.productName_en
+            tvPrice.text = "${item.selling_price}د.ع "
+            tvItemDiscount.text = "${(item.discount?:"0")} % OFF"
+            tvItemCount.text = (item.qty ?: "0") + " ${root.context.getString(R.string.units_left_hurry)}"
+            tvPriceStrikethrough.text = "${item.mrp} د.ع "
 
             root.setOnClickListener {
-                onClickItem(list[position].product_id.toString())
+                onClickItem(item.id.toString())
             }
             ivAddFavorite.setOnClickListener {
-                wishListOnClick(list[position].id.toString())
+                wishListOnClick(item.id.toString())
             }
         }
     }

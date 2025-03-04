@@ -1,14 +1,13 @@
 package com.qurtas.b2b.adapter
 
 
-import android.util.Log
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.qurtas.b2b.databinding.MultipleImagesItemBinding
 
-class ProductMultipleImage(val imageList: ArrayList<String>, val onItemClick: (Int) -> Unit) :
-    RecyclerView.Adapter<ProductMultipleImage.ViewHolder>() {
+class ProductMultipleImageAdapter(private val imageList: ArrayList<String>, val onItemClick: (Int) -> Unit) :
+    RecyclerView.Adapter<ProductMultipleImageAdapter.ViewHolder>() {
 
 
     companion object{
@@ -38,7 +37,7 @@ class ProductMultipleImage(val imageList: ArrayList<String>, val onItemClick: (I
             Glide.with(root.context).load(imageList[position]).into(productImages)
 
 
-            productImages.isSelected = position == selectedPosition
+            imgLayout.isSelected = position == selectedPosition
             root.setOnClickListener {
                 if (selectedPosition != position) {
                     selectedPosition = position

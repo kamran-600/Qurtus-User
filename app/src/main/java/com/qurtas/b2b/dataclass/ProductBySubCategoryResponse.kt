@@ -18,6 +18,7 @@ data class ProductBySubCategoryResponse(
         val id: Int,
         val image: String,
         val mrp: String,
+        val discount: String,
         val productName_ar: String,
         val productName_en: String,
         val product_id: String,

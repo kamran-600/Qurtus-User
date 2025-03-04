@@ -1,18 +1,20 @@
 package com.qurtas.b2b.adapter
 
 import android.graphics.Color
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.qurtas.b2b.databinding.FilterCategoryItemBinding
 import com.qurtas.b2b.ui.m4.FilterActivity
+import com.qurtas.b2b.utils.log
 
-class CategoryAndDiscountListAdapter(
+class DiscountListAdapter(
     private val list: List<FilterActivity.FilterDataModel>,
-    private val onClickItem: (List<String>) -> Unit
-) : RecyclerView.Adapter<CategoryAndDiscountListAdapter.ViewHolder>() {
+    private val onClickItem: (String) -> Unit
+) : RecyclerView.Adapter<DiscountListAdapter.ViewHolder>() {
 
-    private val selectedPositions = mutableSetOf<Int>()
+    private var selectedPosition = -1
 
     inner class ViewHolder(val binding: FilterCategoryItemBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -31,31 +33,28 @@ class CategoryAndDiscountListAdapter(
         holder.binding.apply {
             tvBrandName.text = item.name
             tvBrandName.setTextColor(
-                if (selectedPositions.contains(position)) Color.parseColor("#FF6600") else Color.parseColor(
+                if (selectedPosition == position) Color.parseColor("#FF6600") else Color.parseColor(
                     "#80000000"
                 )
             )
 
             root.setOnClickListener {
-                if (selectedPositions.contains(position)) {
-                    selectedPositions.remove(position)
-                } else {
-                    selectedPositions.add(position)
+                if (selectedPosition != position) {
+                    val prevSelectedPosition = selectedPosition
+                    selectedPosition = holder.absoluteAdapterPosition
+                    notifyItemChanged(prevSelectedPosition)
+                    notifyItemChanged(selectedPosition)
+                    onClickItem(item.name.filter { it.isDigit() })
                 }
-                notifyItemChanged(position)
-                val selectedBrands = selectedPositions.map { list[it].name }
-                onClickItem(selectedBrands)
             }
         }
     }
 
-    fun makeAllSelectedUnSelected() {
-        if (selectedPositions.size == list.size) {
-            selectedPositions.clear()
-        } else {
-            selectedPositions.clear()
-            selectedPositions.addAll(list.indices)
-        }
-        notifyDataSetChanged()
+
+    fun clearAll() {
+        val prevSelectedPosition = selectedPosition
+        selectedPosition = -1
+        onClickItem("")
+        notifyItemChanged(prevSelectedPosition)
     }
 }
