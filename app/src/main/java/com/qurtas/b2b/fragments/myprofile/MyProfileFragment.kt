@@ -14,7 +14,7 @@ import com.qurtas.b2b.activity.LoginActivity
 import com.qurtas.b2b.adapter.MyProfileAdapter
 import com.qurtas.b2b.databinding.FragmentMyProfileBinding
 import com.qurtas.b2b.dataclass.MyProfileItemDataClass
-import com.qurtas.b2b.ui.WishlistActivity
+import com.qurtas.b2b.ui.m4.WishlistActivity
 import com.qurtas.b2b.ui.wallet.WalletActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.QurtasConstants

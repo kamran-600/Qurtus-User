@@ -28,24 +28,28 @@
         tools:targetApi="31">
         <activity
             android:name=".AddToCardActivity"
-            android:exported="false" />
+            android:exported="false">
+
+        </activity>
         <activity
             android:name=".ui.m4.ProductImagesActivity"
             android:exported="false" />
         <activity
             android:name=".ui.m4.FilterActivity"
+            android:exported="false"
+            android:launchMode="singleTask" />
+        <activity
+            android:name=".ui.m4.SearchActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.SearchActivity"
+            android:name=".ui.m4.WishlistActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.WishlistActivity"
-            android:exported="false" />
+            android:name=".ui.m4.product_details.ProductActivity"
+            android:exported="false"
+            android:launchMode="singleTask" />
         <activity
-            android:name=".ui.product_details.ProductActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.product_details.ProductDetailsActivity"
+            android:name=".ui.m4.product_details.ProductDetailsActivity"
             android:exported="false" />
         <activity
             android:name=".ui.wallet.WalletActivity"
@@ -78,9 +82,6 @@
         </provider>
 
 
-
-
-
         <meta-data
             android:name="com.facebook.sdk.ApplicationId"
             android:value="@string/facebook_app_id" />
@@ -104,9 +105,6 @@
                 <data android:scheme="@string/fb_login_protocol_scheme" />
             </intent-filter>
         </activity>
-
-
-
 
 
     </application>

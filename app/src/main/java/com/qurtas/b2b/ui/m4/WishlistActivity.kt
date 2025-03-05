@@ -1,8 +1,7 @@
-package com.qurtas.b2b.ui
+package com.qurtas.b2b.ui.m4
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
@@ -10,12 +9,11 @@ import com.qurtas.b2b.adapter.WishListAdapter
 import com.qurtas.b2b.databinding.ActivityWishlistBinding
 import com.qurtas.b2b.dataclass.AddOrRemoveWishlistRequest
 import com.qurtas.b2b.fragments.home.HomeViewModel
-import com.qurtas.b2b.ui.product_details.ProductDetailsActivity
+import com.qurtas.b2b.ui.m4.product_details.ProductDetailsActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
 import com.qurtas.b2b.utils.log
-import com.qurtas.b2b.utils.moveActivity
 import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.statusBarTransparent
 import dagger.hilt.android.AndroidEntryPoint

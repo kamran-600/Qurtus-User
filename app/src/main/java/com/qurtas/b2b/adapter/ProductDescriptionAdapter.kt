@@ -8,7 +8,7 @@ import com.qurtas.b2b.databinding.ProductDescriptionItemBinding
 import com.qurtas.b2b.dataclass.ProductDetailsResponse
 import com.qurtas.b2b.utils.SharedPreference
 
-class ProductDescriptionAdapter(private val productDescriptionList: List<ProductDetailsResponse.Data.SingleProductDetails.Productdetail>) :
+class ProductDescriptionAdapter(private val productDescriptionList: List<ProductDetailsResponse.Data.SingleProductDetails.Aboutproduct>) :
     RecyclerView.Adapter<ProductDescriptionAdapter.ViewHolder>() {
     inner class ViewHolder(val binding: ProductDescriptionItemBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -30,7 +30,10 @@ class ProductDescriptionAdapter(private val productDescriptionList: List<Product
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = productDescriptionList[position]
         with(holder.binding) {
-            val titleHtml = HtmlCompat.fromHtml(if (SharedPreference.get(root.context).selectedLanguage == "ar") item.name_ar else item.name_en, HtmlCompat.FROM_HTML_MODE_LEGACY)
+            val titleHtml = HtmlCompat.fromHtml(
+                if (SharedPreference.get(root.context).selectedLanguage == "ar") item.about_ar else item.about_en,
+                HtmlCompat.FROM_HTML_MODE_LEGACY
+            )
             tvTitle.text = titleHtml
 
         }

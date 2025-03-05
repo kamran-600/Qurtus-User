@@ -12,12 +12,11 @@ import com.qurtas.b2b.adapter.CategoryAdapter
 import com.qurtas.b2b.adapter.SubCategoryItemAdapter
 import com.qurtas.b2b.databinding.FragmentCategoryBinding
 import com.qurtas.b2b.dataclass.SubCategoryRequest
-import com.qurtas.b2b.ui.SearchActivity
-import com.qurtas.b2b.ui.product_details.ProductActivity
+import com.qurtas.b2b.ui.m4.SearchActivity
+import com.qurtas.b2b.ui.m4.product_details.ProductActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
-import com.qurtas.b2b.utils.log
 import com.qurtas.b2b.utils.moveActivity
 import com.qurtas.b2b.utils.showToast
 import dagger.hilt.android.AndroidEntryPoint

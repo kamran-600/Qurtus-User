@@ -1,4 +1,4 @@
-package com.qurtas.b2b.ui
+package com.qurtas.b2b.ui.m4
 
 import android.content.Intent
 import android.os.Bundle
@@ -16,8 +16,8 @@ import com.qurtas.b2b.dataclass.AddOrRemoveWishlistRequest
 import com.qurtas.b2b.dataclass.ProductHistorySingleClearRequest
 import com.qurtas.b2b.dataclass.ProductSearchRequest
 import com.qurtas.b2b.fragments.home.HomeViewModel
-import com.qurtas.b2b.ui.product_details.ProductActivity
-import com.qurtas.b2b.ui.product_details.ProductDetailsActivity
+import com.qurtas.b2b.ui.m4.product_details.ProductActivity
+import com.qurtas.b2b.ui.m4.product_details.ProductDetailsActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference

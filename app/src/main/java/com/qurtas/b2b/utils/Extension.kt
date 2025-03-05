@@ -85,6 +85,8 @@ fun AppCompatActivity.replaceFragment(fragment: Fragment) {
 fun AppCompatActivity.moveActivity(activity: AppCompatActivity) {
     startActivity(Intent(this, activity::class.java))
 }
+
+
 fun AppCompatActivity.enableTranslateActivityAnimation(){
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {

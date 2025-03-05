@@ -4,9 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.util.Log
 import android.view.LayoutInflater
-import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.os.bundleOf
@@ -23,14 +21,13 @@ import com.qurtas.b2b.adapter.ViewPageAdapter
 import com.qurtas.b2b.databinding.FragmentHomeBinding
 import com.qurtas.b2b.dataclass.AddOrRemoveWishlistRequest
 import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
-import com.qurtas.b2b.ui.SearchActivity
-import com.qurtas.b2b.ui.product_details.ProductDetailsActivity
+import com.qurtas.b2b.ui.m4.SearchActivity
+import com.qurtas.b2b.ui.m4.product_details.ProductDetailsActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
 import com.qurtas.b2b.utils.moveActivity
 import com.qurtas.b2b.utils.showToast
-import com.qurtas.b2b.utils.viewPagerTransformation
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

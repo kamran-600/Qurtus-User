@@ -18,7 +18,7 @@ import com.qurtas.b2b.adapter.ProductCategoryFilterAdapter
 import com.qurtas.b2b.databinding.ActivityFilterBinding
 import com.qurtas.b2b.dataclass.CategoryResponse
 import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
-import com.qurtas.b2b.ui.product_details.ProductActivity
+import com.qurtas.b2b.ui.m4.product_details.ProductActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
@@ -72,8 +72,8 @@ class FilterActivity : AppCompatActivity() {
         binding = ActivityFilterBinding.inflate(layoutInflater)
         setContentView(binding.root)
         statusBarTransparentBlack()
-        enableTranslateActivityAnimation()
 
+//        enableTranslateActivityAnimation()
         initView()
         initControl()
         observeViewModel()
@@ -85,7 +85,7 @@ class FilterActivity : AppCompatActivity() {
         selectedCategory = intent.getStringExtra("categoryId")
         discountRangePrice = intent.getStringExtra("discountRange")
         minPrice = intent.getDoubleExtra("minPrice", 0.0)
-        maxPrice = intent.getDoubleExtra("maxPrice", 1000.0)
+        maxPrice = intent.getDoubleExtra("maxPrice", 0.0)
         brandList = intent.getIntegerArrayListExtra("brandList") ?: emptyList()
 
 
@@ -190,6 +190,7 @@ class FilterActivity : AppCompatActivity() {
                 flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
 
             }
+            enableTranslateActivityAnimation()
             startActivity(intent)
         }
 
@@ -279,6 +280,8 @@ class FilterActivity : AppCompatActivity() {
         binding.tvClearForCurrentShowingAdapter.performClick()
         brandList = emptyList()
         selectedCategory = null
+        minPrice = null
+        maxPrice = null
         discountRangePrice = null
         binding.cbAllCategory.isChecked = false
         startActivity(Intent(this, ProductActivity::class.java).apply {

@@ -1,4 +1,4 @@
-package com.qurtas.b2b.ui.product_details
+package com.qurtas.b2b.ui.m4.product_details
 
 import android.content.Intent
 import android.os.Bundle
@@ -12,7 +12,6 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.qurtas.b2b.activity.MainActivity
 import com.qurtas.b2b.adapter.ProductDescriptionAdapter
 import com.qurtas.b2b.adapter.ProductDetailRatingAdapter
 import com.qurtas.b2b.adapter.ProductItemDetailsAdapter
@@ -23,12 +22,11 @@ import com.qurtas.b2b.dataclass.AddOrRemoveWishlistRequest
 import com.qurtas.b2b.dataclass.ProductDetailsRequest
 import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
 import com.qurtas.b2b.fragments.home.HomeViewModel
-import com.qurtas.b2b.ui.WishlistActivity
+import com.qurtas.b2b.ui.m4.WishlistActivity
 import com.qurtas.b2b.ui.m4.ProductImagesActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
-import com.qurtas.b2b.utils.log
 import com.qurtas.b2b.utils.moveActivity
 import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.statusBarTransparent
@@ -165,7 +163,7 @@ class ProductDetailsActivity : AppCompatActivity() {
 
 //                      product description list
                         rvDescription.adapter =
-                            ProductDescriptionAdapter(it.data.data.singleProductDetails.productdetails)
+                            ProductDescriptionAdapter(it.data.data.singleProductDetails.aboutproducts)
 
                     }
                 }

@@ -1,4 +1,4 @@
-package com.qurtas.b2b.ui.product_details
+package com.qurtas.b2b.ui.m4.product_details
 
 import android.app.Activity
 import android.content.Intent
@@ -47,7 +47,8 @@ class ProductActivity : AppCompatActivity() {
 
 
     private lateinit var binding: ActivityProductBinding
-    override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
         binding = ActivityProductBinding.inflate(layoutInflater)
         setContentView(binding.root)
         statusBarTransparent()
@@ -57,7 +58,7 @@ class ProductActivity : AppCompatActivity() {
         initView()
         initControl()
         observer()
-        enableTranslateActivityAnimation()
+//        enableTranslateActivityAnimation()
     }
 
     private fun initView() {
@@ -79,8 +80,8 @@ class ProductActivity : AppCompatActivity() {
         } else {
             subCategoryProductAndSearch(
                 category_id = intent.getStringExtra("categoryId"),
-                min_price = intent.getDoubleExtra("minPrice", 0.0),
-                max_price = intent.getDoubleExtra("maxPrice", 0.0),
+                min_price = intent.getDoubleExtra("minPrice", 0.01),
+                max_price = intent.getDoubleExtra("maxPrice", 1000.0),
                 brand_id = intent.getIntegerArrayListExtra("brandList") ?: emptyList(),
                 discount = intent.getStringExtra("discountRange")
             )
@@ -102,21 +103,7 @@ class ProductActivity : AppCompatActivity() {
                     "brandList", intent.getIntegerArrayListExtra("brandList")
                 )
             })
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                overrideActivityTransition(
-                    Activity.OVERRIDE_TRANSITION_CLOSE,
-                    R.anim.activity_slide_in_reverse,  // Activity A
-                    R.anim.activity_slide_out_reverse  // Activity B
-                )
-            }else{
-                onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-                    override fun handleOnBackPressed() {
-                        finish()
-                        overridePendingTransition(R.anim.activity_slide_in_reverse, R.anim.activity_slide_out_reverse)
-                    }
 
-                })
-            }
         }
 
         binding.tvSortBy.setOnClickListener { bottomSheetDialog() }
@@ -219,8 +206,8 @@ class ProductActivity : AppCompatActivity() {
                 is ApiResult.Success -> {
                     subCategoryProductAndSearch(
                         category_id = intent.getStringExtra("categoryId"),
-                        min_price = intent.getDoubleExtra("minPrice", 0.0),
-                        max_price = intent.getDoubleExtra("maxPrice", 0.0),
+                        min_price = intent.getDoubleExtra("minPrice", 0.01),
+                        max_price = intent.getDoubleExtra("maxPrice", 1000.0),
                         brand_id = intent.getIntegerArrayListExtra("brandList") ?: emptyList(),
                         discount = intent.getStringExtra("discountRange")
                     )
@@ -245,8 +232,8 @@ class ProductActivity : AppCompatActivity() {
 
     private fun subCategoryProductAndSearch(
         category_id: String? = intent.getStringExtra("categoryId"),
-        min_price: Double? = intent.getDoubleExtra("minPrice", 0.0),
-        max_price: Double? = intent.getDoubleExtra("maxPrice", 0.0),
+        min_price: Double? = 0.01,
+        max_price: Double? = 1000.0,
         brand_id: List<Int> = intent.getIntegerArrayListExtra("brandList") ?: emptyList(),
         sort_by: String? = null,
         query: String? = null,
