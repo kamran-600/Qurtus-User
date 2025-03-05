@@ -1,6 +1,7 @@
 package com.qurtas.b2b.utils
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.content.ContentResolver
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -28,6 +29,7 @@ import android.content.Context
 import android.widget.Toast
 import java.io.File
 import android.location.Location
+import android.os.Build
 import com.google.android.gms.location.LocationServices
 import android.os.Looper
 import android.view.KeyEvent
@@ -82,6 +84,64 @@ fun AppCompatActivity.replaceFragment(fragment: Fragment) {
 
 fun AppCompatActivity.moveActivity(activity: AppCompatActivity) {
     startActivity(Intent(this, activity::class.java))
+}
+fun AppCompatActivity.enableTranslateActivityAnimation(){
+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        overrideActivityTransition(Activity.OVERRIDE_TRANSITION_OPEN,
+            R.anim.activity_slide_in, // Activity A
+            R.anim.activity_slide_out )  // Activity B
+    }else overridePendingTransition(R.anim.activity_slide_in,
+        R.anim.activity_slide_out)
+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        overrideActivityTransition(
+            Activity.OVERRIDE_TRANSITION_CLOSE,
+            R.anim.activity_slide_in_reverse,  // Activity A
+            R.anim.activity_slide_out_reverse  // Activity B
+        )
+    }else{
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                finish()
+                overridePendingTransition(R.anim.activity_slide_in_reverse, R.anim.activity_slide_out_reverse)
+            }
+
+        })
+    }
+
+}
+
+
+
+
+fun AppCompatActivity.drawerAnimation() {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        overrideActivityTransition(
+            Activity.OVERRIDE_TRANSITION_OPEN,
+            R.anim.activity_slide_in_reverse, // Activity A
+            R.anim.activity_slide_out_reverse
+        )  // Activity B
+    } else overridePendingTransition(
+        R.anim.activity_slide_in_reverse,
+        R.anim.activity_slide_out_reverse
+    )
+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        overrideActivityTransition(
+            Activity.OVERRIDE_TRANSITION_CLOSE,
+            R.anim.activity_slide_in,  // Activity A
+            R.anim.activity_slide_out  // Activity B
+        )
+    } else {
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                finish()
+                overridePendingTransition(R.anim.activity_slide_in, R.anim.activity_slide_out)
+            }
+
+        })
+    }
 }
 
 

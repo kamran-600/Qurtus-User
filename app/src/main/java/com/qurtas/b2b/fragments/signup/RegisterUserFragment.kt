@@ -25,7 +25,9 @@ import com.facebook.AccessToken
 import com.facebook.CallbackManager
 import com.facebook.FacebookCallback
 import com.facebook.FacebookException
+import com.facebook.FacebookSdk
 import com.facebook.GraphRequest
+import com.facebook.appevents.AppEventsLogger
 import com.facebook.login.LoginManager
 import com.facebook.login.LoginResult
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -86,7 +88,7 @@ class RegisterUserFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         callbackManager = CallbackManager.Factory.create()
-        setupFacebookLogin()
+//        setupFacebookLogin()
 
 
         initView()
@@ -94,6 +96,34 @@ class RegisterUserFragment : Fragment() {
         observeUploadDocumentsResponse()
         observeRegisterUserResponse()
         observeSocialResponse()
+
+
+        /*...............FacebookCallback......................................*/
+        FacebookSdk.sdkInitialize(requireContext())
+        AppEventsLogger.activateApp(requireActivity().application)
+        callbackManager = CallbackManager.Factory.create()
+        LoginManager.getInstance()
+            .registerCallback(callbackManager, object : FacebookCallback<LoginResult> {
+                /*................fun Sucess.....................................*/
+                override fun onSuccess(result: LoginResult) {
+                    requestUserProfile(result)
+                    Log.e("####Success", result.toString())
+                    showToast("fb Success")
+                }
+
+                /*................fun Cancel.....................................*/
+                override fun onCancel() {
+                    Log.e("####onCancel", "onCancel")
+                    showToast("fb onCancel")
+                }
+
+                /*................fun Error.....................................*/
+                override fun onError(error: FacebookException) {
+                    Log.e("####onError", "onError    $error")
+                    showToast("fb onCancel")
+
+                }
+            })
 
 
     }
@@ -209,7 +239,7 @@ class RegisterUserFragment : Fragment() {
         }
 
         binding.llFacebook.setOnClickListener {
-            LoginManager.getInstance().logInWithReadPermissions(this, listOf("email", "public_profile"))
+            facebookSignIn()
         }
     }
 
@@ -507,66 +537,124 @@ class RegisterUserFragment : Fragment() {
         }
     }
 
+    /*
+        private fun setupFacebookLogin() {
+            LoginManager.getInstance()
+                .registerCallback(callbackManager, object : FacebookCallback<LoginResult> {
+                    override fun onSuccess(result: LoginResult) {
+                        Log.d("FB_LOGIN", "Login successful")
+                        fetchFacebookUserProfile()
+                    }
 
-    private fun setupFacebookLogin() {
+                    override fun onCancel() {
+                        Log.d("FB_LOGIN", "Login cancelled by user")
+                    }
+
+                    override fun onError(error: FacebookException) {
+                        Log.e("FB_LOGIN", "Login error: ${error.localizedMessage}", error)
+                    }
+                })
+        }
+
+        private fun fetchFacebookUserProfile() {
+            val accessToken = AccessToken.getCurrentAccessToken()
+
+            if (accessToken == null || accessToken.isExpired) {
+                Log.e("FB_PROFILE", "Access token is missing or expired")
+                return
+            }
+
+            val request = GraphRequest.newMeRequest(accessToken) { jsonObject, response ->
+                if (response?.error != null) {
+                    Log.e("FB_PROFILE", "Graph API error: ${response.error!!.errorMessage}")
+                    return@newMeRequest
+                }
+
+                try {
+                    val name = jsonObject?.optString("name", "Unknown") ?: "Unknown"
+                    val email = jsonObject?.optString("email", "No email available") ?: "No email"
+                    val id = jsonObject?.getString("id") ?: ""
+                    val profilePictureUrl = "https://graph.facebook.com/$id/picture?type=large"
+
+                    context?.getLatLong { lat, long ->
+                        if (lat != null && long != null) {
+                            registerUserViewModel.socialSignUp(
+                                socialSignUpRequest = SocialSignUpRequest(
+                                    deviceToken = "m-laptop",
+                                    deviceType = "1",
+                                    email = email,
+                                    name = name,
+                                    profileImage = profilePictureUrl,
+                                    socialType = 1,
+                                    uniqueId = id,
+                                    latitude = lat,
+                                    longitude = long
+                                )
+                            )
+                        }
+                    }
+
+
+                } catch (e: Exception) {
+                    Log.e("FB_PROFILE", "Failed to parse profile", e)
+                }
+            }
+
+            val parameters = Bundle().apply {
+                putString("fields", "id,name,email,picture")
+            }
+            request.parameters = parameters
+            request.executeAsync()
+        }*/
+
+
+    private fun facebookSignIn() {
         LoginManager.getInstance()
-            .registerCallback(callbackManager, object : FacebookCallback<LoginResult> {
-                override fun onSuccess(result: LoginResult) {
-                    Log.d("FB_LOGIN", "Login successful")
-                    fetchFacebookUserProfile()
-                }
-
-                override fun onCancel() {
-                    Log.d("FB_LOGIN", "Login cancelled by user")
-                }
-
-                override fun onError(error: FacebookException) {
-                    Log.e("FB_LOGIN", "Login error: ${error.localizedMessage}", error)
-                }
-            })
+            .logInWithReadPermissions(this, listOf("email", "public_profile", "user_friends"))
     }
 
-    private fun fetchFacebookUserProfile() {
-        val accessToken = AccessToken.getCurrentAccessToken()
 
-        if (accessToken == null || accessToken.isExpired) {
-            Log.e("FB_PROFILE", "Access token is missing or expired")
-            return
-        }
+    /*...........callBack in .........facebookSignIn............................*/
+    private fun requestUserProfile(loginResult: LoginResult) {
+        val graphRequest = GraphRequest.newMeRequest(
+            loginResult.accessToken
+        ) { me, response ->
+            var socialname = me?.getString("first_name")
+            socialname += " " + me?.getString("last_name")
+            var socialEmail = me?.optString("email")
+            var socialImage = me?.getString("profileImage")
+            if (socialEmail != null) {
+                showToast(socialEmail)
+            }
+            val socialId = me?.getString("id")
+            /*............Api   hit social login .facebook......................*/
 
-        val request = GraphRequest.newMeRequest(accessToken) { jsonObject, response ->
-            if (response?.error != null) {
-                Log.e("FB_PROFILE", "Graph API error: ${response.error!!.errorMessage}")
-                return@newMeRequest
+
+            context?.getLatLong { lat, long ->
+                if (lat != null && long != null) {
+                    registerUserViewModel.socialSignUp(
+                        socialSignUpRequest = SocialSignUpRequest(
+                            deviceToken = "m-laptop",
+                            deviceType = "1",
+                            email = socialEmail.toString(),
+                            name = socialname.toString() + socialname.toString(),
+                            profileImage = socialImage.toString(),
+                            socialType = 1,
+                            uniqueId = id.toString(),
+                            latitude = lat,
+                            longitude = long
+                        )
+                    )
+                }
             }
 
-            try {
-                val name = jsonObject?.optString("name", "Unknown") ?: "Unknown"
-                val email = jsonObject?.optString("email", "No email available") ?: "No email"
-                val id = jsonObject?.getString("id") ?: ""
-
-                Log.d("FB_PROFILE", "Name: $name, Email: $email, ID: $id")
-                val profilePictureUrl = "https://graph.facebook.com/$id/picture?type=large"
-
-
-
-
-            } catch (e: Exception) {
-                Log.e("FB_PROFILE", "Failed to parse profile", e)
-            }
+            Log.e("Facebook", socialId!!)
+            Log.e("SocialEmail", response.toString())
         }
-
-        val parameters = Bundle().apply {
-            putString("fields", "id,name,email,picture")
-        }
-        request.parameters = parameters
-        request.executeAsync()
-    }
-
-    // Required to pass login result to Facebook SDK
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        callbackManager.onActivityResult(requestCode, resultCode, data)
+        val bundle = Bundle()
+        bundle.putString("fields", "picture.type(large),id, first_name,email,last_name, gender")
+        graphRequest.parameters = bundle
+        graphRequest.executeAsync()
     }
 
 

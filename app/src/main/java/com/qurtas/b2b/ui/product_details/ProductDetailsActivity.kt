@@ -147,6 +147,7 @@ class ProductDetailsActivity : AppCompatActivity() {
                     binding.apply {
                         Glide.with(this@ProductDetailsActivity)
                             .load(it.data.data.singleProductDetails.image).into(productImage)
+                        productRemainingItem = it.data.data.singleProductDetails.qty.toString()
                         tvProductName.text =
                             if (SharedPreference.get(this@ProductDetailsActivity).selectedLanguage == "ar") it.data.data.singleProductDetails.productName_ar else it.data.data.singleProductDetails.productName_en
                         tvProductAbout.text =
@@ -157,8 +158,7 @@ class ProductDetailsActivity : AppCompatActivity() {
                             it.data.data.singleProductDetails.direct_price + " د.ع"
                         tvReturnAvailable.text =
                             if (it.data.data.singleProductDetails.`return` == "0") it.data.data.singleProductDetails.days else it.data.data.singleProductDetails.days + " Days Return\nAvailable"
-                        productRemainingItem = it.data.data.singleProductDetails.qty?:"0"
-                        quantityAvailability(productRemainingItem)
+                        quantityAvailability(it.data.data.singleProductDetails.qty)
                         tvPercentageOffer.text =
                             (it.data.data.singleProductDetails.discount ?: "0") + "% Off"
 
@@ -237,6 +237,7 @@ class ProductDetailsActivity : AppCompatActivity() {
             dialogBinding.BuyCartonBtn.isSelected = false
         }
         dialogBinding.continueBtn.setOnClickListener {
+            showToast("Under Development...")
             if (dialogBinding.BuyIndividualUnitBtn.isSelected || dialogBinding.BuyCartonBtn.isSelected) {
                 dialog.dismiss()
 //              moveActivity(AddToCardActivity())
@@ -245,12 +246,10 @@ class ProductDetailsActivity : AppCompatActivity() {
             }
         }
 
-        dialog.setOnDismissListener {
-            showToast("Under Development...")
-        }
+
     }
 
-    private fun quantityAvailability(qty: String) {
+    private fun quantityAvailability(qty: String?) {
         binding.apply {
             if (qty ?: 0 != 0) {
                 val last = "Last ${qty} pieces left, "

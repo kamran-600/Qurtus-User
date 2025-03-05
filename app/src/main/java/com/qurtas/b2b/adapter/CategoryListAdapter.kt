@@ -12,7 +12,7 @@ import com.qurtas.b2b.utils.SharedPreference
 
 class CategoryListAdapter(
     private val list: List<CategoryResponse.Data>,
-    private var selectedPosition : Int = -1,
+    private var selectedPosition: Int = -1,
     private val onClickItem: (String) -> Unit
 ) : RecyclerView.Adapter<CategoryListAdapter.ViewHolder>() {
 

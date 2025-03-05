@@ -40,7 +40,7 @@ class FilterBrandListAdapter(
                     "#80000000"
                 )
             )
-            log("contains : $position +${selectedPositions.contains(position)}")
+            log("${selectedPositions} \ncontains : $position +${selectedPositions.contains(position)}")
 
 
             root.setOnClickListener {

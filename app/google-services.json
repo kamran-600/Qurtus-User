@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "125830805888",
+    "project_id": "qurtas-app-220da",
+    "storage_bucket": "qurtas-app-220da.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:125830805888:android:7c10d9884f2191ab5c6965",
+        "android_client_info": {
+          "package_name": "com.qurtas.b2b"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "125830805888-g1v12ldaftd9lcgk9shinpbjvi8a65ns.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDaOVqvbQm1bQZqvvlsdYZgU1YuSOjJIVE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "125830805888-g1v12ldaftd9lcgk9shinpbjvi8a65ns.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "125830805888-gv3aod1siasshfpvb1cnrif5hf2f94np.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.Qurtasb2b"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

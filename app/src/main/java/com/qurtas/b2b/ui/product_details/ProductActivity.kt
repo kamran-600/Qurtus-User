@@ -1,11 +1,15 @@
 package com.qurtas.b2b.ui.product_details
 
+import android.app.Activity
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.qurtas.b2b.R
 import com.qurtas.b2b.adapter.ProductAdapter
 import com.qurtas.b2b.adapter.SearchProductAdapter
 import com.qurtas.b2b.adapter.SortByProductBottomSheetAdapter
@@ -20,13 +24,13 @@ import com.qurtas.b2b.ui.m4.FilterActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
+import com.qurtas.b2b.utils.drawerAnimation
+import com.qurtas.b2b.utils.enableTranslateActivityAnimation
 import com.qurtas.b2b.utils.log
-import com.qurtas.b2b.utils.moveActivity
 import com.qurtas.b2b.utils.onSearch
 import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.statusBarTransparent
 import dagger.hilt.android.AndroidEntryPoint
-import java.util.ArrayList
 
 
 @AndroidEntryPoint
@@ -39,12 +43,11 @@ class ProductActivity : AppCompatActivity() {
 //    private var brandList: List<Int>? = null
 //    private var discountRangeList: List<String>? = null
 
-    var selectedPosition = -1
+    var selectedSortPosition = -1
 
 
     private lateinit var binding: ActivityProductBinding
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+    override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState)
         binding = ActivityProductBinding.inflate(layoutInflater)
         setContentView(binding.root)
         statusBarTransparent()
@@ -54,7 +57,7 @@ class ProductActivity : AppCompatActivity() {
         initView()
         initControl()
         observer()
-
+        enableTranslateActivityAnimation()
     }
 
     private fun initView() {
@@ -63,7 +66,7 @@ class ProductActivity : AppCompatActivity() {
 //        // Retrieve data from Intent
 
         log(intent.getStringExtra("categoryId").toString())
-//        brandList = intent.getIntegerArrayListExtra("brandList")?.toList()
+        log(intent.getIntegerArrayListExtra("brandList")?.toList().toString())
 //        discountRangeList = intent.getStringArrayListExtra("discountRangeList")?.toList()
 //        brand_id = brandList.orEmpty().map { it.toString() }
 //        min_price = minPrice!!,
@@ -75,6 +78,7 @@ class ProductActivity : AppCompatActivity() {
             searchProductApi(intent.getStringExtra("search_query") ?: "")
         } else {
             subCategoryProductAndSearch(
+                category_id = intent.getStringExtra("categoryId"),
                 min_price = intent.getDoubleExtra("minPrice", 0.0),
                 max_price = intent.getDoubleExtra("maxPrice", 0.0),
                 brand_id = intent.getIntegerArrayListExtra("brandList") ?: emptyList(),
@@ -89,15 +93,30 @@ class ProductActivity : AppCompatActivity() {
 
 
         binding.tvFilter.setOnClickListener {
-            startActivity(
-                Intent(this, FilterActivity::class.java).apply {
-                    putExtra("minPrice", intent.getDoubleExtra("minPrice", 0.01) )
-                    putExtra("maxPrice", intent.getDoubleExtra("maxPrice", 1000.0) )
-                    putExtra("categoryId", intent.getStringExtra("categoryId") )
-                    putExtra("discountRange", intent.getStringExtra("discountRange") )
-                    putIntegerArrayListExtra("brandList", intent.getIntegerArrayListExtra("brandList"))
-                }
-            )
+            startActivity(Intent(this, FilterActivity::class.java).apply {
+                putExtra("minPrice", intent.getDoubleExtra("minPrice", 0.01))
+                putExtra("maxPrice", intent.getDoubleExtra("maxPrice", 1000.0))
+                putExtra("categoryId", intent.getStringExtra("categoryId"))
+                putExtra("discountRange", intent.getStringExtra("discountRange"))
+                putIntegerArrayListExtra(
+                    "brandList", intent.getIntegerArrayListExtra("brandList")
+                )
+            })
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                overrideActivityTransition(
+                    Activity.OVERRIDE_TRANSITION_CLOSE,
+                    R.anim.activity_slide_in_reverse,  // Activity A
+                    R.anim.activity_slide_out_reverse  // Activity B
+                )
+            }else{
+                onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+                    override fun handleOnBackPressed() {
+                        finish()
+                        overridePendingTransition(R.anim.activity_slide_in_reverse, R.anim.activity_slide_out_reverse)
+                    }
+
+                })
+            }
         }
 
         binding.tvSortBy.setOnClickListener { bottomSheetDialog() }
@@ -198,7 +217,13 @@ class ProductActivity : AppCompatActivity() {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {
-                    subCategoryProductAndSearch()
+                    subCategoryProductAndSearch(
+                        category_id = intent.getStringExtra("categoryId"),
+                        min_price = intent.getDoubleExtra("minPrice", 0.0),
+                        max_price = intent.getDoubleExtra("maxPrice", 0.0),
+                        brand_id = intent.getIntegerArrayListExtra("brandList") ?: emptyList(),
+                        discount = intent.getStringExtra("discountRange")
+                    )
                     showToast(it.data.message)
                 }
 
@@ -219,23 +244,24 @@ class ProductActivity : AppCompatActivity() {
     }
 
     private fun subCategoryProductAndSearch(
-        min_price: Double? = null,
-        max_price: Double? = null,
-        brand_id: List<Int> = emptyList(),
-        sort_by: String = "",
-        query: String = "",
-        discount: String? = ""
+        category_id: String? = intent.getStringExtra("categoryId"),
+        min_price: Double? = intent.getDoubleExtra("minPrice", 0.0),
+        max_price: Double? = intent.getDoubleExtra("maxPrice", 0.0),
+        brand_id: List<Int> = intent.getIntegerArrayListExtra("brandList") ?: emptyList(),
+        sort_by: String? = null,
+        query: String? = null,
+        discount: String? = intent.getStringExtra("discountRange") ?: ""
     ) {
         viewModel.subCategoryProductAndSearch(
             accessToken = "Bearer " + SharedPreference.get(this).accessToken.toString(),
             request = ProductBySubCategoryRequest(
                 brand_id = brand_id.map { it.toString() },
-                category_id = SharedPreference.get(this).categoryId.toString(),
+                category_id = category_id ?: SharedPreference.get(this).categoryId.toString(),
                 max_price = max_price,
                 min_price = min_price,
-                sort_by = sort_by,
+                sort_by = sort_by ?: getSortingKey(selectedSortPosition),
                 subcategory_id = SharedPreference.get(this).subCategoryId.toString(),
-                search = query,
+                search = query ?: binding.etSearchBar.text.toString(),
                 discount = discount
             )
         )
@@ -261,18 +287,17 @@ class ProductActivity : AppCompatActivity() {
         dialog.setContentView(dialogBinding.root)
         dialog.show()
 
-        dialogBinding.rvSortProduct.adapter = SortByProductBottomSheetAdapter(
-            sortingList,
-            selectedPosition = selectedPosition,
+        dialogBinding.rvSortProduct.adapter = SortByProductBottomSheetAdapter(sortingList,
+            selectedPosition = selectedSortPosition,
             onItemClicked = { position ->
                 dialog.dismiss()
-                selectedPosition = position
-                subCategoryProductAndSearch(sort_by = getSortingKey(selectedPosition))
+                selectedSortPosition = position
+                subCategoryProductAndSearch(sort_by = getSortingKey(selectedSortPosition))
             })
 
         dialogBinding.tvClearAll.setOnClickListener {
             dialog.dismiss()
-            selectedPosition = -1
+            selectedSortPosition = -1
             subCategoryProductAndSearch(sort_by = getSortingKey(-1))
         }
 
@@ -289,16 +314,6 @@ class ProductActivity : AppCompatActivity() {
         }
         return sortOption
 
-    }
-
-    override fun onPause() {
-        super.onPause()
-        subCategoryProductAndSearch(
-            min_price = intent.getDoubleExtra("minPrice", 0.0),
-            max_price = intent.getDoubleExtra("maxPrice", 0.0),
-            brand_id = intent.getIntegerArrayListExtra("brandList") ?: emptyList(),
-            discount = intent.getStringExtra("discountRange")
-        )
     }
 
 
