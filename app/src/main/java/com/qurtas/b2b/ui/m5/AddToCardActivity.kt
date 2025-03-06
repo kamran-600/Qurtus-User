@@ -1,4 +1,4 @@
-package com.qurtas.b2b
+package com.qurtas.b2b.ui.m5
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity

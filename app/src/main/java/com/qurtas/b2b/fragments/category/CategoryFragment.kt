@@ -17,6 +17,7 @@ import com.qurtas.b2b.ui.m4.product_details.ProductActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
+import com.qurtas.b2b.utils.log
 import com.qurtas.b2b.utils.moveActivity
 import com.qurtas.b2b.utils.showToast
 import dagger.hilt.android.AndroidEntryPoint
@@ -68,10 +69,11 @@ class CategoryFragment : Fragment() {
                     val categoryList = it.data.data
 
                     if (categoryList.isNotEmpty()) {
+                        log("CategoryFragment: Category ID" + categoryId)
                         val adapter = CategoryAdapter(categoryList, categoryId) { id, name ->
                             viewModel.getSubCategoryList(
                                 SharedPreference.get(requireContext()).accessToken.toString(),
-                                request = SubCategoryRequest(category_id = id.toString())
+                                request = SubCategoryRequest(category_id = id)
                             )
                             binding.tvCategoryName.text = name
                         }
@@ -104,12 +106,14 @@ class CategoryFragment : Fragment() {
                 is ApiResult.Success -> {
                     binding.rvCategoryItems.adapter =
                         SubCategoryItemAdapter(it.data.data) { subCategoryId: Int, categoryId: Int ->
-                            SharedPreference.get(requireContext()).categoryId=categoryId.toString()
-                            SharedPreference.get(requireContext()).subCategoryId=subCategoryId.toString()
+                            SharedPreference.get(requireContext()).categoryId = categoryId
+                            SharedPreference.get(requireContext()).subCategoryId = subCategoryId
 
-                            startActivity(Intent(requireContext(), ProductActivity::class.java)
-                                    .putExtra("subCategoryId", subCategoryId.toString())
-                                    .putExtra("categoryId", categoryId.toString()))
+                            startActivity(
+                                Intent(requireContext(), ProductActivity::class.java)
+                                    .putExtra("subCategoryId", subCategoryId)
+                                    .putExtra("categoryId", categoryId)
+                            )
                         }
                 }
 

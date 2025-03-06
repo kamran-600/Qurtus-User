@@ -36,6 +36,7 @@ class ProductDescriptionAdapter(private val productDescriptionList: List<Product
             )
             tvTitle.text = titleHtml
 
+
         }
 
     }

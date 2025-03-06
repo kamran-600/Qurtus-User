@@ -137,7 +137,7 @@ class SearchActivity : AppCompatActivity() {
                                 Intent(
                                     this@SearchActivity,
                                     ProductActivity::class.java
-                                ).putExtra("from_search", "from_search")
+                                ).putExtra("comeFrom", "from_search")
                                     .putExtra("search_query", name)
                             )
 //                                binding.etSearchBar.setText(name)

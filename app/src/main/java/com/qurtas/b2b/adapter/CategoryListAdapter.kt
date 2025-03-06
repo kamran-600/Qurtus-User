@@ -8,13 +8,15 @@ import com.qurtas.b2b.adapter.DiscountListAdapter.ViewHolder
 import com.qurtas.b2b.databinding.FilterCategoryItemBinding
 import com.qurtas.b2b.dataclass.CategoryResponse
 import com.qurtas.b2b.utils.SharedPreference
+import com.qurtas.b2b.utils.log
 
 
 class CategoryListAdapter(
     private val list: List<CategoryResponse.Data>,
     private var selectedPosition: Int = -1,
-    private val onClickItem: (String) -> Unit
+    private val onClickItem: (Int) -> Unit
 ) : RecyclerView.Adapter<CategoryListAdapter.ViewHolder>() {
+
 
 
     inner class ViewHolder(val binding: FilterCategoryItemBinding) :
@@ -38,6 +40,7 @@ class CategoryListAdapter(
                     "#80000000"
                 )
             )
+            log(selectedPosition.toString())
 
             root.setOnClickListener {
                 if (selectedPosition != position) {
@@ -45,7 +48,7 @@ class CategoryListAdapter(
                     selectedPosition = holder.absoluteAdapterPosition
                     notifyItemChanged(prevSelectedPosition)
                     notifyItemChanged(selectedPosition)
-                    onClickItem(item.id.toString())
+                    onClickItem(item.id)
                 }
             }
         }
@@ -54,7 +57,7 @@ class CategoryListAdapter(
     fun clearAll() {
         val prevSelectedPosition = selectedPosition
         selectedPosition = -1
-        onClickItem("")
+        onClickItem(0)
         notifyItemChanged(prevSelectedPosition)
     }
 }

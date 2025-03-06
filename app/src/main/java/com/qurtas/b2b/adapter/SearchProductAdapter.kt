@@ -49,7 +49,7 @@ class SearchProductAdapter(
 
             tvPrice.text = item.selling_price + " د.ع"
             tvPriceStrikethrough.text = item.mrp
-            tvSold.text = "Sold ${item.direct_price}"
+            tvSold.text = "Sold ${item.qtysold}"
             tvItemDiscount.text = "${item.discount} % OFF"
             tvItemCount.text =
                 (item.qty ?: "0") + " " + root.context.getString(R.string.units_left_hurry)

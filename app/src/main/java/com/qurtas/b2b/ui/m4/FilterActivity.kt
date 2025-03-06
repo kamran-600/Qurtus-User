@@ -37,7 +37,7 @@ class FilterActivity : AppCompatActivity() {
     private lateinit var binding: ActivityFilterBinding
     private val viewModelCategory: CategorySubCategoryViewModel by viewModels()
 
-    private var selectedCategory: String? = null
+    private var selectedCategory: Int? = null
     private var brandList: List<Int>? = null
     private var discountRangePrice: String? = null
     private var minPrice: Double? = null
@@ -82,7 +82,7 @@ class FilterActivity : AppCompatActivity() {
 
     private fun initView() {
 
-        selectedCategory = intent.getStringExtra("categoryId")
+        selectedCategory = intent.getIntExtra("categoryId", 0)
         discountRangePrice = intent.getStringExtra("discountRange")
         minPrice = intent.getDoubleExtra("minPrice", 0.0)
         maxPrice = intent.getDoubleExtra("maxPrice", 0.0)
@@ -123,11 +123,13 @@ class FilterActivity : AppCompatActivity() {
 //        binding.cbAllCategory.text = "Select All(${categoryList.size})"
 
         val selectedCategoryIndex =
-            categoryList.indexOf(categoryList.find { it.id.toString() == selectedCategory })
+            categoryList.indexOf(categoryList.find { it.id == selectedCategory })
+        log(selectedCategoryIndex.toString())
 
         val adapter = CategoryListAdapter(
             categoryList,
-            if (selectedCategoryIndex >= 0) selectedCategoryIndex else 0
+//            if (selectedCategoryIndex >= 0) selectedCategoryIndex else 0
+            selectedCategoryIndex
         ) { selectedCategory ->
             this.selectedCategory = selectedCategory
         }
@@ -180,18 +182,17 @@ class FilterActivity : AppCompatActivity() {
         }
 
         binding.tvApply.setOnClickListener {
-            val intent = Intent(this, ProductActivity::class.java).apply {
+            val intent = Intent().apply {
                 putExtra("minPrice", minPrice?.formatTwoDigits())
                 putExtra("maxPrice", maxPrice?.formatTwoDigits())
                 putExtra("categoryId", selectedCategory)
                 putIntegerArrayListExtra("brandList", ArrayList(brandList))
                 putExtra("discountRange", discountRangePrice)
-
-                flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-
+                putExtra("comeFrom", intent.getStringExtra("comeFrom"))
             }
-            enableTranslateActivityAnimation()
-            startActivity(intent)
+            setResult(Activity.RESULT_OK, intent)
+            finish()
+//            enableTranslateActivityAnimation()
         }
 
         binding.priceRangeSlider.values =
@@ -284,9 +285,11 @@ class FilterActivity : AppCompatActivity() {
         maxPrice = null
         discountRangePrice = null
         binding.cbAllCategory.isChecked = false
-        startActivity(Intent(this, ProductActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-        })
+        val intent = Intent().apply {
+            putExtra("comeFrom", intent.getStringExtra("comeFrom"))
+        }
+        setResult(Activity.RESULT_OK, intent)
+        finish()
 
     }
 

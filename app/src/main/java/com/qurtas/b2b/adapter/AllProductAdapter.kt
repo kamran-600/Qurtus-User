@@ -48,10 +48,11 @@ class AllProductAdapter(
                 .placeholder(R.drawable.img)
                 .into(ivItemImage)
             tvName.text = item.productName_en
+            tvSold.text = "Sold ${item.qtysold}"
             tvPrice.text = "${item.selling_price}د.ع "
             tvPriceStrikethrough.text = "${item.mrp} د.ع "
-            tvItemCount.text = (item.qty
-                ?: "0") + " ${root.context.getString(R.string.units_left_hurry)}"
+            tvItemCount.text =
+                (item.qty ?: "0") + " ${root.context.getString(R.string.units_left_hurry)}"
             tvItemDiscount.text = (item.discount ?: "0") + " % OFF"
             root.setOnClickListener {
                 onClickItem(item.id.toString())

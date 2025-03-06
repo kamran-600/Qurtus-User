@@ -55,11 +55,3 @@ class ViewPageAdapter(
 }
 
 
-/*
-        holder.binding.root.setOnTouchListener { _, event ->
-            return@setOnTouchListener onItemTouch(event)
-        }
-
-        holder.binding.root.setOnClickListener {
-            onItemClick(item.category_id)
-        }*/

@@ -74,11 +74,11 @@ class SharedPreference(context: Context) {
         get() = preference["accessToken", ""]
         set(value) = preference.set("accessToken", value)
 
-    var categoryId: String?
-        get() = preference["categoryId", ""]
+    var categoryId: Int?
+        get() = preference["categoryId", 0]
         set(value) = preference.set("categoryId", value)
-    var subCategoryId: String?
-        get() = preference["subCategoryId", ""]
+    var subCategoryId: Int?
+        get() = preference["subCategoryId", 0]
         set(value) = preference.set("subCategoryId", value)
 
     var userName: String?

@@ -22,6 +22,7 @@ import com.qurtas.b2b.databinding.FragmentHomeBinding
 import com.qurtas.b2b.dataclass.AddOrRemoveWishlistRequest
 import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
 import com.qurtas.b2b.ui.m4.SearchActivity
+import com.qurtas.b2b.ui.m4.product_details.ProductActivity
 import com.qurtas.b2b.ui.m4.product_details.ProductDetailsActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
@@ -96,8 +97,12 @@ class HomeFragment : Fragment() {
 
 
     private fun initControl() {
-//        binding.tvSeeMore2.setOnClickListener { moveActivity(ProductActivity()) }
-//        binding.tvSeeMore3.setOnClickListener { moveActivity(ProductActivity()) }
+        binding.tvSeeMore2.setOnClickListener {
+            startActivity(Intent(requireContext(), ProductActivity::class.java).putExtra("comeFrom","recommanded"))
+        }
+        binding.tvSeeMore3.setOnClickListener {
+            startActivity(Intent(requireContext(), ProductActivity::class.java).putExtra("comeFrom","allproduct"))
+        }
         binding.tvSearchBar.setOnClickListener { moveActivity(SearchActivity()) }
 
 

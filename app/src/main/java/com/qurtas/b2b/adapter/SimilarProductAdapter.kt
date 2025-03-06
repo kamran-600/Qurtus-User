@@ -50,7 +50,7 @@ class SimilarProductAdapter(
                 tvName.text = item.productName_ar
             } else tvName.text = item.productName_en
 
-            tvSold.text = "Sold 0"
+            tvSold.text = "Sold ${item.qtysold}"
             tvPrice.text = item.selling_price + " د.ع"
             tvPriceStrikethrough.text = item.mrp
             tvItemDiscount.text = (item.discount ?: "0") + "% OFF"
