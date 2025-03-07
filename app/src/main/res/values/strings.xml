@@ -125,6 +125,9 @@
     <string name="buy_carton_12_pieces">Buy Carton (12 pieces)</string>
     <string name="apply_coupons">Apply Coupons</string>
     <string name="next_available_by_tues_day_25_jan">Next Available By <font color="#FF6600">Tuesday, 25 Jan</font></string>
+    <string name="name">Name</string>
+    <string name="enter_name_here">Enter name here</string>
+    <string name="new_address">New Address</string>
 
 
     <array name="default_values">

@@ -24,6 +24,7 @@ import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
 import com.qurtas.b2b.fragments.home.HomeViewModel
 import com.qurtas.b2b.ui.m4.WishlistActivity
 import com.qurtas.b2b.ui.m4.ProductImagesActivity
+import com.qurtas.b2b.ui.m5.AddToCartActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
@@ -235,10 +236,9 @@ class ProductDetailsActivity : AppCompatActivity() {
             dialogBinding.BuyCartonBtn.isSelected = false
         }
         dialogBinding.continueBtn.setOnClickListener {
-            showToast("Under Development...")
             if (dialogBinding.BuyIndividualUnitBtn.isSelected || dialogBinding.BuyCartonBtn.isSelected) {
                 dialog.dismiss()
-//              moveActivity(AddToCardActivity())
+                moveActivity(AddToCartActivity())
             } else {
                 showToast("Choose your Cartoons")
             }
@@ -255,10 +255,15 @@ class ProductDetailsActivity : AppCompatActivity() {
                 tvRemainingProduct.text = allLastTxt
                 tvDeliveryDate.isVisible = true
                 binding.tvRemainingProduct.isVisible = true
+                tvBuyNow.visibility = View.VISIBLE
+                tvAddToCard.visibility = View.VISIBLE
+                vBlackBottom.visibility = View.VISIBLE
+
             } else {
                 tvRemainingProduct.visibility = View.INVISIBLE
                 tvBuyNow.visibility = View.INVISIBLE
                 tvAddToCard.visibility = View.INVISIBLE
+                vBlackBottom.visibility = View.VISIBLE
                 tvDeliveryDate.isVisible = false
 
                 tvOutOfStock.isVisible = true

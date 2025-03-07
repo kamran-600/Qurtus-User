@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".ui.m5.NewAddressActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="50dp"
+            android:padding="5dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/back_ic"
+            app:tint="@color/black" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvHeaderName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/roboto_bold"
+            android:text="@string/new_address"
+            android:textColor="#323135"
+            android:textSize="18sp"
+            app:layout_constraintBottom_toBottomOf="@id/ivBack"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/ivBack" />
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/labelFullName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:fontFamily="@font/outfit_semi_bold"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="@string/name"
+            android:textColor="#323135"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="@+id/etFullName"
+            app:layout_constraintTop_toBottomOf="@id/ivBack" />
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/etFullName"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="7dp"
+            android:background="@drawable/grey_light_bg"
+            android:fontFamily="@font/outfit_regular"
+            android:gravity="start|center"
+            android:hint="@string/enter_name_here"
+            android:inputType="textPersonName"
+            android:paddingHorizontal="15dp"
+            android:textColor="@color/heading_color"
+            android:textSize="@dimen/_11ssp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/labelFullName" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/labelEmailID"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/outfit_semi_bold"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="Email ID"
+            android:textColor="#323135"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="@+id/etFullName"
+            app:layout_constraintTop_toBottomOf="@id/etFullName" />
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/etEmailID"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="7dp"
+            android:background="@drawable/grey_light_bg"
+            android:fontFamily="@font/outfit_regular"
+            android:gravity="start|center"
+            android:hint="Enter email id here"
+            android:inputType="textEmailAddress"
+            android:paddingHorizontal="15dp"
+            android:textColor="@color/heading_color"
+            android:textSize="@dimen/_11ssp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/labelEmailID" />
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/labelPINCode"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/outfit_semi_bold"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="PIN Code"
+            android:textColor="#323135"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="@+id/etFullName"
+            app:layout_constraintTop_toBottomOf="@id/etEmailID" />
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/etPINCode"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="7dp"
+            android:background="@drawable/grey_light_bg"
+            android:fontFamily="@font/outfit_regular"
+            android:gravity="start|center"
+            android:hint="Enter pin code here"
+            android:inputType="number"
+            android:paddingHorizontal="15dp"
+            android:textColor="@color/heading_color"
+            android:textSize="@dimen/_11ssp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/labelPINCode" />
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/labelAddressHouseNo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/outfit_semi_bold"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text=" (House no./ Building no./ Area)"
+            android:textColor="#B3000000"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toBottomOf="@id/labelAddress"
+            app:layout_constraintStart_toEndOf="@+id/labelAddress"
+            app:layout_constraintTop_toTopOf="@id/labelAddress" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/labelAddress"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/outfit_semi_bold"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="Address"
+            android:textColor="#323135"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="@+id/etFullName"
+            app:layout_constraintTop_toBottomOf="@id/etPINCode" />
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/etAddress"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="7dp"
+            android:background="@drawable/grey_light_bg"
+            android:fontFamily="@font/outfit_regular"
+            android:gravity="start|center"
+            android:hint="Enter address here"
+            android:inputType="textPostalAddress"
+            android:paddingHorizontal="15dp"
+            android:textColor="@color/heading_color"
+            android:textSize="@dimen/_11ssp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/labelAddress" />
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/labelLocalityTown"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/outfit_semi_bold"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="Locality Town"
+            android:textColor="#323135"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="@+id/etFullName"
+            app:layout_constraintTop_toBottomOf="@id/etAddress" />
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/etLocalityTown"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="7dp"
+            android:background="@drawable/grey_light_bg"
+            android:fontFamily="@font/outfit_regular"
+            android:gravity="start|center"
+            android:hint="Enter locality town here"
+            android:inputType="textPostalAddress"
+            android:paddingHorizontal="15dp"
+            android:textColor="@color/heading_color"
+            android:textSize="@dimen/_11ssp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/labelLocalityTown" />
+
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/etCityDistrict"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="5dp"
+            android:background="@drawable/grey_light_bg"
+            android:fontFamily="@font/outfit_regular"
+            android:gravity="start|center"
+            android:hint="City/District"
+            android:inputType="text"
+            android:paddingHorizontal="15dp"
+            android:textColor="@color/heading_color"
+            android:textSize="@dimen/_11ssp"
+            app:layout_constraintEnd_toStartOf="@id/etState"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/etLocalityTown" />
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/etState"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginStart="5dp"
+            android:layout_marginEnd="20dp"
+            android:background="@drawable/grey_light_bg"
+            android:fontFamily="@font/outfit_regular"
+            android:gravity="start|center"
+            android:hint="State"
+            android:inputType="text"
+            android:paddingHorizontal="15dp"
+            android:textColor="@color/heading_color"
+            android:textSize="@dimen/_11ssp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/etCityDistrict"
+            app:layout_constraintTop_toTopOf="@id/etCityDistrict" />
+
+
+        <androidx.appcompat.widget.AppCompatCheckBox
+            android:id="@+id/cbMakeThisDefaultAddress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="16dp"
+            android:background="@null"
+            android:button="@null"
+            android:drawableStart="@drawable/check_box_selector"
+            android:drawablePadding="10dp"
+            android:fontFamily="@font/outfit_regular"
+            android:text="Make this as a default address"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/etCityDistrict" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvSaveAddress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/outfit_semi_bold"
+            android:text="Save address as"
+            android:textColor="#323135"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="@id/cbMakeThisDefaultAddress"
+            app:layout_constraintTop_toBottomOf="@id/cbMakeThisDefaultAddress" />
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvHome"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/address_type_selector"
+            android:fontFamily="@font/outfit_regular"
+            android:gravity="center"
+            android:paddingVertical="11dp"
+            android:text="Home"
+            android:textColor="#323135"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toStartOf="@id/tvWork"
+            app:layout_constraintStart_toStartOf="@id/tvSaveAddress"
+            app:layout_constraintTop_toBottomOf="@id/tvSaveAddress" />
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvWork"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/address_type_selector"
+            android:fontFamily="@font/outfit_regular"
+            android:gravity="center"
+            android:paddingVertical="11dp"
+            android:text="Work"
+            android:textColor="#323135"
+            android:textSize="16sp"
+            app:layout_constraintBottom_toBottomOf="@id/tvHome"
+            app:layout_constraintEnd_toStartOf="@id/tvOthers"
+            app:layout_constraintStart_toEndOf="@id/tvHome"
+            app:layout_constraintTop_toTopOf="@id/tvHome" />
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvOthers"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="20dp"
+            android:background="@drawable/address_type_selector"
+            android:fontFamily="@font/outfit_regular"
+            android:gravity="center"
+            android:paddingVertical="11dp"
+            android:text="Others"
+            android:textColor="#323135"
+            android:textSize="16sp"
+            app:layout_constraintBottom_toBottomOf="@id/tvWork"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/tvWork"
+            app:layout_constraintTop_toTopOf="@id/tvWork" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnAddAddress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="37dp"
+            android:background="@drawable/btn_bg"
+            android:backgroundTint="@color/project_color"
+            android:fontFamily="@font/outfit_medium"
+            android:includeFontPadding="false"
+            android:paddingVertical="16dp"
+            android:text="Add Address"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_15ssp"
+            app:layout_constraintTop_toBottomOf="@id/tvWork" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.core.widget.NestedScrollView>

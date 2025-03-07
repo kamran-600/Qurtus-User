@@ -27,10 +27,23 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
         <activity
-            android:name=".ui.m5.AddToCardActivity"
-            android:exported="false">
-
-        </activity>
+            android:name=".ui.m5.PromoCodeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.m5.AddCardActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.m5.PaymentMethodActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.m5.NewAddressActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.m5.SaveAddressActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.m5.AddToCartActivity"
+            android:exported="false" />
         <activity
             android:name=".ui.m4.ProductImagesActivity"
             android:exported="false" />
@@ -55,7 +68,6 @@
         <activity
             android:name=".ui.wallet.AddMoneyActivity"
             android:exported="false" />
-
         <activity
             android:name=".activity.MainActivity"
             android:exported="false" />
@@ -78,7 +90,6 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_provider_paths" />
         </provider>
-
 
         <meta-data
             android:name="com.facebook.sdk.ApplicationId"
@@ -103,8 +114,6 @@
                 <data android:scheme="@string/fb_login_protocol_scheme" />
             </intent-filter>
         </activity>
-
-
     </application>
 
 </manifest>

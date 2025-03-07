@@ -5,6 +5,7 @@
     <color name="project_color">#FF6600</color>
     <color name="heading_color">#323135</color>
     <color name="gray">#A6A2A2</color>
+    <color name="gray_light">#E6E6E6</color>
     <color name="signup_text_color">#7A7A7A</color>
     <color name="gray_">#E9DEDE</color>
     <color name="yellow">#EBD40B</color>

@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="20dp"
+    app:cardCornerRadius="@dimen/_10sdp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingBottom="30dp">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivClose"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="12dp"
+            android:padding="8dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/close_ic" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:fontFamily="@font/outfit_regular"
+            android:text="BANK DETAILS"
+            android:textColor="#80000000"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toTopOf="@id/topViewLine"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <View
+            android:id="@+id/topViewLine"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginHorizontal="8dp"
+            android:layout_marginTop="5dp"
+            android:background="#1F000000"
+            app:layout_constraintTop_toBottomOf="@id/ivClose" />
+
+
+        <View
+            android:id="@+id/vYellowDot1"
+            android:layout_width="13dp"
+            android:layout_height="13dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/dot_bg"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/topViewLine" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="15dp"
+            android:fontFamily="@font/outfit_regular"
+            android:text="Bank Account Number"
+            android:textColor="#7A7A7A"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="@id/vYellowDot1"
+            app:layout_constraintStart_toEndOf="@id/vYellowDot1"
+            app:layout_constraintTop_toTopOf="@id/vYellowDot1" />
+
+        <View
+            android:id="@+id/vYellowDot2"
+            android:layout_width="13dp"
+            android:layout_height="13dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/dot_bg"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/vYellowDot1" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="15dp"
+            android:fontFamily="@font/outfit_regular"
+            android:text="Bank Name"
+            android:textColor="#7A7A7A"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="@id/vYellowDot2"
+            app:layout_constraintStart_toEndOf="@id/vYellowDot2"
+            app:layout_constraintTop_toTopOf="@id/vYellowDot2" />
+
+
+        <View
+            android:id="@+id/vYellowDot3"
+            android:layout_width="13dp"
+            android:layout_height="13dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/dot_bg"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/vYellowDot2" />
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="15dp"
+            android:fontFamily="@font/outfit_regular"
+            android:text="Bank Code"
+            android:textColor="#7A7A7A"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="@id/vYellowDot3"
+            app:layout_constraintStart_toEndOf="@id/vYellowDot3"
+            app:layout_constraintTop_toTopOf="@id/vYellowDot3" />
+
+        <View
+            android:id="@+id/vYellowDot4"
+            android:layout_width="13dp"
+            android:layout_height="13dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/dot_bg"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/vYellowDot3" />
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="15dp"
+            android:fontFamily="@font/outfit_regular"
+            android:text="Account Holder name"
+            android:textColor="#7A7A7A"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="@id/vYellowDot4"
+            app:layout_constraintStart_toEndOf="@id/vYellowDot4"
+            app:layout_constraintTop_toTopOf="@id/vYellowDot4" />
+
+
+        <View
+            android:id="@+id/bottomViewLine"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginHorizontal="8dp"
+            android:layout_marginTop="18dp"
+            android:background="#1F000000"
+            app:layout_constraintTop_toBottomOf="@id/vYellowDot4" />
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvInstructionsForPayment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="15dp"
+            android:layout_marginTop="14dp"
+            android:fontFamily="@font/outfit_medium"
+            android:gravity="center"
+            android:text="Instructions for payment"
+            android:textColor="#B2000000"
+            android:textSize="14sp"
+            app:layout_constraintTop_toBottomOf="@id/bottomViewLine" />
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/outfit_medium"
+            android:justificationMode="inter_word"
+            android:lineSpacingMultiplier="1.1"
+            android:text="Norem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per odio mattis. Class aptent tacit conubia nostra"
+            android:textColor="#80000000"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvInstructionsForPayment" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.cardview.widget.CardView>

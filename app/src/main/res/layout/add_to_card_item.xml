@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@color/white"
-    android:paddingBottom="8dp">
+    android:paddingBottom="7dp">
 
     <View
         android:id="@+id/vTopLine"
@@ -156,16 +156,17 @@
         android:id="@+id/tvMinus"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginEnd="12dp"
         app:layout_constraintBottom_toBottomOf="@+id/productDelivery"
-        app:layout_constraintEnd_toStartOf="@id/tvPlus"
-        app:layout_constraintStart_toEndOf="@+id/productReturnPolicy"
+        app:layout_constraintEnd_toStartOf="@id/tvCount"
         app:layout_constraintTop_toTopOf="@+id/productReturnPolicy"
         app:srcCompat="@drawable/munus" />
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvCount"
-        android:layout_width="0dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginEnd="12dp"
         android:layout_marginBottom="2dp"
         android:fontFamily="@font/roboto_bold"
         android:gravity="center"
@@ -174,7 +175,6 @@
         android:textSize="20sp"
         app:layout_constraintBottom_toBottomOf="@+id/tvMinus"
         app:layout_constraintEnd_toStartOf="@id/tvPlus"
-        app:layout_constraintStart_toEndOf="@id/tvMinus"
         app:layout_constraintTop_toTopOf="@+id/tvMinus" />
 
     <androidx.appcompat.widget.AppCompatImageView
@@ -184,7 +184,6 @@
         android:layout_marginEnd="20dp"
         app:layout_constraintBottom_toBottomOf="@+id/tvCount"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/tvCount"
         app:layout_constraintTop_toTopOf="@+id/tvCount"
         app:srcCompat="@drawable/plus" />
 

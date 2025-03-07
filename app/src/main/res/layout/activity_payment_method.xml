@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".ui.m5.PaymentMethodActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clTop"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:background="@color/black"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="55dp"
+            android:padding="8dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/back_ic" />
+
+        <TextView
+            android:id="@+id/tvCart"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/outfit_regular"
+            android:gravity="center"
+            android:paddingStart="5dp"
+            android:paddingEnd="10dp"
+            android:text="Cart"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="@id/ivBack"
+            app:layout_constraintStart_toEndOf="@id/ivBack"
+            app:layout_constraintTop_toTopOf="@id/ivBack" />
+
+        <View
+            android:id="@+id/vLineCard"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:background="#4DFFFFFF"
+            app:layout_constraintBottom_toBottomOf="@id/tvCart"
+            app:layout_constraintEnd_toStartOf="@id/tvAddress"
+            app:layout_constraintStart_toEndOf="@id/tvCart"
+            app:layout_constraintTop_toTopOf="@id/tvCart" />
+
+        <TextView
+            android:id="@+id/tvAddress"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/outfit_regular"
+            android:gravity="center"
+            android:text="Address"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toStartOf="@id/vLineAddress"
+            app:layout_constraintStart_toEndOf="@id/vLineCard"
+            app:layout_constraintTop_toTopOf="@id/tvCart" />
+
+        <View
+            android:id="@+id/vLineAddress"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:background="#4DFFFFFF"
+            app:layout_constraintBottom_toBottomOf="@id/tvAddress"
+            app:layout_constraintEnd_toStartOf="@id/tvAddresss"
+            app:layout_constraintStart_toEndOf="@id/tvAddress"
+            app:layout_constraintTop_toTopOf="@id/tvAddress" />
+
+
+        <TextView
+            android:id="@+id/tvAddresss"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/outfit_regular"
+            android:gravity="center"
+            android:text="Address"
+            android:textColor="@color/project_color"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="@id/tvAddress"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/vLineAddress"
+            app:layout_constraintTop_toTopOf="@+id/tvAddress" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvSelectPaymentMethodTxt"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="25dp"
+        android:fontFamily="@font/roboto_bold"
+        android:text="Select Payment Method"
+        android:textColor="#323135"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/clTop" />
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clCreditDebitCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/payment_method_selector"
+        android:paddingStart="40dp"
+        app:layout_constraintTop_toBottomOf="@id/tvSelectPaymentMethodTxt">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivAtmCard"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/atm_card_img" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvCreditDebitCard"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:fontFamily="@font/outfit_regular"
+            android:text="Credit/Debit card"
+            android:textColor="#CC000000"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="@id/ivAtmCard"
+            app:layout_constraintStart_toEndOf="@id/ivAtmCard"
+            app:layout_constraintTop_toTopOf="@id/ivAtmCard" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clTransferToBank"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/payment_method_selector"
+        android:paddingStart="40dp"
+        app:layout_constraintTop_toBottomOf="@id/clCreditDebitCard">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivTransferToBank"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/transfer" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvTransferToBank"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:fontFamily="@font/outfit_regular"
+            android:text="Transfer to bank"
+            android:textColor="#CC000000"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="@id/ivTransferToBank"
+            app:layout_constraintStart_toEndOf="@id/ivTransferToBank"
+            app:layout_constraintTop_toTopOf="@id/ivTransferToBank" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clWallet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/payment_method_selector"
+        android:paddingStart="40dp"
+        app:layout_constraintTop_toBottomOf="@id/clTransferToBank">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivWallet"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/wallet" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvWallet"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:fontFamily="@font/outfit_regular"
+            android:text="Wallet"
+            android:textColor="#CC000000"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="@id/ivWallet"
+            app:layout_constraintStart_toEndOf="@id/ivWallet"
+            app:layout_constraintTop_toTopOf="@id/ivWallet" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvWalletAmount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:fontFamily="@font/outfit_medium"
+            android:text="280 د.ع"
+            android:textColor="#000"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="@id/ivWallet"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/ivWallet" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clMyCredits"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/payment_method_selector"
+        android:paddingStart="40dp"
+        app:layout_constraintTop_toBottomOf="@id/clWallet">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivMyCredits"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/earn" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvMyCredits"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:fontFamily="@font/outfit_regular"
+            android:text="My Credits"
+            android:textColor="#CC000000"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="@id/ivMyCredits"
+            app:layout_constraintStart_toEndOf="@id/ivMyCredits"
+            app:layout_constraintTop_toTopOf="@id/ivMyCredits" />
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvMyCreditsAmount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:fontFamily="@font/outfit_medium"
+            android:text="5000 د.ع"
+            android:textColor="#000"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="@id/ivMyCredits"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/ivMyCredits" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvUploadPaymentReceiptsTxt"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="63dp"
+        android:fontFamily="@font/roboto_bold"
+        android:text="Upload Payment Receipts"
+        android:textColor="#323135"
+        android:textSize="16sp"
+        android:visibility="invisible"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/clMyCredits" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvUploadPaymentReceipt"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_60sdp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:background="@drawable/rounded_border_gray_"
+        android:drawableStart="@drawable/upload_business_docs_icon"
+        android:drawablePadding="10dp"
+        android:gravity="start|center"
+        android:paddingStart="20dp"
+        android:text="@string/upload_your_file"
+        android:textColor="@color/gray"
+        android:textFontWeight="400"
+        android:textSize="14sp"
+        android:visibility="invisible"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvUploadPaymentReceiptsTxt" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnProceed"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/btn_bg"
+        android:backgroundTint="@color/project_color"
+        android:fontFamily="@font/outfit_medium"
+        android:includeFontPadding="false"
+        android:paddingVertical="16dp"
+        android:text="Proceed"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        app:layout_constraintTop_toBottomOf="@id/tvUploadPaymentReceipt" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

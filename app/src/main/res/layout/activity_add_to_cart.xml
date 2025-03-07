@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
-    tools:context=".ui.m5.AddToCardActivity">
+    tools:context=".ui.m5.AddToCartActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/clTop"
@@ -58,7 +58,7 @@
             android:fontFamily="@font/outfit_regular"
             android:gravity="center"
             android:text="Address"
-            android:textColor="@color/white"
+            android:textColor="#4DFFFFFF"
             android:textSize="14sp"
             app:layout_constraintEnd_toStartOf="@id/vLineAddress"
             app:layout_constraintStart_toEndOf="@id/vLineCard"
@@ -82,7 +82,7 @@
             android:fontFamily="@font/outfit_regular"
             android:gravity="center"
             android:text="Address"
-            android:textColor="@color/white"
+            android:textColor="#4DFFFFFF"
             android:textSize="14sp"
             app:layout_constraintBottom_toBottomOf="@id/tvAddress"
             app:layout_constraintEnd_toEndOf="parent"
@@ -184,7 +184,7 @@
                 android:background="@drawable/btn_bg"
                 android:drawableStart="@drawable/coupon_ic"
                 android:drawableEnd="@drawable/arrow_forward"
-                android:drawablePadding="10dp"
+                android:drawablePadding="14dp"
                 android:fontFamily="@font/outfit_regular"
                 android:gravity="center_vertical"
                 android:paddingHorizontal="20dp"
@@ -222,7 +222,7 @@
                 app:layout_constraintTop_toBottomOf="@id/cbUseLoyaltyPoint">
 
                 <!-- Total MRP -->
-                <TextView
+                <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/labelTotalMRP"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"

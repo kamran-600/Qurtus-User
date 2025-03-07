@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".ui.m5.AddCardActivity">
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/ivBack"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="50dp"
+        android:padding="5dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/back_ic"
+        app:tint="@color/black" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvHeaderName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/roboto_bold"
+        android:text="Add Card"
+        android:textColor="#323135"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="@id/ivBack"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/ivBack" />
+
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvEnterCardDetailsTxt"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="29dp"
+        android:fontFamily="@font/outfit_semi_bold"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:text="Enter Card Details"
+        android:textColor="#323135"
+        android:textSize="16sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/ivBack" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/labelCardHolderName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="29dp"
+        android:fontFamily="@font/outfit_semi_bold"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:text="Card Holder Name"
+        android:textColor="#323135"
+        android:textSize="16sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvEnterCardDetailsTxt"
+
+        />
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/etCardHolderName"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="7dp"
+        android:autofillHints="creditCardNumber"
+        android:background="@drawable/grey_light_bg"
+        android:fontFamily="@font/outfit_regular"
+        android:gravity="start|center"
+        android:hint="Enter card holder name"
+        android:inputType="textPersonName"
+        android:paddingHorizontal="15dp"
+        android:textColor="@color/heading_color"
+        android:textSize="@dimen/_11ssp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/labelCardHolderName" />
+
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/labelCardNumber"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/outfit_semi_bold"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:text="Card Number"
+        android:textColor="#323135"
+        android:textSize="16sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/etCardHolderName" />
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/etCardNumber"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="7dp"
+        android:autofillHints="creditCardNumber"
+        android:background="@drawable/grey_light_bg"
+        android:fontFamily="@font/outfit_regular"
+        android:gravity="start|center"
+        android:hint="Enter card number"
+        android:inputType="number"
+        android:paddingHorizontal="15dp"
+        android:textColor="@color/heading_color"
+        android:textSize="@dimen/_11ssp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/labelCardNumber" />
+
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/labelExpiryDate"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/outfit_semi_bold"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:text="Expiry Date"
+        android:textColor="#323135"
+        android:textSize="16sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/etCardNumber" />
+
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/etExpiryDate"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="7dp"
+        android:layout_marginEnd="5dp"
+        android:background="@drawable/grey_light_bg"
+        android:fontFamily="@font/outfit_regular"
+        android:gravity="start|center"
+        android:hint="MM/YY"
+        android:inputType="text"
+        android:paddingHorizontal="20dp"
+        android:textColor="@color/heading_color"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toStartOf="@id/etCvv"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/labelExpiryDate" />
+
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/labelSecurityCode"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="20dp"
+        android:fontFamily="@font/outfit_semi_bold"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:text="Security Code"
+        android:textColor="#323135"
+        android:textSize="16sp"
+        app:layout_constraintStart_toStartOf="@id/etCvv"
+        app:layout_constraintTop_toBottomOf="@id/etCardNumber" />
+
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/etCvv"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_marginStart="5dp"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/grey_light_bg"
+        android:fontFamily="@font/outfit_regular"
+        android:gravity="start|center"
+        android:hint="CVV"
+        android:inputType="text"
+        android:paddingHorizontal="20dp"
+        android:textColor="@color/heading_color"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/etExpiryDate"
+        app:layout_constraintTop_toTopOf="@id/etExpiryDate" />
+
+    <androidx.appcompat.widget.AppCompatCheckBox
+        android:id="@+id/cbSaveCardForFuture"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="16dp"
+        android:background="@null"
+        android:button="@null"
+        android:drawableStart="@drawable/check_box_selector"
+        android:drawablePadding="10dp"
+        android:fontFamily="@font/outfit_regular"
+        android:text="Save card for future"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/etCvv" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnSave"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="40dp"
+        android:background="@drawable/btn_bg"
+        android:backgroundTint="@color/project_color"
+        android:fontFamily="@font/outfit_medium"
+        android:includeFontPadding="false"
+        android:paddingVertical="16dp"
+        android:text="Save"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_15ssp"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -19,7 +19,7 @@ class AddToCardItemAdapter : RecyclerView.Adapter<AddToCardItemAdapter.ViewHolde
     }
 
     override fun getItemCount(): Int {
-        return 9
+        return 4
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
@@ -37,6 +37,7 @@ class AddToCardItemAdapter : RecyclerView.Adapter<AddToCardItemAdapter.ViewHolde
             }
             tvMinus.setOnClickListener {
                 if (count == 0) {
+                    //item remove from cart
                     return@setOnClickListener
                 }
                 count--

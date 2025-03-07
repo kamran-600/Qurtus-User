@@ -416,7 +416,7 @@ val spaceInputFilter = InputFilter { source, _, _, _, _, _ ->
     }
 
     // Reject invalid input
-    ""
+    " "
 }
 
 val emailInputFilter = InputFilter { source, _, _, dest, _, _ ->
