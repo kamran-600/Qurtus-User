@@ -98,10 +98,20 @@ class HomeFragment : Fragment() {
 
     private fun initControl() {
         binding.tvSeeMore2.setOnClickListener {
-            startActivity(Intent(requireContext(), ProductActivity::class.java).putExtra("comeFrom","recommanded"))
+            startActivity(
+                Intent(requireContext(), ProductActivity::class.java).putExtra(
+                    "comeFrom",
+                    "recommanded"
+                )
+            )
         }
         binding.tvSeeMore3.setOnClickListener {
-            startActivity(Intent(requireContext(), ProductActivity::class.java).putExtra("comeFrom","allproduct"))
+            startActivity(
+                Intent(requireContext(), ProductActivity::class.java).putExtra(
+                    "comeFrom",
+                    "allproduct"
+                )
+            )
         }
         binding.tvSearchBar.setOnClickListener { moveActivity(SearchActivity()) }
 

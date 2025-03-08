@@ -2,21 +2,18 @@ package com.qurtas.b2b.ui.m5
 
 import android.os.Bundle
 import android.view.View
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.isVisible
+import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.qurtas.b2b.R
-import com.qurtas.b2b.adapter.AddToCardItemAdapter
-import com.qurtas.b2b.adapter.ProductItemsYouMissedAdapter
 import com.qurtas.b2b.databinding.ActivityPaymentMethodBinding
-import com.qurtas.b2b.databinding.AddToCardDialogBinding
 import com.qurtas.b2b.databinding.BankDetailDialogBinding
+import com.qurtas.b2b.utils.enableTranslateActivityAnimation
 import com.qurtas.b2b.utils.moveActivity
 import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.statusBarTransparent
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 class PaymentMethodActivity : AppCompatActivity() {
     private lateinit var binding: ActivityPaymentMethodBinding
@@ -25,6 +22,7 @@ class PaymentMethodActivity : AppCompatActivity() {
         binding = ActivityPaymentMethodBinding.inflate(layoutInflater)
         setContentView(binding.root)
         statusBarTransparent()
+        enableTranslateActivityAnimation()
 
         initView()
         initControl()
@@ -41,7 +39,7 @@ class PaymentMethodActivity : AppCompatActivity() {
         handlePaymentMethodClick()
         binding.btnProceed.setOnClickListener {
             if (isAnyPaymentMethodSelected()) {
-                showToast("Order Placed Successfully")
+                moveActivity(OrderPlacedSuccessfulActivity())
             } else {
                 showToast("Please select payment method")
             }
@@ -54,9 +52,6 @@ class PaymentMethodActivity : AppCompatActivity() {
         binding.apply {
             clTransferToBank.setOnClickListener {
                 paymentInstructionDialog()
-                tvUploadPaymentReceipt.visibility = View.VISIBLE
-                tvUploadPaymentReceiptsTxt.visibility = View.VISIBLE
-
                 it.isSelected = true
                 clCreditDebitCard.isSelected = false
                 clWallet.isSelected = false
@@ -99,9 +94,18 @@ class PaymentMethodActivity : AppCompatActivity() {
         val dialog = MaterialAlertDialogBuilder(this).create()
         dialog.setView(dialogBinding.root)
         dialog.setCancelable(false)
+        dialog.getWindow()!!.getAttributes().windowAnimations = R.style.DialogAnimation
         dialog.show()
+
         dialogBinding.ivClose.setOnClickListener {
             dialog.dismiss()
+        }
+        dialog.setOnDismissListener {
+            lifecycleScope.launch {
+                delay(200)
+                binding.tvUploadPaymentReceipt.visibility = View.VISIBLE
+                binding.tvUploadPaymentReceiptsTxt.visibility = View.VISIBLE
+            }
         }
     }
 

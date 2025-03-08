@@ -33,7 +33,6 @@ class RegisterUserViewModel @Inject constructor(private val authRepository: Auth
         _uploadDocumentsResponse
 
 
-
     fun uploadFileToDb(filePaths: String) {
         val fileParts = FileUtils.createFileParts(filePaths)
         viewModelScope.launch(Dispatchers.IO) {
@@ -42,7 +41,7 @@ class RegisterUserViewModel @Inject constructor(private val authRepository: Auth
         }
     }
 
-    fun uploadFileApi(filePart : MultipartBody.Part) {
+    fun uploadFileApi(filePart: MultipartBody.Part) {
 
         viewModelScope.launch(Dispatchers.IO) {
             val response = authRepository.uploadBusinessDocumentsToDB(filePart)

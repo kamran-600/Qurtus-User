@@ -1,19 +1,18 @@
 package com.qurtas.b2b.adapter
 
-import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.qurtas.b2b.databinding.ListItemHomeBinding
+import com.qurtas.b2b.databinding.PromocodeItemBinding
 
-class ProductItemsYouMissedAdapter :
-    RecyclerView.Adapter<ProductItemsYouMissedAdapter.ViewHolder>() {
+class PromoCodeAdapter : RecyclerView.Adapter<PromoCodeAdapter.ViewHolder>() {
 
-    inner class ViewHolder(val binding: ListItemHomeBinding) : RecyclerView.ViewHolder(binding.root)
+    inner class ViewHolder(val binding: PromocodeItemBinding) :
+        RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         return ViewHolder(
-            ListItemHomeBinding.inflate(
-                LayoutInflater.from(parent.context),
+            PromocodeItemBinding.inflate(
+                android.view.LayoutInflater.from(parent.context),
                 parent,
                 false
             )
@@ -21,11 +20,10 @@ class ProductItemsYouMissedAdapter :
     }
 
     override fun getItemCount(): Int {
-        return 5
+        return 8
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 
     }
-
 }

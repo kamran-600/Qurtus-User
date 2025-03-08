@@ -3,11 +3,10 @@
     android:height="32dp"
     android:viewportWidth="32"
     android:viewportHeight="32">
-  <group>
-    <clip-path
-        android:pathData="M0,0h32v32h-32z"/>
-    <path
-        android:pathData="M-4.923,-9.846h44.308v50.461h-44.308z"
-        android:fillColor="#0873D5"/>
-  </group>
+    <group>
+        <clip-path android:pathData="M0,0h32v32h-32z" />
+        <path
+            android:pathData="M-4.923,-9.846h44.308v50.461h-44.308z"
+            android:fillColor="#0873D5" />
+    </group>
 </vector>

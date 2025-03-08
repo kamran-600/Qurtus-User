@@ -538,8 +538,6 @@ class RegisterUserFragment : Fragment() {
     }
 
 
-
-
     private fun facebookSignIn() {
         LoginManager.getInstance()
             .logInWithReadPermissions(this, listOf("email", "public_profile", "user_friends"))

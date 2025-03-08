@@ -18,7 +18,6 @@ class CategoryListAdapter(
 ) : RecyclerView.Adapter<CategoryListAdapter.ViewHolder>() {
 
 
-
     inner class ViewHolder(val binding: FilterCategoryItemBinding) :
         RecyclerView.ViewHolder(binding.root)
 

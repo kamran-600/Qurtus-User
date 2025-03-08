@@ -18,7 +18,7 @@ class ImageCompressor(private val context: Context) {
     suspend fun compressImage(
         contentUri: Uri,
         compressionThreshold: Long
-    ) : ByteArray? {
+    ): ByteArray? {
 
         return withContext(Dispatchers.IO) {
             val mimeType = context.contentResolver.getType(contentUri)

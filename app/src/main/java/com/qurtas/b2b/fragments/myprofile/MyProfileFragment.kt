@@ -99,7 +99,7 @@ class MyProfileFragment : Fragment() {
                 }
 
                 getString(R.string.logout) -> {
-                    sharedPreference.isLongedIn = "0"
+                    sharedPreference.isLoggedIn = "0"
                     sharedPreference.accessToken = ""
                     sharedPreference.removePreferences()
                     val intent = Intent(requireContext(), LoginActivity::class.java)

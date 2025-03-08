@@ -124,7 +124,6 @@ class HomeViewModel @Inject constructor(private val authRepository: AuthReposito
     }
 
 
-
     private val _productHistorySingleClear: MutableLiveData<ApiResult<ProductHistorySingleClearResponse>> =
         MutableLiveData()
     val productHistorySingleClearResponse: LiveData<ApiResult<ProductHistorySingleClearResponse>> =
@@ -155,7 +154,6 @@ class HomeViewModel @Inject constructor(private val authRepository: AuthReposito
             _productHistoryClearAll.value = response
         }
     }
-
 
 
 }

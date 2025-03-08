@@ -45,8 +45,9 @@ class ProductAdapter(
             tvSold.text = "Sold " + item.qtysold
             tvPrice.text = item.selling_price + " د.ع"
             tvPriceStrikethrough.text = item.mrp
-            tvItemCount.text = (item.qty ?: "0") + " " + root.context.getString(R.string.units_left_hurry)
-            tvItemDiscount.text = "${(item.discount?: "0")} % OFF"
+            tvItemCount.text =
+                (item.qty ?: "0") + " " + root.context.getString(R.string.units_left_hurry)
+            tvItemDiscount.text = "${(item.discount ?: "0")} % OFF"
 
 
             if (item.wishListStatus == 1) ivAddFavorite.setImageResource(R.drawable.heart_fill) else ivAddFavorite.setImageResource(

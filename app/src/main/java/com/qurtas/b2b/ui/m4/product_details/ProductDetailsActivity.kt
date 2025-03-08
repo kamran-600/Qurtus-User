@@ -12,6 +12,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.qurtas.b2b.R
 import com.qurtas.b2b.adapter.ProductDescriptionAdapter
 import com.qurtas.b2b.adapter.ProductDetailRatingAdapter
 import com.qurtas.b2b.adapter.ProductItemDetailsAdapter
@@ -20,10 +21,11 @@ import com.qurtas.b2b.databinding.ActivityProductDetailsBinding
 import com.qurtas.b2b.databinding.AddToCardDialogBinding
 import com.qurtas.b2b.dataclass.AddOrRemoveWishlistRequest
 import com.qurtas.b2b.dataclass.ProductDetailsRequest
+import com.qurtas.b2b.dataclass.ProductDetailsResponse
 import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
 import com.qurtas.b2b.fragments.home.HomeViewModel
-import com.qurtas.b2b.ui.m4.WishlistActivity
 import com.qurtas.b2b.ui.m4.ProductImagesActivity
+import com.qurtas.b2b.ui.m4.WishlistActivity
 import com.qurtas.b2b.ui.m5.AddToCartActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
@@ -41,6 +43,7 @@ class ProductDetailsActivity : AppCompatActivity() {
     private val viewModel by viewModels<CategorySubCategoryViewModel>()
     private val homeViewModel by viewModels<HomeViewModel>()
     private lateinit var imageList: ArrayList<String>
+    private lateinit var similarProductList: List<ProductDetailsResponse.Data.Similarproduct>
 
     private lateinit var notifyDataAdapter: () -> Unit
     private lateinit var productRemainingItem: String
@@ -122,8 +125,10 @@ class ProductDetailsActivity : AppCompatActivity() {
                         ProductItemDetailsAdapter(it.data.data.singleProductDetails.productdetails)
 
 
+                    similarProductList = it.data.data.similarproducts
+                    binding.tvSimilarProducts.isVisible = similarProductList.isNotEmpty()
                     //similar product list
-                    val adapter = SimilarProductAdapter(it.data.data.similarproducts,
+                    val adapter = SimilarProductAdapter(similarProductList,
                         onAddFavoriteClick = { productId, notifyAdapter ->
                             notifyDataAdapter = notifyAdapter
 
@@ -160,7 +165,6 @@ class ProductDetailsActivity : AppCompatActivity() {
                         quantityAvailability(it.data.data.singleProductDetails.qty)
                         tvPercentageOffer.text =
                             (it.data.data.singleProductDetails.discount ?: "0") + "% Off"
-
 
 //                      product description list
                         rvDescription.adapter =
@@ -217,11 +221,13 @@ class ProductDetailsActivity : AppCompatActivity() {
         val dialog = MaterialAlertDialogBuilder(this).create()
         dialog.setView(dialogBinding.root)
         dialog.setCancelable(false)
+        dialog.getWindow()!!.getAttributes().windowAnimations = R.style.DialogAnimation
         dialog.show()
 
         if (key == "buyNow") {
             dialogBinding.continueBtn.text = "Buy Now"
         }
+        dialogBinding.BuyIndividualUnitBtn.isSelected = true
         dialogBinding.BuyCartonBtn.text = "Buy Carton (${productRemainingItem ?: 0} pieces)"
 
         dialogBinding.ivClose.setOnClickListener {
@@ -235,10 +241,17 @@ class ProductDetailsActivity : AppCompatActivity() {
             dialogBinding.BuyIndividualUnitBtn.isSelected = true
             dialogBinding.BuyCartonBtn.isSelected = false
         }
+
         dialogBinding.continueBtn.setOnClickListener {
             if (dialogBinding.BuyIndividualUnitBtn.isSelected || dialogBinding.BuyCartonBtn.isSelected) {
                 dialog.dismiss()
-                moveActivity(AddToCartActivity())
+                startActivity(
+                    Intent(
+                        this, AddToCartActivity::class.java
+                    ).putParcelableArrayListExtra(
+                        "similarProductList", ArrayList(similarProductList)
+                    )
+                )
             } else {
                 showToast("Choose your Cartoons")
             }
@@ -249,7 +262,7 @@ class ProductDetailsActivity : AppCompatActivity() {
 
     private fun quantityAvailability(qty: String?) {
         binding.apply {
-            if (qty ?: 0 != 0) {
+            if ((qty ?: 0) != 0) {
                 val last = "Last ${qty} pieces left, "
                 val allLastTxt = SpannableStringBuilder(last).bold { append("Hurry Up !") }
                 tvRemainingProduct.text = allLastTxt

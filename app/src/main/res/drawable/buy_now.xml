@@ -1,5 +1,16 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:autoMirrored="true" android:height="18dp" android:viewportHeight="18" android:viewportWidth="23" android:width="23dp">
-      
-    <path android:fillColor="#00000000" android:pathData="M4.093,3.963H21.871L19.648,13.593H6.315M19.648,16.556H7.056L3.352,1H1.13" android:strokeColor="#FF6600" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeWidth="1.5"/>
-    
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:autoMirrored="true"
+    android:height="18dp"
+    android:viewportHeight="18"
+    android:viewportWidth="23"
+    android:width="23dp">
+
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M4.093,3.963H21.871L19.648,13.593H6.315M19.648,16.556H7.056L3.352,1H1.13"
+        android:strokeColor="#FF6600"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.5" />
+
 </vector>

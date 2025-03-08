@@ -1,28 +1,14 @@
 package com.qurtas.b2b.activity
 
 import android.os.Bundle
-import android.util.Log
-import android.view.View
-import android.window.OnBackInvokedDispatcher
 import androidx.activity.OnBackPressedCallback
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.fragment.app.Fragment
-import androidx.fragment.app.FragmentManager
-import androidx.fragment.app.FragmentTransaction
-import androidx.navigation.NavController
-import androidx.navigation.NavDestination
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.qurtas.b2b.R
 import com.qurtas.b2b.databinding.ActivityMainBinding
-import com.qurtas.b2b.fragments.category.CategoryFragment
-import com.qurtas.b2b.fragments.home.HomeFragment
-import com.qurtas.b2b.fragments.myorder.MyOrderFragment
-import com.qurtas.b2b.fragments.myprofile.MyProfileFragment
 import com.qurtas.b2b.utils.SharedPreference
-import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.statusBarTransparent
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -40,7 +26,7 @@ class MainActivity : AppCompatActivity() {
         sharedPreference = SharedPreference.get(this)
         statusBarTransparent()
 
-        sharedPreference.isLongedIn = "1"
+        sharedPreference.isLoggedIn = "1"
 
         onBackPress()
 

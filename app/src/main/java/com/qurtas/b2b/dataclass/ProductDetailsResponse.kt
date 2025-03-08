@@ -1,5 +1,9 @@
 package com.qurtas.b2b.dataclass
 
+import java.io.Serializable
+import android.os.Parcelable
+import kotlinx.parcelize.Parcelize
+
 data class ProductDetailsResponse(
     val `data`: Data,
     val message: String,
@@ -9,6 +13,8 @@ data class ProductDetailsResponse(
         val similarproducts: List<Similarproduct>,
         val singleProductDetails: SingleProductDetails
     ) {
+
+        @Parcelize
         data class Similarproduct(
             val about: String?,
             val brand_id: Int,
@@ -37,7 +43,7 @@ data class ProductDetailsResponse(
             val subcategory_id: Int,
             val updated_at: String,
             var wishListStatus: Int
-        )
+        ):Parcelable
 
         data class SingleProductDetails(
             val about: String?,

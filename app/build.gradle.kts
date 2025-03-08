@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.jetbrains.kotlin.android)
 //    id("kotlin-kapt")
+    id("kotlin-parcelize")
     kotlin("kapt")
     alias(libs.plugins.dagger.hilt)
 }
@@ -104,7 +105,6 @@ dependencies {
 
     //fb auth
     implementation("com.facebook.android:facebook-android-sdk:16.0.0")
-
 
 
 }

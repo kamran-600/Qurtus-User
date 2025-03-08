@@ -31,8 +31,6 @@ class FeaturedCategoriesAdapter(
         val itemPosition = catrgorylist[position]
         holder.binding.apply {
 
-            
-
 
             if (SharedPreference.get(root.context).selectedLanguage == "ar") {
                 tvItemName.text = itemPosition.name_ar

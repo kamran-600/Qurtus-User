@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.qurtas.b2b.R
+import com.qurtas.b2b.adapter.PromoCodeAdapter
 import com.qurtas.b2b.databinding.ActivityPromoCodeBinding
 import com.qurtas.b2b.utils.statusBarTransparentBlack
 
@@ -23,7 +24,11 @@ class PromoCodeActivity : AppCompatActivity() {
 
     }
 
-    private fun initView() {}
+    private fun initView() {
+        binding.rvPromocode.adapter = PromoCodeAdapter()
+
+    }
+
     private fun initControl() {}
     private fun observer() {}
 

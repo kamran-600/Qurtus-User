@@ -42,9 +42,7 @@ import java.util.Locale
 @SuppressLint("MissingPermission")
 fun Context.getLatLong(callback: (Double?, Double?) -> Unit) {
     val fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
-
     val locationRequest = LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 1000).build()
-
     val locationCallback = object : LocationCallback() {
         override fun onLocationResult(locationResult: LocationResult) {
             val location: Location? = locationResult.lastLocation
@@ -61,6 +59,8 @@ fun Context.getLatLong(callback: (Double?, Double?) -> Unit) {
         locationRequest, locationCallback, Looper.getMainLooper()
     )
 }
+
+
 
 
 fun Fragment.showToast(message: String) {
@@ -87,14 +87,18 @@ fun AppCompatActivity.moveActivity(activity: AppCompatActivity) {
 }
 
 
-fun AppCompatActivity.enableTranslateActivityAnimation(){
+fun AppCompatActivity.enableTranslateActivityAnimation() {
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-        overrideActivityTransition(Activity.OVERRIDE_TRANSITION_OPEN,
+        overrideActivityTransition(
+            Activity.OVERRIDE_TRANSITION_OPEN,
             R.anim.activity_slide_in, // Activity A
-            R.anim.activity_slide_out )  // Activity B
-    }else overridePendingTransition(R.anim.activity_slide_in,
-        R.anim.activity_slide_out)
+            R.anim.activity_slide_out
+        )  // Activity B
+    } else overridePendingTransition(
+        R.anim.activity_slide_in,
+        R.anim.activity_slide_out
+    )
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
         overrideActivityTransition(
@@ -102,19 +106,20 @@ fun AppCompatActivity.enableTranslateActivityAnimation(){
             R.anim.activity_slide_in_reverse,  // Activity A
             R.anim.activity_slide_out_reverse  // Activity B
         )
-    }else{
+    } else {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 finish()
-                overridePendingTransition(R.anim.activity_slide_in_reverse, R.anim.activity_slide_out_reverse)
+                overridePendingTransition(
+                    R.anim.activity_slide_in_reverse,
+                    R.anim.activity_slide_out_reverse
+                )
             }
 
         })
     }
 
 }
-
-
 
 
 fun AppCompatActivity.drawerAnimation() {

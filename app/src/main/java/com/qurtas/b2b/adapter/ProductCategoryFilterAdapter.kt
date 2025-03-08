@@ -8,7 +8,8 @@ import com.qurtas.b2b.ui.m4.FilterActivity
 
 
 class ProductCategoryFilterAdapter(
-    private val list: List<FilterActivity.FilterDataModel>, private val onClickItem: (String) -> Unit
+    private val list: List<FilterActivity.FilterDataModel>,
+    private val onClickItem: (String) -> Unit
 ) : RecyclerView.Adapter<ProductCategoryFilterAdapter.ViewHolder>() {
 
     private var selectedPosition = 0

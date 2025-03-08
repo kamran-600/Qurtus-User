@@ -52,11 +52,11 @@ class SharedPreference(context: Context) {
     }
     //--------------------------------Define Your Global Variable Here:: DeveloperDaya--------------------------------//
 
-    var isLongedIn: String
-        get() = preference["isLongedIn", "0"]!!
-        set(value) = preference.set("isLongedIn", value)
+    var isLoggedIn: String
+        get() = preference["isLoggedIn", "0"]!!
+        set(value) = preference.set("isLoggedIn", value)
 
-    var     amount: String?
+    var amount: String?
         get() = preference["amount", ""] ?: ""
         set(value) = preference.set("amount", value)
 
@@ -65,8 +65,8 @@ class SharedPreference(context: Context) {
         get() = preference["profileStatus"]
         set(value) = preference.set("profileStatus", value)
 
-    var selectedLanguage: String?
-        get() = preference["selectedLanguage", "en"]
+    var selectedLanguage: String
+        get() = preference["selectedLanguage", ""] ?: ""
         set(value) = preference.set("selectedLanguage", value)
 
 

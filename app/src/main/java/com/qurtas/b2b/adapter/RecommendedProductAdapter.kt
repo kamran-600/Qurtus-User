@@ -50,8 +50,9 @@ class RecommendedProductAdapter(
             tvName.text = item.productName_en
             tvSold.text = "Sold ${item.qtysold}"
             tvPrice.text = "${item.selling_price}د.ع "
-            tvItemDiscount.text = "${(item.discount?:"0")} % OFF"
-            tvItemCount.text = (item.qty ?: "0") + " ${root.context.getString(R.string.units_left_hurry)}"
+            tvItemDiscount.text = "${(item.discount ?: "0")} % OFF"
+            tvItemCount.text =
+                (item.qty ?: "0") + " ${root.context.getString(R.string.units_left_hurry)}"
             tvPriceStrikethrough.text = "${item.mrp} د.ع "
 
             root.setOnClickListener {

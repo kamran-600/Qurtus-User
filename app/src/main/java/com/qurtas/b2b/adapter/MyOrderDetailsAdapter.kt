@@ -4,30 +4,25 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.qurtas.b2b.databinding.FragmentMyOrderBinding
-import com.qurtas.b2b.dataclass.MyOrderDetailsDataClass
+import com.qurtas.b2b.databinding.ListItemsMyOrdersBinding
 
 class MyOrderDetailsAdapter(
-    private val context: Context, private val list: List<MyOrderDetailsDataClass>
 ) : RecyclerView.Adapter<MyOrderDetailsAdapter.MyOrderDetailsViewHolder>() {
 
-    inner class MyOrderDetailsViewHolder(val binding: FragmentMyOrderBinding) :
+    inner class MyOrderDetailsViewHolder(val binding: ListItemsMyOrdersBinding) :
         RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyOrderDetailsViewHolder {
         return MyOrderDetailsViewHolder(
-            FragmentMyOrderBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+            ListItemsMyOrdersBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         )
     }
 
     override fun getItemCount(): Int {
-        return list.size
+        return 9
     }
 
     override fun onBindViewHolder(holder: MyOrderDetailsViewHolder, position: Int) {
-        val item = list[position]
-        holder.binding.apply {
 
-        }
     }
 }

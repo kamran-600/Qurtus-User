@@ -6,13 +6,16 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.qurtas.b2b.databinding.MultipleImagesItemBinding
 
-class ProductMultipleImageAdapter(private val imageList: ArrayList<String>, val onItemClick: (Int) -> Unit) :
+class ProductMultipleImageAdapter(
+    private val imageList: ArrayList<String>,
+    val onItemClick: (Int) -> Unit
+) :
     RecyclerView.Adapter<ProductMultipleImageAdapter.ViewHolder>() {
 
 
-    companion object{
-            var selectedPosition = 0
-        }
+    companion object {
+        var selectedPosition = 0
+    }
 
     inner class ViewHolder(val binding: MultipleImagesItemBinding) :
         RecyclerView.ViewHolder(binding.root)

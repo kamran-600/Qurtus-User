@@ -96,6 +96,7 @@ class LoginFragment : Fragment() {
                 true
             )
             btnContinue.setOnClickListener {
+                log("clicked me")
                 if (isValidate()) {
                     countryCode = ccp.selectedCountryCodeWithPlus
                     mobileNumber = etEnterMobileNumber.text.toString()
@@ -109,13 +110,11 @@ class LoginFragment : Fragment() {
                                 latitude = lat,
                                 longitude = long
                             )
-
+                            //this location function is not work in android 11
                             // Call API only after location is retrieved
                             loginViewModel.login(loginRequest)
                         } else {
-                            // Handle location failure case
-                            Toast.makeText(context, "Failed to get location", Toast.LENGTH_SHORT)
-                                .show()
+                            showToast("Failed to get location")
                         }
                     }
                 }

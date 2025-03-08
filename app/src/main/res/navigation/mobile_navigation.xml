@@ -9,7 +9,7 @@
         android:id="@+id/home"
         android:name="com.qurtas.b2b.fragments.home.HomeFragment"
         android:label="@string/title_home"
-        tools:layout="@layout/fragment_home"/>
+        tools:layout="@layout/fragment_home" />
 
     <fragment
         android:id="@+id/category"

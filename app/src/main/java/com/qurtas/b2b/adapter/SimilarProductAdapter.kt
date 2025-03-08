@@ -65,7 +65,7 @@ class SimilarProductAdapter(
                     Log.d("TAG", "called in adapter")
                     if (item.wishListStatus == 0) {
                         item.wishListStatus = 1
-                    }else item.wishListStatus = 0
+                    } else item.wishListStatus = 0
                     notifyDataSetChanged()
                 }
             }

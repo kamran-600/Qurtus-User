@@ -2,20 +2,16 @@ package com.qurtas.b2b.ui.m5
 
 import android.os.Bundle
 import android.text.InputFilter.LengthFilter
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import com.qurtas.b2b.R
-import com.qurtas.b2b.adapter.AddToCardItemAdapter
-import com.qurtas.b2b.adapter.ProductItemsYouMissedAdapter
 import com.qurtas.b2b.databinding.ActivityNewAddressBinding
 import com.qurtas.b2b.utils.emailInputFilter
+import com.qurtas.b2b.utils.enableTranslateActivityAnimation
 import com.qurtas.b2b.utils.isValidEmail
 import com.qurtas.b2b.utils.nameInputFilter
 import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.spaceInputFilter
-import com.qurtas.b2b.utils.statusBarTransparent
+import com.qurtas.b2b.utils.statusBarTransparentBlack
 
 class NewAddressActivity : AppCompatActivity() {
     private lateinit var binding: ActivityNewAddressBinding
@@ -26,7 +22,8 @@ class NewAddressActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityNewAddressBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        statusBarTransparent()
+        statusBarTransparentBlack()
+        enableTranslateActivityAnimation()
 
         initView()
         initControl()

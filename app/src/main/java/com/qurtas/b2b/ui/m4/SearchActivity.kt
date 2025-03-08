@@ -285,7 +285,12 @@ class SearchActivity : AppCompatActivity() {
                                 )
                             },
                             onClickItem = { productId ->
-                                startActivity(Intent(this, ProductDetailsActivity::class.java).putExtra("productId", productId))
+                                startActivity(
+                                    Intent(
+                                        this,
+                                        ProductDetailsActivity::class.java
+                                    ).putExtra("productId", productId)
+                                )
                             })
 
 
@@ -322,8 +327,13 @@ class SearchActivity : AppCompatActivity() {
                                 "Bearer " + SharedPreference.get(this).accessToken.toString(),
                                 request = AddOrRemoveWishlistRequest(product_id = productId),
                             )
-                        }, onClickItem = {productId->
-                            startActivity(Intent(this, ProductDetailsActivity::class.java).putExtra("productId", productId))
+                        }, onClickItem = { productId ->
+                            startActivity(
+                                Intent(this, ProductDetailsActivity::class.java).putExtra(
+                                    "productId",
+                                    productId
+                                )
+                            )
                         })
                 }
 

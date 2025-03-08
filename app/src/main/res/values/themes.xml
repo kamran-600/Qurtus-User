@@ -2,9 +2,16 @@
     <!-- Base application theme. -->
     <style name="Base.Theme.QURTASB2B" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your light theme here. -->
-         <item name="colorPrimary">@color/project_color</item>
-         <item name="colorAccent">@color/project_color</item>
+        <item name="colorPrimary">@color/project_color</item>
+        <item name="android:windowSplashScreenBackground">@color/project_color</item>
+        <item name="colorAccent">@color/project_color</item>
     </style>
+
+    <style name="DialogAnimation" parent="android:Animation.Dialog">
+        <item name="android:windowEnterAnimation">@anim/dialog_slide_in</item>
+        <item name="android:windowExitAnimation">@anim/dialog_slide_out</item>
+    </style>
+
 
     <style name="Theme.QURTASB2B" parent="Base.Theme.QURTASB2B" />
 </resources>

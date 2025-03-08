@@ -15,7 +15,7 @@ class ViewPageAdapter(
     val bannerList: List<BannerResponse.Data>,
     val onItemClick: (categoryId: Int) -> Unit,
 
-) :
+    ) :
     RecyclerView.Adapter<ViewPageAdapter.ViewHolder>() {
     inner class ViewHolder(val binding: HomePageViewPagerItemBinding) :
         RecyclerView.ViewHolder(binding.root)

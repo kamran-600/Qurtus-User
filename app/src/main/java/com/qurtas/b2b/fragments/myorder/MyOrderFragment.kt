@@ -15,7 +15,6 @@ class MyOrderFragment : Fragment() {
 
     private var _binding: FragmentMyOrderBinding? = null
     private val binding get() = _binding!!
-    private lateinit var myOrderDetailsAdapter: MyOrderDetailsAdapter
     private val viewModel: MyOrderViewModel by viewModels()
 
     override fun onCreateView(
@@ -27,10 +26,26 @@ class MyOrderFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding.apply {
 
+        initView()
+        initControl()
+        observer()
+
+    }
+
+    private fun initView() {
+
+        binding.rvMyOrders.adapter = MyOrderDetailsAdapter()
+    }
+
+    private fun initControl() {
+        binding.ivNotification.setOnClickListener {
+            binding.clFilter.isSelected = !binding.clFilter.isSelected
         }
     }
+
+    private fun observer() {}
+
 
     override fun onDestroy() {
         super.onDestroy()

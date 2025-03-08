@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="115dp"
+    android:background="@drawable/promocode">
+
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvVoucher"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="8dp"
+        android:fontFamily="@font/roboto_bold"
+        android:gravity="start"
+        android:includeFontPadding="false"
+        android:text="Voucher"
+        android:textColor="#CC000000"
+        android:textSize="18sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvValidUntilDate"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/bg_item_gray_light_4"
+        android:fontFamily="@font/outfit_regular"
+        android:gravity="end"
+        android:includeFontPadding="false"
+        android:paddingHorizontal="7dp"
+        android:paddingVertical="2dp"
+        android:text="Valid Until 5.16.20"
+        android:textColor="#99000000"
+        android:textSize="11sp"
+        app:layout_constraintBottom_toBottomOf="@id/tvVoucher"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tvVoucher" />
+
+    <View
+        android:id="@+id/viewLine"
+        android:layout_width="match_parent"
+        android:layout_height=".6dp"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginTop="5dp"
+        android:background="@drawable/dot_bg_yellow"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvVoucher" />
+
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvFirstPurchase"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="25dp"
+        android:layout_marginTop="19dp"
+        android:drawableStart="@drawable/bag_ic"
+        android:drawablePadding="5dp"
+        android:fontFamily="@font/roboto_bold"
+        android:gravity="start"
+        android:includeFontPadding="false"
+        android:text="First Purchase"
+        android:textColor="#202020"
+        android:textSize="14sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/viewLine" />
+
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvOfferOnCoupon"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="25dp"
+        android:layout_marginTop="2dp"
+        android:fontFamily="@font/outfit_medium"
+        android:gravity="start"
+        android:includeFontPadding="false"
+        android:text="5% off for your next order"
+        android:textColor="#B2000000"
+        android:textSize="14sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvFirstPurchase" />
+
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnApply"
+        android:layout_width="wrap_content"
+        android:layout_height="26dp"
+        android:layout_marginEnd="25dp"
+        android:background="@drawable/apply_btn_bg_6"
+        android:drawableTint="@color/project_color"
+        android:fontFamily="@font/outfit_regular"
+        android:gravity="center|center_vertical"
+        android:includeFontPadding="false"
+        android:text="Apply"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="@id/tvOfferOnCoupon"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tvOfferOnCoupon" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
