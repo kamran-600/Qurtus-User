@@ -30,6 +30,6 @@ data class ProductSearchResponse(
         val status: String,
         val subcategory_id: Int,
         val updated_at: Any?,
-        val wishListStatus: Int
+        var wishListStatus: Int
     )
 }

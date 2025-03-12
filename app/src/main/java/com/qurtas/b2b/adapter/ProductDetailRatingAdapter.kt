@@ -21,7 +21,7 @@ class ProductDetailRatingAdapter : RecyclerView.Adapter<ProductDetailRatingAdapt
     }
 
     override fun getItemCount(): Int {
-        return 5
+        return 2
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {

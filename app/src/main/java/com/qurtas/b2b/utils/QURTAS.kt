@@ -48,5 +48,20 @@ object QurtasConstants {
     const val productDetails = "api/user/product-details"
     const val brandList = "api/user/product/brand-list"
 
+    //M5
+    const val addToCart = "api/user/Add_to_cart"
+    const val cartDetailsShow = "api/user/Cart_details_show"
+    const val applyPromoCode = "api/user/Apply_promo_code"
+    const val cartIncrementDecrement = "api/user/cart_increment_decrement"
+    const val loyaltyPoint = "api/user/loyalty_point"
+    const val getAllAddress = "api/user/get_All_Address"
+    const val addNewAddress = "api/user/add_address"
+    const val showEditAddress = "api/user/show_edit_address"
+    const val deleteAddress = "api/user/delete_address"
+    const val userUpdateAddress = "api/user/user_update_address"
+    const val allPromoCodeShow = "api/user/All_promo_code_show"
+    const val placeOrder = "api/user/place_order"
+    const val completePayment = "api/user/complete_payment"
+
 
 }

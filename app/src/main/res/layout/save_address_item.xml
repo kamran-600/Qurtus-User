@@ -44,7 +44,7 @@
         android:text="Default"
         android:textColor="@color/black"
         android:textSize="10sp"
-        android:visibility="visible"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="@id/tvLocationType"
         app:layout_constraintStart_toEndOf="@id/tvLocationType"
         app:layout_constraintTop_toTopOf="@id/tvLocationType" />

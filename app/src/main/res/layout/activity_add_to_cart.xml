@@ -15,6 +15,7 @@
         android:background="@color/black"
         app:layout_constraintTop_toTopOf="parent">
 
+
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/ivBack"
             android:layout_width="wrap_content"
@@ -36,7 +37,7 @@
             android:paddingEnd="10dp"
             android:text="Cart"
             android:textColor="@color/project_color"
-            android:textSize="14sp"
+            android:textSize="17sp"
             app:layout_constraintBottom_toBottomOf="@id/ivBack"
             app:layout_constraintStart_toEndOf="@id/ivBack"
             app:layout_constraintTop_toTopOf="@id/ivBack" />
@@ -59,7 +60,7 @@
             android:gravity="center"
             android:text="Address"
             android:textColor="#4DFFFFFF"
-            android:textSize="14sp"
+            android:textSize="17sp"
             app:layout_constraintEnd_toStartOf="@id/vLineAddress"
             app:layout_constraintStart_toEndOf="@id/vLineCard"
             app:layout_constraintTop_toTopOf="@id/tvCart" />
@@ -83,7 +84,7 @@
             android:gravity="center"
             android:text="Address"
             android:textColor="#4DFFFFFF"
-            android:textSize="14sp"
+            android:textSize="17sp"
             app:layout_constraintBottom_toBottomOf="@id/tvAddress"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/vLineAddress"
@@ -102,7 +103,7 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:paddingBottom="180dp">
+            android:paddingBottom="140dp">
 
 
             <com.google.android.material.card.MaterialCardView
@@ -143,8 +144,9 @@
                         android:layout_marginTop="5dp"
                         android:layout_marginEnd="8dp"
                         android:fontFamily="@font/outfit_regular"
+                        android:hint="Add your addrress"
                         android:lineSpacingMultiplier="1.2"
-                        android:text="Peter Parker,House-10, Street - Times New, Amrapali Hills, Noida - 201010"
+                        android:text=""
                         android:textColor="#99000000"
                         android:textSize="14sp"
                         app:layout_constraintEnd_toStartOf="@id/ivEditAddress"
@@ -155,10 +157,11 @@
                         android:id="@+id/ivEditAddress"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
                         android:layout_marginEnd="10dp"
-                        app:layout_constraintBottom_toBottomOf="@+id/tvShippingAddress"
+                        app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toTopOf="@+id/tvShippingAddress"
+                        app:layout_constraintTop_toTopOf="parent"
                         app:srcCompat="@drawable/edit_pen" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -182,17 +185,25 @@
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="20dp"
                 android:background="@drawable/btn_bg"
-                android:drawableStart="@drawable/coupon_ic"
-                android:drawableEnd="@drawable/arrow_forward"
                 android:drawablePadding="14dp"
                 android:fontFamily="@font/outfit_regular"
                 android:gravity="center_vertical"
                 android:paddingHorizontal="20dp"
-                android:paddingVertical="11dp"
+                android:paddingVertical="18dp"
                 android:text="@string/apply_coupons"
                 android:textColor="#99000000"
-                android:textSize="14sp"
+                android:textSize="16sp"
                 app:layout_constraintTop_toBottomOf="@id/rvAddToCardItem" />
+
+            <ImageView
+                android:id="@+id/ivCloseCouponCode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="20dp"
+                android:src="@drawable/arrow_forward"
+                app:layout_constraintBottom_toBottomOf="@id/tvApplyCoupons"
+                app:layout_constraintEnd_toEndOf="@id/tvApplyCoupons"
+                app:layout_constraintTop_toTopOf="@id/tvApplyCoupons" />
 
             <CheckBox
                 android:id="@+id/cbUseLoyaltyPoint"
@@ -231,19 +242,19 @@
                     android:fontFamily="@font/outfit_regular"
                     android:text="Total MRP"
                     android:textColor="#99000000"
-                    android:textSize="14sp"
-                    app:layout_constraintEnd_toStartOf="@+id/valueTotalMRP"
+                    android:textSize="16sp"
+                    app:layout_constraintEnd_toStartOf="@+id/tvTotalMRP"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    android:id="@+id/valueTotalMRP"
+                    android:id="@+id/tvTotalMRP"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/outfit_regular"
-                    android:text="400 د.ع"
+                    android:text=" 0د.ع"
                     android:textColor="#99000000"
-                    android:textSize="14sp"
+                    android:textSize="15sp"
                     app:layout_constraintBottom_toBottomOf="@+id/labelTotalMRP"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/labelTotalMRP"
@@ -259,7 +270,7 @@
                     android:fontFamily="@font/outfit_regular"
                     android:text="Discount on MRP"
                     android:textColor="#99000000"
-                    android:textSize="14sp"
+                    android:textSize="16sp"
                     app:layout_constraintEnd_toStartOf="@+id/valueDiscountMRP"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/labelTotalMRP" />
@@ -269,9 +280,9 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/outfit_regular"
-                    android:text="400 د.ع"
+                    android:text=" 0د.ع"
                     android:textColor="#99000000"
-                    android:textSize="14sp"
+                    android:textSize="15sp"
                     app:layout_constraintBottom_toBottomOf="@+id/labelDiscountMRP"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/labelDiscountMRP"
@@ -285,9 +296,10 @@
                     android:layout_marginTop="10dp"
                     android:layout_marginEnd="10dp"
                     android:fontFamily="@font/outfit_regular"
-                    android:text="Coupon Discount (NEW2025)"
+                    android:text="Coupon Discount"
                     android:textColor="#99000000"
-                    android:textSize="14sp"
+                    android:textSize="16sp"
+                    android:visibility="gone"
                     app:layout_constraintEnd_toStartOf="@+id/valueCouponDiscount"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/labelDiscountMRP" />
@@ -297,9 +309,10 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/outfit_regular"
-                    android:text="400 د.ع"
+                    android:text="0 د.ع"
                     android:textColor="#99000000"
-                    android:textSize="14sp"
+                    android:textSize="15sp"
+                    android:visibility="gone"
                     app:layout_constraintBottom_toBottomOf="@+id/labelCouponDiscount"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/labelCouponDiscount"
@@ -315,20 +328,19 @@
                     android:fontFamily="@font/outfit_regular"
                     android:text="Shipping Charges"
                     android:textColor="#99000000"
-                    android:textSize="14sp"
+                    android:textSize="16sp"
                     app:layout_constraintEnd_toStartOf="@+id/valueShipping"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/labelCouponDiscount" />
 
                 <TextView
                     android:id="@+id/valueShipping"
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/outfit_regular"
-                    android:gravity="end"
-                    android:text="Free"
+                    android:text=" 0د.ع"
                     android:textColor="#08B80E"
-                    android:textSize="14sp"
+                    android:textSize="15sp"
                     app:layout_constraintBottom_toBottomOf="@id/labelShipping"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/labelShipping"
@@ -344,7 +356,7 @@
                     android:fontFamily="@font/outfit_regular"
                     android:text="Tax (If Any)"
                     android:textColor="#99000000"
-                    android:textSize="14sp"
+                    android:textSize="16sp"
                     app:layout_constraintEnd_toStartOf="@+id/valueTax"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/labelShipping" />
@@ -354,9 +366,9 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/outfit_regular"
-                    android:text="د.ع 00"
+                    android:text=" 0د.ع"
                     android:textColor="#99000000"
-                    android:textSize="14sp"
+                    android:textSize="15sp"
                     app:layout_constraintBottom_toBottomOf="@id/labelTax"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/labelTax"
@@ -395,7 +407,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/outfit_regular"
-                    android:text="د.ع 280"
+                    android:text=" 0د.ع"
                     android:textColor="#99000000"
                     android:textSize="18sp"
                     app:layout_constraintBottom_toBottomOf="@id/labelTotalAmount"
@@ -442,7 +454,6 @@
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="20dp"
         app:cardBackgroundColor="@color/white"
         app:cardCornerRadius="0dp"
         app:layout_constraintBottom_toBottomOf="parent">
@@ -450,19 +461,18 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/white"
-            android:paddingBottom="20dp">
+            android:background="@color/white">
 
             <TextView
                 android:id="@+id/tvSaveAmount"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="10dp"
                 android:fontFamily="@font/outfit_regular"
-                android:text="You will saveد.ع200 on this order."
+                android:text=""
                 android:textColor="#08B80E"
-                android:textSize="14sp"
+                android:textSize="15sp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -472,7 +482,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginBottom="10dp"
                 android:background="@drawable/round_btn_bg"
                 android:fontFamily="@font/outfit_medium"
                 android:includeFontPadding="false"
@@ -481,6 +492,7 @@
                 android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="@dimen/_15ssp"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tvSaveAmount" />
 
 

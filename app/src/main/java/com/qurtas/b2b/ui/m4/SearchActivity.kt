@@ -38,6 +38,9 @@ class SearchActivity : AppCompatActivity() {
 
     private val viewModel: HomeViewModel by viewModels()
 
+    private lateinit var notifyDataAdapter: () -> Unit
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivitySearchBinding.inflate(layoutInflater)
@@ -185,11 +188,12 @@ class SearchActivity : AppCompatActivity() {
                                 )
                             )
                         }, onItemCLick = { name ->
+                            log("name: "+name)
                             startActivity(
                                 Intent(
                                     this@SearchActivity,
                                     ProductActivity::class.java
-                                ).putExtra("from_search", "from_search")
+                                ).putExtra("comeFrom", "from_search")
                                     .putExtra("search_query", name)
                             )
 //                                binding.etSearchBar.setText(name)
@@ -278,7 +282,8 @@ class SearchActivity : AppCompatActivity() {
 
                     binding.rvSearchProduct.adapter =
                         SearchProductAdapter(searchList = it.data.data,
-                            onAddFavoriteCLick = { productId ->
+                            onAddFavoriteCLick = { productId, notifyAdapter ->
+                                notifyDataAdapter = notifyAdapter
                                 viewModel.addRemoveWishList(
                                     "Bearer " + SharedPreference.get(this).accessToken.toString(),
                                     request = AddOrRemoveWishlistRequest(product_id = productId),
@@ -322,19 +327,23 @@ class SearchActivity : AppCompatActivity() {
                     binding.tvSearchProduct.isVisible = it.data.data.isNotEmpty()
                     viewModel.productHistoryDisplay("Bearer " + SharedPreference.get(this).accessToken.toString())
                     binding.rvSearchProduct.adapter =
-                        SearchProductAdapter(it.data.data, onAddFavoriteCLick = { productId ->
-                            viewModel.addRemoveWishList(
-                                "Bearer " + SharedPreference.get(this).accessToken.toString(),
-                                request = AddOrRemoveWishlistRequest(product_id = productId),
-                            )
-                        }, onClickItem = { productId ->
-                            startActivity(
-                                Intent(this, ProductDetailsActivity::class.java).putExtra(
-                                    "productId",
-                                    productId
+                        SearchProductAdapter(
+                            it.data.data,
+                            onAddFavoriteCLick = { productId, notifyAdapter ->
+                                notifyDataAdapter = notifyAdapter
+                                viewModel.addRemoveWishList(
+                                    "Bearer " + SharedPreference.get(this).accessToken.toString(),
+                                    request = AddOrRemoveWishlistRequest(product_id = productId),
                                 )
-                            )
-                        })
+                            },
+                            onClickItem = { productId ->
+                                startActivity(
+                                    Intent(this, ProductDetailsActivity::class.java).putExtra(
+                                        "productId",
+                                        productId
+                                    )
+                                )
+                            })
                 }
 
                 is ApiResult.APIError -> {
@@ -359,7 +368,8 @@ class SearchActivity : AppCompatActivity() {
 
             when (it) {
                 is ApiResult.Success -> {
-                    searchProductApi()
+                    /* searchProductApi()*/
+                    notifyDataAdapter()
                 }
 
                 is ApiResult.APIError -> {

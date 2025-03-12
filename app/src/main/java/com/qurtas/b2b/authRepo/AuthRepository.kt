@@ -1,19 +1,38 @@
 package com.qurtas.b2b.authRepo
 
+import com.qurtas.b2b.adapter.AddToCartResponse
 import com.qurtas.b2b.adapter.ProductHistorySingleClearResponse
 import com.qurtas.b2b.dataclass.AddMoneyCompletePaymentRequest
 import com.qurtas.b2b.dataclass.AddMoneyCompletePaymentResponse
 import com.qurtas.b2b.dataclass.AddMoneyWalletRequest
 import com.qurtas.b2b.dataclass.AddMoneyWalletResponse
+import com.qurtas.b2b.dataclass.AddNewAddressRequest
+import com.qurtas.b2b.dataclass.AddNewAddressResponse
 import com.qurtas.b2b.dataclass.AddOrRemoveWishlistRequest
 import com.qurtas.b2b.dataclass.AddOrRemoveWishlistResponse
+import com.qurtas.b2b.dataclass.AddToCartRequest
 import com.qurtas.b2b.dataclass.AllProduct
+import com.qurtas.b2b.dataclass.ApplyPromoCodeRequest
+import com.qurtas.b2b.dataclass.ApplyPromoCodeResponse
 import com.qurtas.b2b.dataclass.BannerResponse
+import com.qurtas.b2b.dataclass.CartDetailsShowResponse
+import com.qurtas.b2b.dataclass.CartIncrementDecrementRequest
+import com.qurtas.b2b.dataclass.CartIncrementDecrementResponse
 import com.qurtas.b2b.dataclass.CategoryResponse
+import com.qurtas.b2b.dataclass.CompletePaymentRequest
+import com.qurtas.b2b.dataclass.CompletePaymentResponse
+import com.qurtas.b2b.dataclass.DeleteAddressResponse
+import com.qurtas.b2b.dataclass.EditAddressResponse
 import com.qurtas.b2b.dataclass.GeneratePdfResponse
+import com.qurtas.b2b.dataclass.GetAllAddressResponse
+import com.qurtas.b2b.dataclass.GetPromoCodeListResponse
 import com.qurtas.b2b.dataclass.LoginRequest
 import com.qurtas.b2b.dataclass.LoginResponseDataClass
 import com.qurtas.b2b.dataclass.LogoutResponseDataClass
+import com.qurtas.b2b.dataclass.LoyaltyPointRequest
+import com.qurtas.b2b.dataclass.LoyaltyPointResponse
+import com.qurtas.b2b.dataclass.PlacedOrderRequest
+import com.qurtas.b2b.dataclass.PlacedOrderResponse
 import com.qurtas.b2b.dataclass.ProductBrandListResponse
 import com.qurtas.b2b.dataclass.ProductBySubCategoryRequest
 import com.qurtas.b2b.dataclass.ProductBySubCategoryResponse
@@ -33,6 +52,8 @@ import com.qurtas.b2b.dataclass.SocialSignUpRequest
 import com.qurtas.b2b.dataclass.SocialSignUpResponseDataClass
 import com.qurtas.b2b.dataclass.SubCategoryRequest
 import com.qurtas.b2b.dataclass.SubCategoryResponse
+import com.qurtas.b2b.dataclass.UpdateAddressRequest
+import com.qurtas.b2b.dataclass.UpdateAddressResponse
 import com.qurtas.b2b.dataclass.UploadImageResponseDataClass
 import com.qurtas.b2b.dataclass.VerifyOtpRequest
 import com.qurtas.b2b.dataclass.VerifyOtpResponseDataClass
@@ -277,6 +298,128 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
     ): ApiResult<ProductBrandListResponse> {
         return safeApiCall({
             service.brandList(accessToken)
+        }, "")
+    }
+
+
+    //M5
+    suspend fun addToCart(
+        accessToken: String, request: AddToCartRequest
+    ): ApiResult<AddToCartResponse> {
+        return safeApiCall({
+            service.addToCart(accessToken, request)
+        }, "")
+    }
+
+
+    suspend fun cartDetailsShow(
+        accessToken: String
+    ): ApiResult<CartDetailsShowResponse> {
+        return safeApiCall({
+            service.cartDetailsShow(accessToken)
+        }, "")
+    }
+
+
+    suspend fun cartIncrementDecrement(
+        accessToken: String, request: CartIncrementDecrementRequest
+    ): ApiResult<CartIncrementDecrementResponse> {
+        return safeApiCall({
+            service.cartIncrementDecrement(accessToken, request)
+        }, "")
+    }
+
+
+    suspend fun getAllAddress(
+        accessToken: String
+    ): ApiResult<GetAllAddressResponse> {
+        return safeApiCall({
+            service.getAllAddress(accessToken)
+        }, "")
+    }
+
+
+    suspend fun addNewAddress(
+        accessToken: String, request: AddNewAddressRequest
+    ): ApiResult<AddNewAddressResponse> {
+        return safeApiCall({
+            service.addNewAddress(accessToken, request)
+        }, "")
+    }
+
+
+    suspend fun applyPromoCode(
+        accessToken: String, request: ApplyPromoCodeRequest
+    ): ApiResult<ApplyPromoCodeResponse> {
+        return safeApiCall({
+            service.applyPromoCode(token = accessToken, request = request)
+        }, "")
+    }
+
+
+    suspend fun showEditAddress(
+        accessToken: String,
+        id: Int
+    ): ApiResult<EditAddressResponse> {
+        return safeApiCall({
+            service.showEditAddress(accessToken, id)
+        }, "")
+    }
+
+
+    suspend fun userUpdateAddress(
+        accessToken: String,
+        request: UpdateAddressRequest
+    ): ApiResult<UpdateAddressResponse> {
+        return safeApiCall({
+            service.userUpdateAddress(accessToken, request)
+        }, "")
+    }
+
+
+    suspend fun allPromoCodeShow(
+        accessToken: String
+    ): ApiResult<GetPromoCodeListResponse> {
+        return safeApiCall({
+            service.allPromoCodeShow(accessToken)
+        }, "")
+    }
+
+    suspend fun placeOrder(
+        accessToken: String,
+        request: PlacedOrderRequest
+    ): ApiResult<PlacedOrderResponse> {
+        return safeApiCall({
+            service.placeOrder(accessToken, request)
+        }, "")
+    }
+
+
+    suspend fun completePayment(
+        accessToken: String,
+        request: CompletePaymentRequest
+    ): ApiResult<CompletePaymentResponse> {
+        return safeApiCall({
+            service.completePayment(accessToken, request)
+        }, "")
+    }
+
+
+    suspend fun loyaltyPoint(
+        accessToken: String
+    ): ApiResult<LoyaltyPointResponse> {
+        return safeApiCall({
+            service.loyaltyPoint(accessToken)
+        }, "")
+    }
+
+
+    suspend fun deleteAddress(
+        accessToken: String,
+        id: Int
+    ): ApiResult<DeleteAddressResponse> {
+        return safeApiCall({
+            service.deleteAddress(accessToken, id)
         }, "")
     }
 

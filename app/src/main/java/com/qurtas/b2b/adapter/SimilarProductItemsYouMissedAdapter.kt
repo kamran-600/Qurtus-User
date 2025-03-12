@@ -8,12 +8,11 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.qurtas.b2b.R
 import com.qurtas.b2b.databinding.ListItemHomeBinding
-import com.qurtas.b2b.dataclass.ProductDetailsResponse
+import com.qurtas.b2b.dataclass.CartDetailsShowResponse
 import com.qurtas.b2b.utils.SharedPreference
-import java.util.ArrayList
 
 class SimilarProductItemsYouMissedAdapter(
-    private val similarProductList: List<ProductDetailsResponse.Data.Similarproduct>?,
+    private val similarProductList: List<CartDetailsShowResponse.Data.SimilarProduct>,
     val onAddFavoriteClick: (position: Int, notifyAdapter: () -> Unit) -> Unit,
     val onClickItem: (String) -> Unit
 ) :
@@ -70,9 +69,9 @@ class SimilarProductItemsYouMissedAdapter(
             ivAddFavorite.setOnClickListener {
                 onAddFavoriteClick(item!!.id) {
                     Log.d("TAG", "called in adapter")
-                    if (item?.wishListStatus == 0) {
+                    if (item.wishListStatus == 0) {
                         item.wishListStatus = 1
-                    } else item?.wishListStatus = 0
+                    } else item.wishListStatus = 0
                     notifyDataSetChanged()
                 }
             }

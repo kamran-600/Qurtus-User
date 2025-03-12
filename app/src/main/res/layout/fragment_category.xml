@@ -133,6 +133,17 @@
                 app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                 app:spanCount="3"
                 tools:listitem="@layout/list_item_category_items" />
+
+            <TextView
+                android:id="@+id/tvDataNotFound"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="@font/outfit_semi_bold"
+                android:text="Data not found"
+                android:textColor="#C9000000"
+                android:textSize="16sp"
+                android:visibility="gone" />
         </FrameLayout>
     </androidx.core.widget.NestedScrollView>
 

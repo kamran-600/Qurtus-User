@@ -1,22 +1,26 @@
 package com.qurtas.b2b.ui.m5
 
-import android.os.Build
+import android.annotation.SuppressLint
+import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
+import com.qurtas.b2b.R
 import com.qurtas.b2b.adapter.AddToCardItemAdapter
 import com.qurtas.b2b.adapter.SimilarProductItemsYouMissedAdapter
 import com.qurtas.b2b.databinding.ActivityAddToCartBinding
 import com.qurtas.b2b.dataclass.AddOrRemoveWishlistRequest
-import com.qurtas.b2b.dataclass.ProductDetailsResponse
+import com.qurtas.b2b.dataclass.CartIncrementDecrementRequest
+import com.qurtas.b2b.dataclass.LoyaltyPointRequest
+import com.qurtas.b2b.dataclass.PlacedOrderRequest
+import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
 import com.qurtas.b2b.fragments.home.HomeViewModel
+import com.qurtas.b2b.ui.m4.product_details.ProductDetailsActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
 import com.qurtas.b2b.utils.enableTranslateActivityAnimation
-import com.qurtas.b2b.utils.moveActivity
 import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.statusBarTransparent
 import dagger.hilt.android.AndroidEntryPoint
@@ -25,6 +29,15 @@ import dagger.hilt.android.AndroidEntryPoint
 class AddToCartActivity : AppCompatActivity() {
     private lateinit var binding: ActivityAddToCartBinding
     private val homeViewModel by viewModels<HomeViewModel>()
+    private val categoryViewModel by viewModels<CategorySubCategoryViewModel>()
+    private val sharedPreference by lazy {
+        SharedPreference.get(this)
+    }
+
+    var totalAmount = 0
+    var addressId: Int? = -1
+
+    private var couponCodeName = ""
 
 
     private lateinit var notifyDataAdapter: () -> Unit
@@ -46,40 +59,202 @@ class AddToCartActivity : AppCompatActivity() {
 
     private fun initView() {
 
-        val similarProductList = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            intent.getParcelableArrayListExtra(
-                "similarProductList",
-                ProductDetailsResponse.Data.Similarproduct::class.java
-            )
-        } else {
-            intent.getParcelableArrayListExtra("similarProductList")
-        }
-        binding.tvItemsYouMissed.isVisible = similarProductList!!.isNotEmpty()
-        binding.rvItemsYouMissed.adapter = SimilarProductItemsYouMissedAdapter(similarProductList,
-            onAddFavoriteClick = { productId, notifyAdapter ->
-                notifyDataAdapter = notifyAdapter
-                homeViewModel.addRemoveWishList(
-                    "Bearer " + SharedPreference.get(this).accessToken.toString(),
-                    request = AddOrRemoveWishlistRequest(product_id = productId.toString()),
-                )
-            },
-            onClickItem = {}
-        )
+        categoryViewModel.cartDetailsShowHitApi(accessToken = "Bearer " + sharedPreference.accessToken)
+        categoryViewModel.loyaltyPointHitApi(accessToken = "Bearer " + sharedPreference.accessToken)
 
 
-
-        binding.rvAddToCardItem.adapter = AddToCardItemAdapter()
-
-        binding.btnContinue.setOnClickListener { moveActivity(SaveAddressActivity()) }
     }
 
 
     private fun initControl() {
         binding.ivBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
-        binding.tvApplyCoupons.setOnClickListener { moveActivity(PromoCodeActivity()) }
+
+
+
+        binding.btnContinue.setOnClickListener {
+
+            val placeOrderRequest = getAllDataRequestForPlaceOrder()
+            startActivity(
+                Intent(
+                    this,
+                    SaveAddressActivity::class.java
+                ).putExtra("placeOrderRequest", placeOrderRequest)
+            )
+
+        }
+
+
+
+        binding.tvApplyCoupons.setOnClickListener {
+            startActivity(
+                Intent(
+                    this,
+                    PromoCodeActivity::class.java
+                ).putExtra("totalAmount", totalAmount)
+            )
+        }
+        binding.ivEditAddress.setOnClickListener {
+            startActivity(
+                Intent(this, NewAddressActivity::class.java)
+                    .putExtra("key", "editAddress")
+                    .putExtra("addressId", addressId)
+            )
+        }
+
+
     }
 
+
+    @SuppressLint("SetTextI18n")
     private fun observer() {
+        categoryViewModel.cartDetailsShowResponse.observe(this) {
+            ProgressDialogUtils.getInstance().hideProgress()
+            when (it) {
+                is ApiResult.Success -> {
+                    val data = it.data.data
+                    if (data.products.isEmpty()) {
+                        showToast("Cart is empty")
+                        finish()
+                    } else {
+
+                        //cart item
+                        binding.rvAddToCardItem.adapter =
+                            AddToCardItemAdapter(data.products) { itemId, updateKey, qtyCount ->
+                                categoryViewModel.cartIncrementDecrementHitApi(
+                                    accessToken = "Bearer " + sharedPreference.accessToken,
+                                    request = CartIncrementDecrementRequest(
+                                        cart_id = itemId.toString(), value = updateKey
+                                    )
+                                )
+                            }
+
+                        binding.tvShippingAddress.text = data.default_address?.address
+                        addressId = data.default_address?.id
+                        totalAmount = data.total_mrp
+                        binding.tvTotalMRP.text = totalAmount.toString() + " د.ع"
+                        binding.valueShipping.text =
+                            if (data.shipping_Charge != 0) data.shipping_Charge.toString() + " د.ع" else "free"
+                        binding.valueDiscountMRP.text = data.total_discount.toString() + " د.ع"
+                        binding.valueTax.text = data.tax.toString() + " د.ع"
+
+                        binding.valueTotalAmount.text =
+                            (data.Total_Amount - binding.valueCouponDiscount.text.getAmountFromDirhamTxt()).toString() + " د.ع"
+
+
+                        binding.apply {
+                            ivCloseCouponCode.setOnClickListener {
+                                labelCouponDiscount.isVisible = false
+                                valueCouponDiscount.isVisible = false
+                                valueCouponDiscount.text = "0"
+                                binding.ivCloseCouponCode.setImageResource(R.drawable.arrow_forward)
+                                valueTotalAmount.text =
+                                    (data.Total_Amount - binding.valueCouponDiscount.text.getAmountFromDirhamTxt()).toString() + " د.ع"
+                                tvApplyCoupons.text = getString(R.string.apply_coupons)
+
+                                val saveAmount =
+                                    binding.valueDiscountMRP.text.getAmountFromDirhamTxt() + binding.valueCouponDiscount.text.getAmountFromDirhamTxt()
+                                binding.tvSaveAmount.text =
+                                    "You will save " + (saveAmount.toString()) + " د.ع on this order"
+                            }
+                        }
+
+                        val saveAmount =
+                            data.total_discount + binding.valueCouponDiscount.text.getAmountFromDirhamTxt()
+                        binding.tvSaveAmount.text =
+                            "You will save " + (saveAmount.toString()) + " د.ع on this order"
+
+
+                        //similar list
+                        binding.tvItemsYouMissed.isVisible = data.similar_products.isEmpty().not()
+                        binding.rvItemsYouMissed.adapter =
+                            SimilarProductItemsYouMissedAdapter(data.similar_products,
+                                onAddFavoriteClick = { productId, notifyAdapter ->
+                                    notifyDataAdapter = notifyAdapter
+                                    homeViewModel.addRemoveWishList(
+                                        "Bearer " + SharedPreference.get(this).accessToken.toString(),
+                                        request = AddOrRemoveWishlistRequest(product_id = productId.toString()),
+                                    )
+                                },
+                                onClickItem = { productId ->
+                                    startActivity(
+                                        Intent(
+                                            this@AddToCartActivity,
+                                            ProductDetailsActivity::class.java
+                                        ).putExtra("productId", productId)
+                                    )
+
+                                })
+
+                    }
+                }
+
+                is ApiResult.APIError -> {
+                    showToast(it.string)
+                }
+
+                is ApiResult.Error -> {
+                    showToast(it.exception.message.toString())
+                }
+
+                is ApiResult.Loading -> {
+                    ProgressDialogUtils.getInstance().showProgress(this@AddToCartActivity, false)
+                }
+            }
+
+        }
+
+
+        categoryViewModel.loyaltyPointResponse.observe(this) {
+            ProgressDialogUtils.getInstance().hideProgress()
+            when (it) {
+                is ApiResult.Success -> {
+                    binding.cbUseLoyaltyPoint.isChecked = it.data.data.loyalty_status == "Active"
+                }
+
+                is ApiResult.APIError -> {
+                    showToast(it.string)
+                }
+
+                is ApiResult.Error -> {
+                    showToast(it.exception.message.toString())
+                }
+
+                is ApiResult.Loading -> {
+                    ProgressDialogUtils.getInstance().showProgress(this@AddToCartActivity, false)
+                }
+            }
+
+        }
+
+
+
+
+        categoryViewModel.cartIncrementDecrementResponse.observe(this) {
+            ProgressDialogUtils.getInstance().hideProgress()
+            when (it) {
+                is ApiResult.Success -> {
+//                    showToast(it.data.message)
+                    categoryViewModel.cartDetailsShowHitApi(accessToken = "Bearer " + sharedPreference.accessToken)
+                }
+
+                is ApiResult.APIError -> {
+                    showToast(it.string)
+                }
+
+                is ApiResult.Error -> {
+                    showToast(it.exception.message.toString())
+                }
+
+                is ApiResult.Loading -> {
+                    ProgressDialogUtils.getInstance().showProgress(this@AddToCartActivity, false)
+                }
+            }
+
+        }
+
+
+
+
         homeViewModel.addRemoveWishListResponse.observe(this) {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
@@ -97,14 +272,71 @@ class AddToCartActivity : AppCompatActivity() {
                 }
 
                 is ApiResult.Loading -> {
-                    ProgressDialogUtils.getInstance()
-                        .showProgress(this@AddToCartActivity, false)
+                    ProgressDialogUtils.getInstance().showProgress(this@AddToCartActivity, false)
                 }
             }
 
         }
 
 
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.hasExtra("fromPromoCode")) {
+            val discountValue = intent.getIntExtra("DisCountValue", 0)
+            val fromPromoCode = intent.getStringExtra("fromPromoCode") == "fromPromoCode"
+
+            // Update total amount
+            binding.valueTotalAmount.text =
+                "${(binding.valueTotalAmount.text.getAmountFromDirhamTxt() - discountValue)} د.ع"
+
+            // Manage visibility based on promo code
+            binding.labelCouponDiscount.isVisible = fromPromoCode
+            binding.valueCouponDiscount.isVisible = fromPromoCode
+            binding.ivCloseCouponCode.setImageResource(if (fromPromoCode) R.drawable.baseline_cancel_24 else R.drawable.arrow_forward)
+
+            // Update coupon details
+            couponCodeName = intent.getStringExtra("couponName") ?: ""
+            binding.tvApplyCoupons.text = couponCodeName
+            binding.labelCouponDiscount.text = "Coupon Discount ($couponCodeName)"
+            binding.valueCouponDiscount.text = "$discountValue د.ع"
+
+            val saveAmount =
+                binding.valueDiscountMRP.text.getAmountFromDirhamTxt() + binding.valueCouponDiscount.text.getAmountFromDirhamTxt()
+            binding.tvSaveAmount.text =
+                "You will save " + (saveAmount.toString()) + " د.ع on this order"
+
+        } else {
+            binding.tvApplyCoupons.text = getString(R.string.apply_coupons)
+            categoryViewModel.cartDetailsShowHitApi(accessToken = "Bearer " + sharedPreference.accessToken)
+        }
+    }
+
+
+    private fun getAllDataRequestForPlaceOrder(): PlacedOrderRequest {
+        val isCouponUse = if (intent.hasExtra("fromPromoCode")) "yes" else "no"
+        return PlacedOrderRequest(
+            Coupon_Amount = binding.valueCouponDiscount.text.getAmountFromDirhamTxt().toString(),
+            Coupon_code = couponCodeName,
+            Coupon_id = "0",
+            Coupon_use = isCouponUse,
+            address_id = addressId ?: 0,
+            grand_total = binding.valueTotalAmount.text.getAmountFromDirhamTxt().toString(),
+            loyalty_amount = "0",
+            loyalty_point = "0",
+            mrp_discount = binding.valueDiscountMRP.text.getAmountFromDirhamTxt().toString(),
+            shipping_charge = if (binding.valueShipping.text.toString() == "free") "0" else binding.valueShipping.text.getAmountFromDirhamTxt()
+                .toString(),
+            tax = binding.valueTax.text.getAmountFromDirhamTxt().toString(),
+            total_mrp = binding.tvTotalMRP.text.getAmountFromDirhamTxt().toString(),
+            use_loyality = "no"
+        )
+    }
+
+    private fun CharSequence?.getAmountFromDirhamTxt(): Int {
+        return if (this.isNullOrEmpty()) 0
+        else this.replace(Regex("د.ع"), "").trim().toDouble().toInt()
     }
 
 }

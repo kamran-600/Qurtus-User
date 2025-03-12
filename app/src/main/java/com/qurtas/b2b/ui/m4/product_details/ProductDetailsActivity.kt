@@ -6,6 +6,7 @@ import android.text.SpannableStringBuilder
 import android.util.Log
 import android.view.View
 import androidx.activity.viewModels
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.text.bold
 import androidx.core.view.isVisible
@@ -19,7 +20,9 @@ import com.qurtas.b2b.adapter.ProductItemDetailsAdapter
 import com.qurtas.b2b.adapter.SimilarProductAdapter
 import com.qurtas.b2b.databinding.ActivityProductDetailsBinding
 import com.qurtas.b2b.databinding.AddToCardDialogBinding
+import com.qurtas.b2b.databinding.ChangePinCodeDialogBinding
 import com.qurtas.b2b.dataclass.AddOrRemoveWishlistRequest
+import com.qurtas.b2b.dataclass.AddToCartRequest
 import com.qurtas.b2b.dataclass.ProductDetailsRequest
 import com.qurtas.b2b.dataclass.ProductDetailsResponse
 import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
@@ -45,6 +48,7 @@ class ProductDetailsActivity : AppCompatActivity() {
     private lateinit var imageList: ArrayList<String>
     private lateinit var similarProductList: List<ProductDetailsResponse.Data.Similarproduct>
 
+    private lateinit var dialog: AlertDialog
     private lateinit var notifyDataAdapter: () -> Unit
     private lateinit var productRemainingItem: String
 
@@ -81,6 +85,8 @@ class ProductDetailsActivity : AppCompatActivity() {
         binding.ivBack.setOnClickListener {
             finish()
         }
+
+        binding.tvAddressChange.setOnClickListener { openChangeAddressDialog() }
         binding.ivWishlist.setOnClickListener { moveActivity(WishlistActivity()) }
         binding.tvAddToCard.setOnClickListener { openDialog() }
         binding.tvBuyNow.setOnClickListener { openDialog("buyNow") }
@@ -111,23 +117,46 @@ class ProductDetailsActivity : AppCompatActivity() {
 
     }
 
+
     private fun observer() {
+
+
+        viewModel.addToCartResponse.observe(this) {
+            ProgressDialogUtils.getInstance().hideProgress()
+            when (it) {
+                is ApiResult.Success -> {
+                    dialog.dismiss()
+                    startActivity(
+                        Intent(
+                            this, AddToCartActivity::class.java
+                        ).putParcelableArrayListExtra(
+                            "similarProductList", ArrayList(similarProductList)
+                        )
+                    )
+                }
+
+                is ApiResult.APIError -> {
+                    showToast(it.string)
+                }
+
+                is ApiResult.Error -> {
+                    showToast(it.exception.message.toString())
+                }
+
+                is ApiResult.Loading -> {
+                    ProgressDialogUtils.getInstance()
+                        .showProgress(this@ProductDetailsActivity, false)
+                }
+            }
+
+        }
 
         viewModel.productDetailsResponse.observe(this) {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {
-                    imageList =
-                        it.data.data.singleProductDetails.product_image.map { it.image } as ArrayList<String>
-
-                    //product details
-                    binding.rvProductDescriptionDetail.adapter =
-                        ProductItemDetailsAdapter(it.data.data.singleProductDetails.productdetails)
-
-
-                    similarProductList = it.data.data.similarproducts
-                    binding.tvSimilarProducts.isVisible = similarProductList.isNotEmpty()
                     //similar product list
+                    similarProductList = it.data.data.similarproducts
                     val adapter = SimilarProductAdapter(similarProductList,
                         onAddFavoriteClick = { productId, notifyAdapter ->
                             notifyDataAdapter = notifyAdapter
@@ -145,8 +174,15 @@ class ProductDetailsActivity : AppCompatActivity() {
                                 )
                             )
                         })
-                    binding.rvSimilarProduct.adapter = adapter
 
+                    binding.rvSimilarProduct.adapter = adapter
+                    imageList =
+                        it.data.data.singleProductDetails.product_image.map { it.image } as ArrayList<String>
+                    //product details
+                    binding.rvProductDescriptionDetail.adapter =
+                        ProductItemDetailsAdapter(it.data.data.singleProductDetails.productdetails)
+                    similarProductList = it.data.data.similarproducts
+                    binding.tvSimilarProducts.isVisible = similarProductList.isNotEmpty()
 
                     binding.apply {
                         Glide.with(this@ProductDetailsActivity)
@@ -165,7 +201,6 @@ class ProductDetailsActivity : AppCompatActivity() {
                         quantityAvailability(it.data.data.singleProductDetails.qty)
                         tvPercentageOffer.text =
                             (it.data.data.singleProductDetails.discount ?: "0") + "% Off"
-
 //                      product description list
                         rvDescription.adapter =
                             ProductDescriptionAdapter(it.data.data.singleProductDetails.aboutproducts)
@@ -218,10 +253,10 @@ class ProductDetailsActivity : AppCompatActivity() {
 
     private fun openDialog(key: String? = "") {
         val dialogBinding = AddToCardDialogBinding.inflate(layoutInflater)
-        val dialog = MaterialAlertDialogBuilder(this).create()
+        dialog = MaterialAlertDialogBuilder(this).create()
         dialog.setView(dialogBinding.root)
         dialog.setCancelable(false)
-        dialog.getWindow()!!.getAttributes().windowAnimations = R.style.DialogAnimation
+        dialog.window?.attributes?.windowAnimations = R.style.DialogAnimation
         dialog.show()
 
         if (key == "buyNow") {
@@ -244,14 +279,19 @@ class ProductDetailsActivity : AppCompatActivity() {
 
         dialogBinding.continueBtn.setOnClickListener {
             if (dialogBinding.BuyIndividualUnitBtn.isSelected || dialogBinding.BuyCartonBtn.isSelected) {
-                dialog.dismiss()
-                startActivity(
-                    Intent(
-                        this, AddToCartActivity::class.java
-                    ).putParcelableArrayListExtra(
-                        "similarProductList", ArrayList(similarProductList)
+
+                val orderType =
+                    if (dialogBinding.BuyIndividualUnitBtn.isSelected) "single" else "carton"
+
+                viewModel.addToCartHitApi(
+                    accessToken = "Bearer " + SharedPreference.get(this).accessToken.toString(),
+                    request = AddToCartRequest(
+                        orderType = orderType,
+                        product_id = intent.getStringExtra("productId").toString(),
+                        qty = if (orderType == "single") "1" else productRemainingItem
                     )
                 )
+                //dismiss on response
             } else {
                 showToast("Choose your Cartoons")
             }
@@ -285,6 +325,20 @@ class ProductDetailsActivity : AppCompatActivity() {
 
             }
         }
+    }
+
+
+    private fun openChangeAddressDialog() {
+        val dialogBinding = ChangePinCodeDialogBinding.inflate(layoutInflater)
+        dialog = MaterialAlertDialogBuilder(this).create()
+        dialog.setView(dialogBinding.root)
+        dialog.setCancelable(false)
+        dialog.window?.attributes?.windowAnimations = R.style.DialogAnimation
+        dialog.show()
+        dialogBinding.ivClose.setOnClickListener {
+            dialog.dismiss()
+        }
+
     }
 
 

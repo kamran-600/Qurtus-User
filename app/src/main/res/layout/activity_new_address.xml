@@ -178,7 +178,7 @@
             android:background="@drawable/grey_light_bg"
             android:fontFamily="@font/outfit_regular"
             android:gravity="start|center"
-            android:hint="Enter address here"
+            android:hint="Enter house no./ Building no./area"
             android:inputType="textPostalAddress"
             android:paddingHorizontal="15dp"
             android:textColor="@color/heading_color"

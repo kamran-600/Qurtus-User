@@ -36,7 +36,7 @@
             android:paddingEnd="10dp"
             android:text="Cart"
             android:textColor="@color/white"
-            android:textSize="14sp"
+            android:textSize="17sp"
             app:layout_constraintBottom_toBottomOf="@id/ivBack"
             app:layout_constraintStart_toEndOf="@id/ivBack"
             app:layout_constraintTop_toTopOf="@id/ivBack" />
@@ -59,7 +59,7 @@
             android:gravity="center"
             android:text="Address"
             android:textColor="@color/project_color"
-            android:textSize="14sp"
+            android:textSize="17sp"
             app:layout_constraintEnd_toStartOf="@id/vLineAddress"
             app:layout_constraintStart_toEndOf="@id/vLineCard"
             app:layout_constraintTop_toTopOf="@id/tvCart" />
@@ -83,7 +83,7 @@
             android:gravity="center"
             android:text="Address"
             android:textColor="#4DFFFFFF"
-            android:textSize="14sp"
+            android:textSize="17sp"
             app:layout_constraintBottom_toBottomOf="@id/tvAddress"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/vLineAddress"
@@ -111,7 +111,7 @@
         android:fontFamily="@font/roboto_bold"
         android:text="Saved Address"
         android:textColor="#323135"
-        android:textSize="16sp"
+        android:textSize="19sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/clTop" />
@@ -167,5 +167,19 @@
         android:textColor="@color/white"
         android:textSize="18sp"
         app:layout_constraintBottom_toBottomOf="parent" />
+
+    <TextView
+        android:id="@+id/tvNoAddress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/outfit_medium"
+        android:text="Please add new address"
+        android:textColor="#CC000000"
+        android:textSize="14dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/BtnAddNewAddress"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/clTop" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

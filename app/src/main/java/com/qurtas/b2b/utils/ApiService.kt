@@ -1,5 +1,7 @@
 package com.qurtas.b2b.utils
 
+import com.qurtas.b2b.dataclass.GetPromoCodeListResponse
+import com.qurtas.b2b.adapter.AddToCartResponse
 import com.qurtas.b2b.dataclass.ProductDetailsResponse
 import com.qurtas.b2b.adapter.ProductHistorySingleClearResponse
 import com.qurtas.b2b.dataclass.AddMoneyCompletePaymentRequest
@@ -20,11 +22,28 @@ import com.qurtas.b2b.dataclass.UploadImageResponseDataClass
 import com.qurtas.b2b.dataclass.VerifyOtpRequest
 import com.qurtas.b2b.dataclass.VerifyOtpResponseDataClass
 import com.qurtas.b2b.dataclass.AddMoneyWalletResponse
+import com.qurtas.b2b.dataclass.AddNewAddressRequest
+import com.qurtas.b2b.dataclass.AddNewAddressResponse
 import com.qurtas.b2b.dataclass.AddOrRemoveWishlistRequest
 import com.qurtas.b2b.dataclass.AddOrRemoveWishlistResponse
+import com.qurtas.b2b.dataclass.AddToCartRequest
 import com.qurtas.b2b.dataclass.AllProduct
+import com.qurtas.b2b.dataclass.ApplyPromoCodeRequest
+import com.qurtas.b2b.dataclass.ApplyPromoCodeResponse
 import com.qurtas.b2b.dataclass.BannerResponse
+import com.qurtas.b2b.dataclass.CartDetailsShowResponse
+import com.qurtas.b2b.dataclass.CartIncrementDecrementRequest
+import com.qurtas.b2b.dataclass.CartIncrementDecrementResponse
+import com.qurtas.b2b.dataclass.CompletePaymentRequest
+import com.qurtas.b2b.dataclass.CompletePaymentResponse
+import com.qurtas.b2b.dataclass.DeleteAddressResponse
+import com.qurtas.b2b.dataclass.EditAddressResponse
 import com.qurtas.b2b.dataclass.GeneratePdfResponse
+import com.qurtas.b2b.dataclass.GetAllAddressResponse
+import com.qurtas.b2b.dataclass.LoyaltyPointRequest
+import com.qurtas.b2b.dataclass.LoyaltyPointResponse
+import com.qurtas.b2b.dataclass.PlacedOrderRequest
+import com.qurtas.b2b.dataclass.PlacedOrderResponse
 import com.qurtas.b2b.dataclass.ProductBrandListResponse
 import com.qurtas.b2b.dataclass.ProductBySubCategoryRequest
 import com.qurtas.b2b.dataclass.ProductBySubCategoryResponse
@@ -38,6 +57,8 @@ import com.qurtas.b2b.dataclass.WishListDisplayResponse
 import com.qurtas.b2b.dataclass.ProductHistoryDisplayResponse
 import com.qurtas.b2b.dataclass.ProductHistorySingleClearRequest
 import com.qurtas.b2b.dataclass.RecommendedResponse
+import com.qurtas.b2b.dataclass.UpdateAddressRequest
+import com.qurtas.b2b.dataclass.UpdateAddressResponse
 import okhttp3.MultipartBody
 import retrofit2.Response
 import retrofit2.http.Body
@@ -46,6 +67,7 @@ import retrofit2.http.Header
 import retrofit2.http.Multipart
 import retrofit2.http.POST
 import retrofit2.http.Part
+import retrofit2.http.Path
 
 interface ApiService {
 
@@ -199,6 +221,94 @@ interface ApiService {
     suspend fun brandList(
         @Header("Authorization") token: String,
     ): Response<ProductBrandListResponse>
+
+
+    //M5
+    @POST(QurtasConstants.addToCart)
+    suspend fun addToCart(
+        @Header("Authorization") token: String,
+        @Body request: AddToCartRequest
+    ): Response<AddToCartResponse>
+
+
+    @GET(QurtasConstants.cartDetailsShow)
+    suspend fun cartDetailsShow(
+        @Header("Authorization") token: String
+    ): Response<CartDetailsShowResponse>
+
+
+    @POST(QurtasConstants.cartIncrementDecrement)
+    suspend fun cartIncrementDecrement(
+        @Header("Authorization") token: String,
+        @Body request: CartIncrementDecrementRequest
+    ): Response<CartIncrementDecrementResponse>
+
+
+    @POST(QurtasConstants.applyPromoCode)
+    suspend fun applyPromoCode(
+        @Header("Authorization") token: String,
+        @Body request: ApplyPromoCodeRequest
+    ): Response<ApplyPromoCodeResponse>
+
+
+    @GET(QurtasConstants.getAllAddress)
+    suspend fun getAllAddress(
+        @Header("Authorization") token: String,
+    ): Response<GetAllAddressResponse>
+
+
+    @POST(QurtasConstants.addNewAddress)
+    suspend fun addNewAddress(
+        @Header("Authorization") token: String,
+        @Body request: AddNewAddressRequest
+    ): Response<AddNewAddressResponse>
+
+
+    @GET(QurtasConstants.showEditAddress + "/{id}")
+    suspend fun showEditAddress(
+        @Header("Authorization") token: String,
+        @Path("id") id: Int,
+    ): Response<EditAddressResponse>
+
+
+    @POST(QurtasConstants.deleteAddress + "/{id}")
+    suspend fun deleteAddress(
+        @Header("Authorization") token: String,
+        @Path("id") id: Int,
+    ): Response<DeleteAddressResponse>
+
+    @POST(QurtasConstants.userUpdateAddress)
+    suspend fun userUpdateAddress(
+        @Header("Authorization") token: String,
+        @Body request: UpdateAddressRequest
+    ): Response<UpdateAddressResponse>
+
+
+    @GET(QurtasConstants.allPromoCodeShow)
+    suspend fun allPromoCodeShow(
+        @Header("Authorization") token: String,
+    ): Response<GetPromoCodeListResponse>
+
+
+    @POST(QurtasConstants.placeOrder)
+    suspend fun placeOrder(
+        @Header("Authorization") token: String,
+        @Body request: PlacedOrderRequest
+    ): Response<PlacedOrderResponse>
+
+
+
+    @POST(QurtasConstants.completePayment)
+    suspend fun completePayment(
+        @Header("Authorization") token: String,
+        @Body request: CompletePaymentRequest
+    ): Response<CompletePaymentResponse>
+
+    @POST(QurtasConstants.loyaltyPoint)
+    suspend fun loyaltyPoint(
+        @Header("Authorization") token: String
+    ): Response<LoyaltyPointResponse>
+
 
 
 }

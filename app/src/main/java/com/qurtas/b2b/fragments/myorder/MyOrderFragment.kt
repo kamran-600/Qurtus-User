@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.qurtas.b2b.adapter.MyOrderDetailsAdapter
@@ -40,7 +41,7 @@ class MyOrderFragment : Fragment() {
 
     private fun initControl() {
         binding.ivNotification.setOnClickListener {
-            binding.clFilter.isSelected = !binding.clFilter.isSelected
+            binding.clFilter.isVisible = !binding.clFilter.isVisible
         }
     }
 

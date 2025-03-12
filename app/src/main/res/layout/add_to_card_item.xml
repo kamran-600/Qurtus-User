@@ -47,6 +47,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="12dp"
+        android:layout_marginTop="8dp"
         android:text="Zara"
         app:layout_constraintEnd_toStartOf="@id/productPrice"
         app:layout_constraintStart_toEndOf="@id/productImage"
@@ -61,6 +62,7 @@
         android:text="Women floral top"
         android:textColor="#B3000000"
         android:textSize="12sp"
+        android:visibility="gone"
         app:layout_constraintStart_toStartOf="@+id/tvProductName"
         app:layout_constraintTop_toBottomOf="@+id/tvProductName" />
 
@@ -114,12 +116,13 @@
         android:id="@+id/productVariant"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="5dp"
         android:layout_marginEnd="12dp"
         android:fontFamily="@font/outfit_medium"
         android:text="Pink, Size M"
         android:textColor="#E5000000"
         android:textSize="14sp"
+        android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.916"
         app:layout_constraintStart_toStartOf="@+id/productDescription"
@@ -129,24 +132,25 @@
         android:id="@+id/productReturnPolicy"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginStart="13dp"
+        android:layout_marginTop="15dp"
         android:fontFamily="@font/outfit_regular"
         android:text="14 Days return available"
         android:textColor="#0873D5"
-        android:textSize="10sp"
-        app:layout_constraintStart_toStartOf="@+id/productVariant"
+        android:textSize="12sp"
+        app:layout_constraintStart_toEndOf="@id/productImage"
         app:layout_constraintTop_toBottomOf="@id/productVariant" />
 
     <!-- Delivery Date -->
     <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/productDelivery"
+        android:id="@+id/productDeliveryDate"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
+        android:layout_marginTop="3dp"
         android:fontFamily="@font/outfit_regular"
         android:text="Delivery by 12/12/2024"
         android:textColor="#99000000"
-        android:textSize="10sp"
+        android:textSize="12sp"
         app:layout_constraintStart_toStartOf="@+id/productReturnPolicy"
         app:layout_constraintTop_toBottomOf="@id/productReturnPolicy" />
 
@@ -157,7 +161,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="12dp"
-        app:layout_constraintBottom_toBottomOf="@+id/productDelivery"
+        app:layout_constraintBottom_toBottomOf="@+id/productDeliveryDate"
         app:layout_constraintEnd_toStartOf="@id/tvCount"
         app:layout_constraintTop_toTopOf="@+id/productReturnPolicy"
         app:srcCompat="@drawable/munus" />
@@ -192,7 +196,7 @@
         android:id="@+id/vBottomLine"
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="18dp"
         android:background="#26000000"
         app:layout_constraintTop_toBottomOf="@id/productImage" />
 

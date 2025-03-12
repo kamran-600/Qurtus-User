@@ -1,5 +1,6 @@
 package com.qurtas.b2b.adapter
 
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.view.isVisible
@@ -12,7 +13,7 @@ import com.qurtas.b2b.utils.SharedPreference
 
 class SearchProductAdapter(
     private val searchList: List<ProductSearchResponse.Data>,
-    val onAddFavoriteCLick: (productId: String) -> Unit,
+    val onAddFavoriteCLick: (productId: String,notifyAdapter: () -> Unit) -> Unit,
     val onClickItem: (productId: String) -> Unit
 ) : RecyclerView.Adapter<SearchProductAdapter.HomeViewHolder>() {
 
@@ -56,7 +57,13 @@ class SearchProductAdapter(
 
 
             ivAddFavorite.setOnClickListener {
-                onAddFavoriteCLick(item.id.toString())
+                onAddFavoriteCLick(item.id.toString()){
+                    Log.d("TAG", "called in adapter")
+                    if (item.wishListStatus == 0) {
+                        item.wishListStatus = 1
+                    } else item.wishListStatus = 0
+                    notifyDataSetChanged()
+                }
             }
             root.setOnClickListener {
                 onClickItem(item.id.toString())

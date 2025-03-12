@@ -62,6 +62,14 @@ fun Context.getLatLong(callback: (Double?, Double?) -> Unit) {
 
 
 
+inline fun <reified T> AppCompatActivity.getParcelableExtra(name: String): T? {
+    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        this.intent?.getParcelableExtra(name, T::class.java)
+    } else {
+        this.intent?.getParcelableExtra(name) as? T
+    }
+}
+
 
 fun Fragment.showToast(message: String) {
     Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()

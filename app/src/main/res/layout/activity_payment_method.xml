@@ -36,7 +36,7 @@
             android:paddingEnd="10dp"
             android:text="Cart"
             android:textColor="@color/white"
-            android:textSize="14sp"
+            android:textSize="17sp"
             app:layout_constraintBottom_toBottomOf="@id/ivBack"
             app:layout_constraintStart_toEndOf="@id/ivBack"
             app:layout_constraintTop_toTopOf="@id/ivBack" />
@@ -59,7 +59,7 @@
             android:gravity="center"
             android:text="Address"
             android:textColor="@color/white"
-            android:textSize="14sp"
+            android:textSize="17sp"
             app:layout_constraintEnd_toStartOf="@id/vLineAddress"
             app:layout_constraintStart_toEndOf="@id/vLineCard"
             app:layout_constraintTop_toTopOf="@id/tvCart" />
@@ -83,7 +83,7 @@
             android:gravity="center"
             android:text="Address"
             android:textColor="@color/project_color"
-            android:textSize="14sp"
+            android:textSize="17sp"
             app:layout_constraintBottom_toBottomOf="@id/tvAddress"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/vLineAddress"

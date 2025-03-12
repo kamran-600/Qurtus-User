@@ -47,6 +47,7 @@
             android:background="@drawable/baseline_keyboard_arrow_right_24"
             android:contentDescription="@string/app_name"
             android:rotation="180"
+            android:visibility="invisible"
             app:layout_constraintBottom_toBottomOf="@+id/tv_category"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="@+id/tv_category" />

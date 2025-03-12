@@ -38,10 +38,12 @@ class WalletHistoryAdapter(private val transactionsList: List<WalletTransactionR
         holder.binding.apply {
             if (transactionItem.credit != "0") {
                 tvDebit.text = "CREDIT"
+                tvAmount.text = transactionItem.credit + " د.ع"
                 tvDebit.setTextColor(android.graphics.Color.parseColor("#11A709"))
                 tvDebit.setCompoundDrawablesWithIntrinsicBounds(R.drawable.credit_ic, 0, 0, 0)
             } else if ((transactionItem.debit != "0")) {
                 tvDebit.text = "DEBIT"
+                tvAmount.text = transactionItem.debit + " د.ع"
                 tvDebit.setTextColor(android.graphics.Color.parseColor("#F93B29"))
                 tvDebit.setCompoundDrawablesWithIntrinsicBounds(R.drawable.debit_ic, 0, 0, 0)
             }
@@ -50,7 +52,7 @@ class WalletHistoryAdapter(private val transactionsList: List<WalletTransactionR
 
             tvTransactionId.text = rand(11111111, 99999999).toString()
             tvOrderId.text = "Order ID: " + transactionItem.transactionid
-            tvAmount.text = transactionItem.credit + " د.ع"
+
             tvDateTime.text = formatDate(transactionItem.created_at)
         }
     }

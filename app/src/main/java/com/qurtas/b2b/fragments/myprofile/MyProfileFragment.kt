@@ -15,6 +15,7 @@ import com.qurtas.b2b.adapter.MyProfileAdapter
 import com.qurtas.b2b.databinding.FragmentMyProfileBinding
 import com.qurtas.b2b.dataclass.MyProfileItemDataClass
 import com.qurtas.b2b.ui.m4.WishlistActivity
+import com.qurtas.b2b.ui.m5.SaveAddressOnProfileActivity
 import com.qurtas.b2b.ui.wallet.WalletActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.QurtasConstants
@@ -124,6 +125,12 @@ class MyProfileFragment : Fragment() {
         binding.clWishList.setOnClickListener {
             moveActivity(WishlistActivity())
         }
+
+        binding.clSavedAddresses.setOnClickListener {
+            moveActivity(SaveAddressOnProfileActivity())
+        }
+
+
     }
 
     private fun observeLogoutResponse() {

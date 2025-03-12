@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
@@ -14,6 +15,7 @@ import com.qurtas.b2b.databinding.FragmentCategoryBinding
 import com.qurtas.b2b.dataclass.SubCategoryRequest
 import com.qurtas.b2b.ui.m4.SearchActivity
 import com.qurtas.b2b.ui.m4.product_details.ProductActivity
+import com.qurtas.b2b.ui.m5.AddToCartActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
@@ -54,6 +56,7 @@ class CategoryFragment : Fragment() {
 
     private fun initControl() {
         binding.editTextSearch.setOnClickListener { moveActivity(SearchActivity()) }
+        binding.ivCart.setOnClickListener { moveActivity(AddToCartActivity()) }
     }
 
     private fun observer() {
@@ -68,8 +71,9 @@ class CategoryFragment : Fragment() {
                 is ApiResult.Success -> {
                     val categoryList = it.data.data
 
+
                     if (categoryList.isNotEmpty()) {
-                        log("CategoryFragment: Category ID" + categoryId)
+
                         val adapter = CategoryAdapter(categoryList, categoryId) { id, name ->
                             viewModel.getSubCategoryList(
                                 SharedPreference.get(requireContext()).accessToken.toString(),
@@ -104,6 +108,7 @@ class CategoryFragment : Fragment() {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {
+                    binding.tvDataNotFound.isVisible = it.data.data.isEmpty()
                     binding.rvCategoryItems.adapter =
                         SubCategoryItemAdapter(it.data.data) { subCategoryId: Int, categoryId: Int ->
                             SharedPreference.get(requireContext()).categoryId = categoryId

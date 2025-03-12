@@ -24,6 +24,7 @@ import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
 import com.qurtas.b2b.ui.m4.SearchActivity
 import com.qurtas.b2b.ui.m4.product_details.ProductActivity
 import com.qurtas.b2b.ui.m4.product_details.ProductDetailsActivity
+import com.qurtas.b2b.ui.m5.AddToCartActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
@@ -97,6 +98,9 @@ class HomeFragment : Fragment() {
 
 
     private fun initControl() {
+
+        binding.ivCart.setOnClickListener { moveActivity(AddToCartActivity()) }
+
         binding.tvSeeMore2.setOnClickListener {
             startActivity(
                 Intent(requireContext(), ProductActivity::class.java).putExtra(

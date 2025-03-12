@@ -22,6 +22,7 @@ import com.qurtas.b2b.ui.m4.FilterActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
+import com.qurtas.b2b.utils.log
 import com.qurtas.b2b.utils.onSearch
 import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.statusBarTransparent
@@ -47,6 +48,7 @@ class ProductActivity : AppCompatActivity() {
 //    private var discountRangeList: List<String>? = null
 
     var selectedSortPosition = -1
+    private lateinit var notifyDataAdapter: () -> Unit
 
     private val filterResultLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { it ->
@@ -60,6 +62,7 @@ class ProductActivity : AppCompatActivity() {
                 discount = it.data?.getStringExtra("discountRange") ?: ""
 
                 if (it.data?.getStringExtra("comeFrom") == "from_search") {
+                    binding.etSearchBar.setText(it.data?.getStringExtra("search_query"))
                     binding.etSearchBar.setText(it.data?.getStringExtra("search_query"))
                     searchProductApi(it.data?.getStringExtra("search_query") ?: "")
 
@@ -129,6 +132,8 @@ class ProductActivity : AppCompatActivity() {
 //        max_price = maxPrice!!,
 
         // hit api
+
+//        log((intent.getStringExtra("comeFrom").toString()))
         if (intent.getStringExtra("comeFrom") == "from_search") {
             binding.etSearchBar.setText(intent.getStringExtra("search_query"))
             searchProductApi(intent.getStringExtra("search_query") ?: "")
@@ -206,18 +211,23 @@ class ProductActivity : AppCompatActivity() {
                 is ApiResult.Success -> {
                     binding.tvNoDataFound.isVisible = it.data.data.isEmpty()
                     val adapter =
-                        SearchProductAdapter(it.data.data, onAddFavoriteCLick = { productId ->
-                            viewModel.addRemoveWishList(
-                                "Bearer " + SharedPreference.get(this).accessToken.toString(),
-                                request = AddOrRemoveWishlistRequest(product_id = productId),
-                            )
-                        }, onClickItem = { productId ->
-                            startActivity(
-                                Intent(this, ProductDetailsActivity::class.java).putExtra(
-                                    "productId", productId
+                        SearchProductAdapter(
+                            it.data.data,
+                            onAddFavoriteCLick = { productId, notifyAdapter ->
+                                notifyDataAdapter = notifyAdapter
+
+                                viewModel.addRemoveWishList(
+                                    "Bearer " + SharedPreference.get(this).accessToken.toString(),
+                                    request = AddOrRemoveWishlistRequest(product_id = productId),
                                 )
-                            )
-                        })
+                            },
+                            onClickItem = { productId ->
+                                startActivity(
+                                    Intent(this, ProductDetailsActivity::class.java).putExtra(
+                                        "productId", productId
+                                    )
+                                )
+                            })
                     binding.rvProduct.adapter = adapter
 //                    showToast(it.data.message)
                 }
@@ -282,13 +292,14 @@ class ProductActivity : AppCompatActivity() {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {
-                    subCategoryProductAndSearch(
-                        category_id = intent.getIntExtra("categoryId", 0) ?: 0,
-                        min_price = intent.getDoubleExtra("minPrice", 0.01),
-                        max_price = intent.getDoubleExtra("maxPrice", 1000.0),
-                        brand_id = intent.getIntegerArrayListExtra("brandList") ?: emptyList(),
-                        discount = intent.getStringExtra("discountRange")
-                    )
+                    /*  subCategoryProductAndSearch(
+                          category_id = intent.getIntExtra("categoryId", 0) ?: 0,
+                          min_price = intent.getDoubleExtra("minPrice", 0.01),
+                          max_price = intent.getDoubleExtra("maxPrice", 1000.0),
+                          brand_id = intent.getIntegerArrayListExtra("brandList") ?: emptyList(),
+                          discount = intent.getStringExtra("discountRange")
+                      )*/
+                    notifyDataAdapter()
                     showToast(it.data.message)
                 }
 
