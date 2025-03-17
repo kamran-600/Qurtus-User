@@ -54,6 +54,7 @@ class ProductDetailsActivity : AppCompatActivity() {
     private lateinit var dialog: AlertDialog
     private lateinit var notifyDataAdapter: () -> Unit
     private lateinit var productRemainingItem: String
+    private  lateinit var productCartoonRemainingItem:String
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -185,6 +186,8 @@ class ProductDetailsActivity : AppCompatActivity() {
             when (it) {
                 is ApiResult.Success -> {
                     //similar product list
+                    productCartoonRemainingItem = it.data.data.singleProductDetails.qty
+
                     similarProductList = it.data.data.similarproducts
                     val adapter = SimilarProductAdapter(similarProductList,
                         onAddFavoriteClick = { productId, notifyAdapter ->
@@ -216,7 +219,12 @@ class ProductDetailsActivity : AppCompatActivity() {
                     binding.apply {
                         Glide.with(this@ProductDetailsActivity)
                             .load(it.data.data.singleProductDetails.image).into(productImage)
-                        productRemainingItem = it.data.data.singleProductDetails.warehouse_Stock_quantity.update_unit.toString()
+                        productRemainingItem =
+                            it.data.data.singleProductDetails.warehouse_Stock_quantity.update_unit.toString()
+
+
+
+
                         tvProductName.text =
                             if (SharedPreference.get(this@ProductDetailsActivity).selectedLanguage == "ar") it.data.data.singleProductDetails.productName_ar else it.data.data.singleProductDetails.productName_en
                         tvProductAbout.text =
@@ -292,7 +300,7 @@ class ProductDetailsActivity : AppCompatActivity() {
             dialogBinding.continueBtn.text = "Buy Now"
         }
         dialogBinding.BuyIndividualUnitBtn.isSelected = true
-        dialogBinding.BuyCartonBtn.text = "Buy Carton (${productRemainingItem ?: 0} pieces)"
+        dialogBinding.BuyCartonBtn.text = "Buy Carton (${productCartoonRemainingItem ?: 0} pieces)"
 
         dialogBinding.ivClose.setOnClickListener {
             dialog.dismiss()
