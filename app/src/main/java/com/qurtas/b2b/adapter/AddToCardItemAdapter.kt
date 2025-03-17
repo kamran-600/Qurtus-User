@@ -38,21 +38,32 @@ class AddToCardItemAdapter(
         holder.binding.apply {
 //            tvCount.text = count.toString()
 
-            Glide.with(root.context).load(item.product_details.image).placeholder(R.drawable.placeholder_img).into(productImage)
-            tvProductName.text = if (SharedPreference.get(root.context).selectedLanguage == "ar") item.product_details.productName_ar else item.product_details.productName_en
-            productDescription.text = if (SharedPreference.get(root.context).selectedLanguage == "ar") item.product_details.productName_ar else item.product_details.productName_en
-            productVariant.text = item.product_details.product_feature.joinToString(", ") { it.name_en + " " + it.type_en }
+            Glide.with(root.context).load(item.product_details.image)
+                .placeholder(R.drawable.placeholder_img).into(productImage)
+            tvProductName.text =
+                if (SharedPreference.get(root.context).selectedLanguage == "ar") item.product_details.productName_ar else item.product_details.productName_en
+            productDescription.text =
+                if (SharedPreference.get(root.context).selectedLanguage == "ar") item.product_details.productName_ar else item.product_details.productName_en
+            productVariant.text =
+                item.product_details.product_feature.joinToString(", ") { it.name_en + " " + it.type_en }
 
-            productReturnPolicy.text = if (item.product_details.`return` == "0") item.product_details.days else item.product_details.days + " Days return available"
+            productReturnPolicy.text =
+                if (item.product_details.`return` == "0") item.product_details.days else item.product_details.days + " Days return available"
 //            productDeliveryDate.text=item.product_details.
-            tvPriceStrikethrough.text = if (item.orderType == "carton") item.product_details.cartonmrp + " د.ع" else item.product_details.mrp + " د.ع"
-            productPrice.text = if (item.orderType == "carton") item.product_details.cartonsellingprice + " د.ع" else item.product_details.selling_price + " د.ع"
+            tvPriceStrikethrough.text =
+                if (item.orderType == "carton") item.product_details.cartonmrp + " د.ع" else item.product_details.mrp + " د.ع"
+            productPrice.text =
+                if (item.orderType == "carton") (item.product_details.cartonsellingprice
+                    ?: "0") + " د.ع" else (item.product_details.selling_price ?: "0") + " د.ع"
 
-            tvCount.text = if (item.orderType == "carton") (item.qty / item.carter_qty).toString() else item.qty.toString()
+            tvCount.text =
+                if (item.orderType == "carton") (item.qty / item.carter_qty).toString() else item.qty.toString()
 
             tvPlus.setOnClickListener {
                 if (item.product_details.cart_qty_limit == (item.qty / item.carter_qty).toString()) {
-                    if (item.orderType == "carton")root.context.showToast("You can only add ${item.product_details.cart_qty_limit} Product") else root.context.showToast("You can only add ${item.product_details.cart_qty_limit} Corton")
+                    if (item.orderType == "carton") root.context.showToast("You can only add ${item.product_details.cart_qty_limit} Product") else root.context.showToast(
+                        "You can only add ${item.product_details.cart_qty_limit} Corton"
+                    )
                     return@setOnClickListener
                 }
                 itemIncrementDecrement(item.id, "increment", item.qty)

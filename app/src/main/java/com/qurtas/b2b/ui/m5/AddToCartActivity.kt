@@ -214,12 +214,13 @@ class AddToCartActivity : AppCompatActivity() {
                     val data = it.data.data
                     binding.cbUseLoyaltyPoint.text =
                         "Use Loyalty Points (" + data.loyalty_table.redeem_max_coin_points.toString() + ")"
+
                     binding.cbUseLoyaltyPoint.setOnClickListener {
-                        if (data.loyalty_status != "Active") {
+                        if (data.loyalty_status == "Active") {
+                            binding.cbUseLoyaltyPoint.isChecked == binding.cbUseLoyaltyPoint.isChecked.not()
+                        } else {
                             binding.cbUseLoyaltyPoint.isChecked = false
                             showToast("Loyalty points are temporarily disabled. Please try again later")
-                        } else {
-                            binding.cbUseLoyaltyPoint.isChecked == binding.cbUseLoyaltyPoint.isChecked.not()
 
                         }
                     }
