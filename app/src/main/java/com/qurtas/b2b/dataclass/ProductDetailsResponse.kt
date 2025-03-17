@@ -84,7 +84,7 @@ data class ProductDetailsResponse(
             val product_id: String,
             val product_image: List<ProductImage>,
             val productdetails: List<Productdetail>,
-            val qty: String,
+            val qty: String?,
             val `return`: String,
             val selling_price: String,
             val status: String,

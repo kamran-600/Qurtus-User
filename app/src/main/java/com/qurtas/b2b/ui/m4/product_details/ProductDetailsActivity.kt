@@ -54,7 +54,7 @@ class ProductDetailsActivity : AppCompatActivity() {
     private lateinit var dialog: AlertDialog
     private lateinit var notifyDataAdapter: () -> Unit
     private lateinit var productRemainingItem: String
-    private lateinit var productCartoonRemainingItem: String
+    private var productCartoonRemainingItem: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -300,6 +300,7 @@ class ProductDetailsActivity : AppCompatActivity() {
         // productCartoonRemainingItem is zero than  " BuyCartonBtn " is not visible
         dialogBinding.BuyCartonBtn.text = "Buy Carton (${productCartoonRemainingItem ?: 0} pieces)"
 
+        dialogBinding.BuyCartonBtn.isVisible = (productCartoonRemainingItem ?: 0) != 0
 
         if (key == "buyNow") {
             dialogBinding.continueBtn.text = "Buy Now"
