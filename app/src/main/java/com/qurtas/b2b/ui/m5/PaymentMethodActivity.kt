@@ -75,6 +75,8 @@ class PaymentMethodActivity : AppCompatActivity() {
     private fun initView() {
 
         walletViewModel.walletTransaction("Bearer " + sharedPreference.accessToken.toString())
+        categoryViewModel.creditPointHitApi("Bearer " + sharedPreference.accessToken.toString())
+
         binding.tvWalletAmount.text =
             if (SharedPreference.get(this).amount == "") "0 د.ع" else SharedPreference.get(this).amount + " د.ع"
 
@@ -89,7 +91,7 @@ class PaymentMethodActivity : AppCompatActivity() {
                 categoryViewModel.completePaymentHitApi(
                     accessToken = "Bearer " + sharedPreference.accessToken,
                     request = CompletePaymentRequest(
-                        Payment_status = "success",
+                        Payment_status = "complete",
                         online_transactionId = "transactionId" + randum(111111, 999999).toString(),
                         payment_method = selectedPaymentMethod,
                         unique_id = intent.getStringExtra("unique_transactionId")!!,
@@ -109,6 +111,31 @@ class PaymentMethodActivity : AppCompatActivity() {
     }
 
     private fun observer() {
+
+
+        categoryViewModel.creditPointResponse.observe(this) {
+            ProgressDialogUtils.getInstance().hideProgress()
+            when (it) {
+                is ApiResult.Success -> {
+                    binding.tvMyCreditsAmount.text = it.data.data.remaining_amount.toString()
+                }
+
+                is ApiResult.APIError -> {
+                    showToast(it.string)
+                }
+
+                is ApiResult.Error -> {
+                    showToast(it.exception.message.toString())
+                }
+
+                is ApiResult.Loading -> {
+                    ProgressDialogUtils.getInstance()
+                        .showProgress(this@PaymentMethodActivity, false)
+                }
+            }
+        }
+
+
 
         registerUserViewModel.uploadDocumentsResponse.observe(this) {
             ProgressDialogUtils.getInstance().hideProgress()
@@ -137,15 +164,11 @@ class PaymentMethodActivity : AppCompatActivity() {
             when (it) {
                 is ApiResult.Success -> {
                     showToast(it.data.message)
-                    /*val taskStackBuilder = TaskStackBuilder.create(this)
-                    taskStackBuilder.addNextIntentWithParentStack(Intent(this, MainActivity::class.java)) // Keeps `A`
-                    taskStackBuilder.addNextIntent(Intent(this, OrderPlacedSuccessfulActivity::class.java).putExtra("orderSuccessData", it.data.data)) // Adds `E`
-                    taskStackBuilder.startActivities()*/
                     startActivity(
                         Intent(
                             this@PaymentMethodActivity,
                             OrderPlacedSuccessfulActivity::class.java
-                        ).putExtra("orderSuccessData", it.data.data)
+                        ).putExtra("unique_transactionId", it.data.data.unique_transactionId)
                     )
                     finishAffinity()
                 }

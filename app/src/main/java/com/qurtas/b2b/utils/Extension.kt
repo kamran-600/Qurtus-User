@@ -29,6 +29,7 @@ import android.content.Context
 import android.widget.Toast
 import java.io.File
 import android.location.Location
+import android.location.LocationManager
 import android.os.Build
 import com.google.android.gms.location.LocationServices
 import android.os.Looper
@@ -60,6 +61,11 @@ fun Context.getLatLong(callback: (Double?, Double?) -> Unit) {
     )
 }
 
+
+fun Context.isGpsEnabled(): Boolean {
+    val locationManager = this.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+    return locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)
+}
 
 
 inline fun <reified T> AppCompatActivity.getParcelableExtra(name: String): T? {

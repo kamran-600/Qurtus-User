@@ -36,12 +36,13 @@ import com.qurtas.b2b.dataclass.CartIncrementDecrementRequest
 import com.qurtas.b2b.dataclass.CartIncrementDecrementResponse
 import com.qurtas.b2b.dataclass.CompletePaymentRequest
 import com.qurtas.b2b.dataclass.CompletePaymentResponse
+import com.qurtas.b2b.dataclass.CreditPointResponse
 import com.qurtas.b2b.dataclass.DeleteAddressResponse
 import com.qurtas.b2b.dataclass.EditAddressResponse
 import com.qurtas.b2b.dataclass.GeneratePdfResponse
 import com.qurtas.b2b.dataclass.GetAllAddressResponse
-import com.qurtas.b2b.dataclass.LoyaltyPointRequest
 import com.qurtas.b2b.dataclass.LoyaltyPointResponse
+import com.qurtas.b2b.dataclass.OrderCompleteStatusResponse
 import com.qurtas.b2b.dataclass.PlacedOrderRequest
 import com.qurtas.b2b.dataclass.PlacedOrderResponse
 import com.qurtas.b2b.dataclass.ProductBrandListResponse
@@ -277,6 +278,14 @@ interface ApiService {
         @Path("id") id: Int,
     ): Response<DeleteAddressResponse>
 
+
+    //get all data after payment successful
+    @GET(QurtasConstants.orderCompleteStatus + "/{orderId}")
+    suspend fun orderCompleteStatus(
+        @Header("Authorization") token: String,
+        @Path("orderId") orderId: String,
+    ): Response<OrderCompleteStatusResponse>
+
     @POST(QurtasConstants.userUpdateAddress)
     suspend fun userUpdateAddress(
         @Header("Authorization") token: String,
@@ -297,7 +306,6 @@ interface ApiService {
     ): Response<PlacedOrderResponse>
 
 
-
     @POST(QurtasConstants.completePayment)
     suspend fun completePayment(
         @Header("Authorization") token: String,
@@ -309,6 +317,11 @@ interface ApiService {
         @Header("Authorization") token: String
     ): Response<LoyaltyPointResponse>
 
+
+    @GET(QurtasConstants.creditPoint)
+    suspend fun creditPoint(
+        @Header("Authorization") token: String
+    ): Response<CreditPointResponse>
 
 
 }

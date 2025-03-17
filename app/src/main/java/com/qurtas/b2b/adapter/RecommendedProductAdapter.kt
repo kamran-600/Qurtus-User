@@ -34,7 +34,7 @@ class RecommendedProductAdapter(
         val item = list[position]
         holder.binding.apply {
 
-            if (SharedPreference.get(root.context).profileStatus == 1) {
+            if (SharedPreference.get(root.context).userProfileStatus == 1) {
                 tvPrice.isVisible = true
                 tvPriceStrikethrough.isVisible = true
                 tvSold.isVisible = true
@@ -51,8 +51,8 @@ class RecommendedProductAdapter(
             tvSold.text = "Sold ${item.qtysold}"
             tvPrice.text = "${item.selling_price}د.ع "
             tvItemDiscount.text = "${(item.discount ?: "0")} % OFF"
-            tvItemCount.text =
-                (item.qty ?: "0") + " ${root.context.getString(R.string.units_left_hurry)}"
+//            tvItemCount.text = (item.warehouse_Stock_quantity.qty ?: 0).toString() + " ${root.context.getString(R.string.units_left_hurry)}"
+            tvItemCount.text = (item.warehouse_Stock_quantity.update_unit ?: 0).toString() + " ${root.context.getString(R.string.units_left_hurry)}"
             tvPriceStrikethrough.text = "${item.mrp} د.ع "
 
             root.setOnClickListener {

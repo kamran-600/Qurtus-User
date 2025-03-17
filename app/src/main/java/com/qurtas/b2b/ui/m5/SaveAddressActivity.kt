@@ -1,9 +1,13 @@
 package com.qurtas.b2b.ui.m5
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Bundle
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import com.qurtas.b2b.adapter.SaveAddressAdapter
 import com.qurtas.b2b.databinding.ActivitySaveAddressBinding
@@ -15,6 +19,7 @@ import com.qurtas.b2b.utils.SharedPreference
 import com.qurtas.b2b.utils.enableTranslateActivityAnimation
 import com.qurtas.b2b.utils.getParcelableExtra
 import com.qurtas.b2b.utils.moveActivity
+import com.qurtas.b2b.utils.openAppInfo
 import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.statusBarTransparent
 import dagger.hilt.android.AndroidEntryPoint
@@ -58,7 +63,27 @@ class SaveAddressActivity : AppCompatActivity() {
     private fun initControl() {
         binding.ivBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
-        binding.BtnAddNewAddress.setOnClickListener { moveActivity(NewAddressActivity()) }
+        binding.BtnAddNewAddress.setOnClickListener {
+
+            if (ContextCompat.checkSelfPermission(
+                    this,
+                    Manifest.permission.ACCESS_FINE_LOCATION
+                ) != PackageManager.PERMISSION_GRANTED
+            ) {
+                locationPermissionLauncher.launch(
+                    arrayOf(
+                        Manifest.permission.ACCESS_FINE_LOCATION,
+                        Manifest.permission.ACCESS_COARSE_LOCATION
+                    )
+                )
+            } else {
+                moveActivity(MapActivity())
+
+            }
+
+        }
+
+
         binding.btnProceed.setOnClickListener {
             if (placedOrderRequest.address_id > 0) {
                 categoryViewModel.placeOrderHitApi(
@@ -150,5 +175,23 @@ class SaveAddressActivity : AppCompatActivity() {
         categoryViewModel.getAllAddressHitApi(accessToken = "Bearer " + sharedPreference.accessToken)
 
     }
+
+
+    private val locationPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { permMap ->
+            if (permMap.any { it.value }) {
+                moveActivity(MapActivity())
+            } else {
+                showToast("Please Allow Location Permission")
+                if (shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_FINE_LOCATION) || shouldShowRequestPermissionRationale(
+                        Manifest.permission.ACCESS_COARSE_LOCATION
+                    )
+                ) {
+                    return@registerForActivityResult
+                }
+                openAppInfo()
+            }
+        }
+
 
 }

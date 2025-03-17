@@ -130,7 +130,7 @@ class LoginFragment : Fragment() {
             when (it) {
                 is ApiResult.Success -> {
 
-                    sharedPreference.profileStatus = it.data.data.is_user_verified
+                    sharedPreference.userProfileStatus = it.data.data.is_user_verified
                     sharedPreference.userName = it.data.data.name
                     sharedPreference.userProfile = it.data.data.profile_image
                     sharedPreference.userPhoneNoWithCountryCode =

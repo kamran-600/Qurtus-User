@@ -12,7 +12,6 @@ import com.qurtas.b2b.adapter.SimilarProductItemsYouMissedAdapter
 import com.qurtas.b2b.databinding.ActivityAddToCartBinding
 import com.qurtas.b2b.dataclass.AddOrRemoveWishlistRequest
 import com.qurtas.b2b.dataclass.CartIncrementDecrementRequest
-import com.qurtas.b2b.dataclass.LoyaltyPointRequest
 import com.qurtas.b2b.dataclass.PlacedOrderRequest
 import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
 import com.qurtas.b2b.fragments.home.HomeViewModel
@@ -113,10 +112,14 @@ class AddToCartActivity : AppCompatActivity() {
                 is ApiResult.Success -> {
                     val data = it.data.data
                     if (data.products.isEmpty()) {
-                        showToast("Cart is empty")
-                        finish()
-                    } else {
+                        binding.tvNoItemFound.isVisible = true
+                        binding.nestedScrollView.isVisible = false
+                        binding.cvButton.isVisible = false
 
+                    } else {
+                        binding.tvNoItemFound.isVisible = false
+                        binding.nestedScrollView.isVisible = true
+                        binding.cvButton.isVisible = true
                         //cart item
                         binding.rvAddToCardItem.adapter =
                             AddToCardItemAdapter(data.products) { itemId, updateKey, qtyCount ->
@@ -208,7 +211,19 @@ class AddToCartActivity : AppCompatActivity() {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {
-                    binding.cbUseLoyaltyPoint.isChecked = it.data.data.loyalty_status == "Active"
+                    val data = it.data.data
+                    binding.cbUseLoyaltyPoint.text =
+                        "Use Loyalty Points (" + data.loyalty_table.redeem_max_coin_points.toString() + ")"
+                    binding.cbUseLoyaltyPoint.setOnClickListener {
+                        if (data.loyalty_status != "Active") {
+                            binding.cbUseLoyaltyPoint.isChecked = false
+                            showToast("Loyalty points are temporarily disabled. Please try again later")
+                        } else {
+                            binding.cbUseLoyaltyPoint.isChecked == binding.cbUseLoyaltyPoint.isChecked.not()
+
+                        }
+                    }
+
                 }
 
                 is ApiResult.APIError -> {

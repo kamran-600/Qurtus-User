@@ -13,7 +13,7 @@ import com.qurtas.b2b.utils.SharedPreference
 
 class SearchProductAdapter(
     private val searchList: List<ProductSearchResponse.Data>,
-    val onAddFavoriteCLick: (productId: String,notifyAdapter: () -> Unit) -> Unit,
+    val onAddFavoriteCLick: (productId: String, notifyAdapter: () -> Unit) -> Unit,
     val onClickItem: (productId: String) -> Unit
 ) : RecyclerView.Adapter<SearchProductAdapter.HomeViewHolder>() {
 
@@ -33,7 +33,7 @@ class SearchProductAdapter(
     override fun onBindViewHolder(holder: HomeViewHolder, position: Int) {
         val item = searchList[position]
         holder.binding.apply {
-            if (SharedPreference.get(root.context).profileStatus == 1) {
+            if (SharedPreference.get(root.context).userProfileStatus == 1) {
                 tvPrice.isVisible = true
                 tvPriceStrikethrough.isVisible = true
                 tvSold.isVisible = true
@@ -53,11 +53,11 @@ class SearchProductAdapter(
             tvSold.text = "Sold ${item.qtysold}"
             tvItemDiscount.text = "${item.discount} % OFF"
             tvItemCount.text =
-                (item.qty ?: "0") + " " + root.context.getString(R.string.units_left_hurry)
+                (item.warehouse_Stock_quantity.update_unit ?: 0).toString() + " " + root.context.getString(R.string.units_left_hurry)
 
 
             ivAddFavorite.setOnClickListener {
-                onAddFavoriteCLick(item.id.toString()){
+                onAddFavoriteCLick(item.id.toString()) {
                     Log.d("TAG", "called in adapter")
                     if (item.wishListStatus == 0) {
                         item.wishListStatus = 1

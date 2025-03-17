@@ -1,7 +1,6 @@
 package com.qurtas.b2b.fragments.verifyotp
 
 import android.app.Dialog
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.os.CountDownTimer
@@ -13,21 +12,15 @@ import android.text.style.UnderlineSpan
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
-import androidx.appcompat.widget.AppCompatButton
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.replace
 import androidx.fragment.app.viewModels
 import com.pixplicity.easyprefs.library.Prefs
 import com.qurtas.b2b.R
 import com.qurtas.b2b.activity.MainActivity
-import com.qurtas.b2b.databinding.DialogLocationPermissionBinding
 import com.qurtas.b2b.databinding.FragmentVerifyOtpBinding
 import com.qurtas.b2b.databinding.SuccessDialogBinding
-import com.qurtas.b2b.dataclass.LoginRequest
 import com.qurtas.b2b.dataclass.ResendOtpRequest
 import com.qurtas.b2b.dataclass.VerifyOtpRequest
 import com.qurtas.b2b.fragments.login.LoginFragment
@@ -36,7 +29,6 @@ import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.QurtasConstants
 import com.qurtas.b2b.utils.SharedPreference
 import com.qurtas.b2b.utils.Utils
-import com.qurtas.b2b.utils.moveToPreviousPage
 import com.qurtas.b2b.utils.showToast
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -134,7 +126,7 @@ class VerifyOtpFragment : Fragment() {
                 is ApiResult.Success -> {
                     Prefs.putString(QurtasConstants.ACCESS_TOKEN, it.data.data.access_token)
                     SharedPreference.get(requireContext()).accessToken = it.data.data.access_token
-                    SharedPreference.get(requireContext()).profileStatus =
+                    SharedPreference.get(requireContext()).userProfileStatus =
                         it.data.data.is_user_verified
 
                     showLoading(false)

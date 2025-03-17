@@ -20,8 +20,6 @@ import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
-import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
-import com.facebook.AccessToken
 import com.facebook.CallbackManager
 import com.facebook.FacebookCallback
 import com.facebook.FacebookException
@@ -54,7 +52,6 @@ import dagger.hilt.android.AndroidEntryPoint
 import com.qurtas.b2b.GoogleSignInUtils
 import com.qurtas.b2b.activity.MainActivity
 import com.qurtas.b2b.dataclass.SocialSignUpRequest
-import com.qurtas.b2b.fragments.home.HomeFragment
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
 import com.qurtas.b2b.utils.getLatLong
@@ -449,7 +446,7 @@ class RegisterUserFragment : Fragment() {
                 is ApiResult.Success -> {
                     showToast(it.data.message.toString())
                     SharedPreference.get(requireContext()).accessToken = it.data.data?.accessToken
-                    SharedPreference.get(requireContext()).profileStatus =
+                    SharedPreference.get(requireContext()).userProfileStatus =
                         it.data.data?.isUserVerified
                     SharedPreference.get(requireContext()).userName = it.data.data?.name
                     SharedPreference.get(requireContext()).userProfile = it.data.data?.profileImage

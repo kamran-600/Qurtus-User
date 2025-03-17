@@ -4,6 +4,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.qurtas.b2b.databinding.PromocodeItemBinding
 import com.qurtas.b2b.dataclass.GetPromoCodeListResponse
+import com.qurtas.b2b.utils.SharedPreference
 import java.text.SimpleDateFormat
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -36,6 +37,8 @@ class PromoCodeAdapter(
         holder.binding.apply {
 
             tvVoucher.text = item?.coupon_code
+            tvFirstPurchase.text =
+                if (SharedPreference.get(root.context).selectedLanguage == "ar") item?.title_ar else item?.title_en
 
             tvValidUntilDate.text = formatValidUntil(item?.end_date)
             tvOfferOnCoupon.text =

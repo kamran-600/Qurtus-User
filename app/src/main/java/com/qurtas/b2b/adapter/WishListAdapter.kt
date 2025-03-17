@@ -33,7 +33,7 @@ class WishListAdapter(
         val item = wishList[position]
         holder.binding.apply {
             ivAddFavorite.setImageResource(R.drawable.heart_fill)
-            if (SharedPreference.get(root.context).profileStatus == 1) {
+            if (SharedPreference.get(root.context).userProfileStatus == 1) {
                 tvPrice.isVisible = true
                 tvPriceStrikethrough.isVisible = true
                 tvSold.isVisible = true
@@ -52,8 +52,8 @@ class WishListAdapter(
                 tvPriceStrikethrough.text = productItem.mrp
                 tvSold.text = "Sold ${productItem.qtysold}"
                 tvItemDiscount.text = "${(productItem.discount ?: "0")} % OFF"
-                tvItemCount.text = (productItem.qty
-                    ?: "0") + " " + root.context.getString(R.string.units_left_hurry)
+                tvItemCount.text = (productItem.warehouse_Stock_quantity.update_unit
+                    ?: 0).toString() + " " + root.context.getString(R.string.units_left_hurry)
 
 
 

@@ -17,6 +17,7 @@
 
 
     <FrameLayout
+        android:id="@+id/frameLayout"
         android:layout_width="130dp"
         android:layout_height="110dp"
         android:layout_marginStart="12dp"
@@ -49,6 +50,7 @@
         android:layout_marginStart="12dp"
         android:layout_marginTop="8dp"
         android:text="Zara"
+        android:textSize="17sp"
         app:layout_constraintEnd_toStartOf="@id/productPrice"
         app:layout_constraintStart_toEndOf="@id/productImage"
         app:layout_constraintTop_toTopOf="@id/productImage" />
@@ -133,7 +135,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="13dp"
-        android:layout_marginTop="15dp"
+        android:layout_marginTop="10dp"
         android:fontFamily="@font/outfit_regular"
         android:text="14 Days return available"
         android:textColor="#0873D5"
@@ -146,7 +148,7 @@
         android:id="@+id/productDeliveryDate"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="3dp"
+        android:layout_marginTop="5dp"
         android:fontFamily="@font/outfit_regular"
         android:text="Delivery by 12/12/2024"
         android:textColor="#99000000"

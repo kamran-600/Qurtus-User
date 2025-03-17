@@ -48,6 +48,8 @@ android {
 dependencies {
     implementation(libs.play.services.location)
     implementation(libs.smart.reply.common)
+    implementation(libs.play.services.maps)
+    implementation(libs.places)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)

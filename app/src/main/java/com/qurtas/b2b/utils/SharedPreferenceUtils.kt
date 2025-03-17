@@ -61,7 +61,7 @@ class SharedPreference(context: Context) {
         set(value) = preference.set("amount", value)
 
 
-    var profileStatus: Int?
+    var userProfileStatus: Int?
         get() = preference["profileStatus"]
         set(value) = preference.set("profileStatus", value)
 

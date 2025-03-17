@@ -31,7 +31,7 @@ data class CompletePaymentResponse(
         val shipping_charge: String?,
         val tax: String?,
         val total_mrp: String?,
-        val unique_transactionId: String?,
+        val unique_transactionId: String,
         val updated_at: String?,
         val use_loyality: String?,
         val users_id: Int

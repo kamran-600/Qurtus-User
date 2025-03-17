@@ -7,7 +7,6 @@ import com.bumptech.glide.Glide
 import com.qurtas.b2b.R
 import com.qurtas.b2b.databinding.ListItemHomeAllBinding
 import com.qurtas.b2b.dataclass.ProductBySubCategoryResponse
-import com.qurtas.b2b.dataclass.ProductSearchResponse
 import com.qurtas.b2b.utils.SharedPreference
 
 class ProductAdapter(
@@ -46,7 +45,7 @@ class ProductAdapter(
             tvPrice.text = item.selling_price + " د.ع"
             tvPriceStrikethrough.text = item.mrp
             tvItemCount.text =
-                (item.qty ?: "0") + " " + root.context.getString(R.string.units_left_hurry)
+                (item.warehouse_Stock_quantity.update_unit ?: 0).toString() + " " + root.context.getString(R.string.units_left_hurry)
             tvItemDiscount.text = "${(item.discount ?: "0")} % OFF"
 
 
@@ -54,7 +53,7 @@ class ProductAdapter(
                 R.drawable.heart
             )
 
-            if (SharedPreference.get(root.context).profileStatus == 1) {
+            if (SharedPreference.get(root.context).userProfileStatus == 1) {
                 tvPrice.isVisible = true
                 tvPriceStrikethrough.isVisible = true
                 tvSold.isVisible = true

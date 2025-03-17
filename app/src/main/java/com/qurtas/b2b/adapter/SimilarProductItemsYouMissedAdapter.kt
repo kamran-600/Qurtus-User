@@ -38,7 +38,7 @@ class SimilarProductItemsYouMissedAdapter(
         val item = similarProductList?.get(position)
         holder.binding.apply {
 
-            if (SharedPreference.get(root.context).profileStatus == 1) {
+            if (SharedPreference.get(root.context).userProfileStatus == 1) {
                 tvPrice.isVisible = true
                 tvPriceStrikethrough.isVisible = true
                 tvPriceStrikethrough.isVisible = true

@@ -2,10 +2,14 @@ package com.qurtas.b2b.ui.m5
 
 import android.app.Activity
 import android.content.Intent
+import android.location.Address
+import android.location.Geocoder
+import android.os.Build
 import android.os.Bundle
 import android.text.InputFilter.LengthFilter
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.gms.maps.model.LatLng
 import com.qurtas.b2b.R
 import com.qurtas.b2b.databinding.ActivityNewAddressBinding
 import com.qurtas.b2b.dataclass.AddNewAddressRequest
@@ -23,6 +27,8 @@ import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.spaceInputFilter
 import com.qurtas.b2b.utils.statusBarTransparentBlack
 import dagger.hilt.android.AndroidEntryPoint
+import java.io.IOException
+import java.util.Locale
 
 
 @AndroidEntryPoint
@@ -33,6 +39,9 @@ class NewAddressActivity : AppCompatActivity() {
     private val sharedPreference by lazy {
         SharedPreference.get(this)
     }
+
+    private var latitude: Double = 0.0
+    private var longitude: Double = 0.0
 
     private var addressType: String? = null
 
@@ -69,6 +78,60 @@ class NewAddressActivity : AppCompatActivity() {
         }
 
 
+        if (intent.hasExtra("lat")) {
+            latitude = intent.getDoubleExtra("lat", 0.0)
+            longitude = intent.getDoubleExtra("long", 0.0)
+            updateAddress(
+                LatLng(
+                    latitude,
+                    longitude
+                )
+            )
+        }
+
+
+    }
+
+    private fun updateAddress(latLng: LatLng) {
+        val geocoder = Geocoder(this, Locale.getDefault())
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                geocoder.getFromLocation(
+                    latLng.latitude,
+                    latLng.longitude,
+                    1
+                ) { addresses: List<Address>? ->
+
+                    if (!addresses.isNullOrEmpty()) {
+                        val address = addresses[0].getAddressLine(0)
+
+                        binding.etAddress.setText(address)
+                        binding.etLocalityTown.setText(addresses[0].locality)
+                        binding.etCityDistrict.setText(addresses[0].subAdminArea)
+                        binding.etState.setText(addresses[0].adminArea)
+                        binding.etPINCode.setText(addresses[0].postalCode)
+
+
+                    }
+                }
+            } else {
+                val addresses = geocoder.getFromLocation(latLng.latitude, latLng.longitude, 1)
+
+                if (!addresses.isNullOrEmpty()) {
+                    val address = addresses[0].getAddressLine(0)
+
+                    binding.etAddress.setText(address)
+                    binding.etLocalityTown.setText(addresses[0].locality)
+                    binding.etCityDistrict.setText(addresses[0].subAdminArea)
+                    binding.etState.setText(addresses[0].adminArea)
+                    binding.etPINCode.setText(addresses[0].postalCode)
+
+                }
+            }
+
+        } catch (e: IOException) {
+            e.printStackTrace()
+        }
     }
 
 
@@ -78,45 +141,45 @@ class NewAddressActivity : AppCompatActivity() {
 
         binding.btnAddAddress.setOnClickListener {
             if (isValid()) {
-                this.getLatLong { lat, long ->
 
-                    if (intent.getStringExtra("key") == "editAddress" || intent.getStringExtra("key") == "editAddressFromProfile") {
-                        categoryViewModel.userUpdateAddressHitApi(
-                            accessToken = "Bearer " + sharedPreference.accessToken,
-                            request = UpdateAddressRequest(
-                                address = binding.etAddress.text.toString(),
-                                address_id = intent.getIntExtra("addressId", 0),
-                                city = binding.etCityDistrict.text.toString(),
-                                default = if (binding.cbMakeThisDefaultAddress.isChecked) 1 else 0,
-                                email = binding.etEmailID.text.toString(),
-                                latitude = lat.toString(),
-                                locality_town = binding.etLocalityTown.text.toString(),
-                                longitude = long.toString(),
-                                name = binding.etFullName.text.toString(),
-                                pincode = binding.etPINCode.text.toString(),
-                                save_as_address = if (binding.tvHome.isSelected) "Home" else if (binding.tvWork.isSelected) "Work" else "Other",
-                                state = binding.etState.text.toString()
-                            )
+
+                if (intent.getStringExtra("key") == "editAddress" || intent.getStringExtra("key") == "editAddressFromProfile") {
+                    categoryViewModel.userUpdateAddressHitApi(
+                        accessToken = "Bearer " + sharedPreference.accessToken,
+                        request = UpdateAddressRequest(
+                            address = binding.etAddress.text.toString(),
+                            address_id = intent.getIntExtra("addressId", 0),
+                            city = binding.etCityDistrict.text.toString(),
+                            default = if (binding.cbMakeThisDefaultAddress.isChecked) 1 else 0,
+                            email = binding.etEmailID.text.toString(),
+                            latitude = latitude.toString(),
+                            locality_town = binding.etLocalityTown.text.toString(),
+                            longitude = longitude.toString(),
+                            name = binding.etFullName.text.toString(),
+                            pincode = binding.etPINCode.text.toString(),
+                            save_as_address = if (binding.tvHome.isSelected) "Home" else if (binding.tvWork.isSelected) "Work" else "Other",
+                            state = binding.etState.text.toString()
                         )
-                    } else {
-                        categoryViewModel.addNewAddressHitApi(
-                            accessToken = "Bearer " + sharedPreference.accessToken,
-                            request = AddNewAddressRequest(
-                                address = binding.etAddress.text.toString(),
-                                city = binding.etCityDistrict.text.toString(),
-                                default = if (binding.cbMakeThisDefaultAddress.isChecked) 1 else 0,
-                                email = binding.etEmailID.text.toString(),
-                                latitude = lat.toString(),
-                                locality_town = binding.etLocalityTown.text.toString(),
-                                longitude = long.toString(),
-                                name = binding.etFullName.text.toString(),
-                                pincode = binding.etPINCode.text.toString(),
-                                save_as_address = if (binding.tvHome.isSelected) "Home" else if (binding.tvWork.isSelected) "Work" else "Other",
-                                state = binding.etState.text.toString()
-                            )
+                    )
+                } else {
+                    categoryViewModel.addNewAddressHitApi(
+                        accessToken = "Bearer " + sharedPreference.accessToken,
+                        request = AddNewAddressRequest(
+                            address = binding.etAddress.text.toString(),
+                            city = binding.etCityDistrict.text.toString(),
+                            default = if (binding.cbMakeThisDefaultAddress.isChecked) 1 else 0,
+                            email = binding.etEmailID.text.toString(),
+                            latitude = latitude.toString(),
+                            locality_town = binding.etLocalityTown.text.toString(),
+                            longitude = longitude.toString(),
+                            name = binding.etFullName.text.toString(),
+                            pincode = binding.etPINCode.text.toString(),
+                            save_as_address = if (binding.tvHome.isSelected) "Home" else if (binding.tvWork.isSelected) "Work" else "Other",
+                            state = binding.etState.text.toString()
                         )
-                    }
+                    )
                 }
+
 
             }
         }
@@ -175,6 +238,10 @@ class NewAddressActivity : AppCompatActivity() {
                         etCityDistrict.setText(it.data.data.city)
                         etState.setText(it.data.data.state)
 
+                        latitude = it.data.data.let.toDouble()
+                        longitude = it.data.data.long.toDouble()
+
+
                         cbMakeThisDefaultAddress.isChecked = it.data.data.default_address == "1"
                         tvHome.isSelected = it.data.data.save_as_address == "Home"
                         tvWork.isSelected = it.data.data.save_as_address == "Work"
@@ -213,7 +280,7 @@ class NewAddressActivity : AppCompatActivity() {
             when (it) {
                 is ApiResult.Success -> {
                     showToast(it.data.message)
-                    if (intent.getStringExtra("key") == "newAddress") {
+                    if (intent.getStringExtra("newAddressProfile") == "newAddressProfile") {
                         startActivity(Intent(this, SaveAddressOnProfileActivity::class.java).apply {
                             flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
                         })

@@ -47,6 +47,9 @@ class ProductDetailsActivity : AppCompatActivity() {
     private val homeViewModel by viewModels<HomeViewModel>()
     private lateinit var imageList: ArrayList<String>
     private lateinit var similarProductList: List<ProductDetailsResponse.Data.Similarproduct>
+    private val sharedPreference by lazy {
+        SharedPreference.get(this)
+    }
 
     private lateinit var dialog: AlertDialog
     private lateinit var notifyDataAdapter: () -> Unit
@@ -77,6 +80,16 @@ class ProductDetailsActivity : AppCompatActivity() {
             binding.nestedScrollView.smoothScrollTo(0, binding.tvSimilarProducts.top)
         }
 
+
+        if (sharedPreference.userProfileStatus == 0) {
+            binding.tvPrice.visibility = View.INVISIBLE
+            binding.tvPriceStrikethrough.visibility = View.INVISIBLE
+            binding.vLine7.visibility = View.INVISIBLE
+            binding.tvOfflinePrice.visibility = View.INVISIBLE
+            binding.tvOfflinePriceTxt.visibility = View.INVISIBLE
+        }
+
+
     }
 
 
@@ -88,8 +101,24 @@ class ProductDetailsActivity : AppCompatActivity() {
 
         binding.tvAddressChange.setOnClickListener { openChangeAddressDialog() }
         binding.ivWishlist.setOnClickListener { moveActivity(WishlistActivity()) }
-        binding.tvAddToCard.setOnClickListener { openDialog() }
-        binding.tvBuyNow.setOnClickListener { openDialog("buyNow") }
+
+
+        binding.tvAddToCard.setOnClickListener {
+            if (sharedPreference.userProfileStatus == 1) {
+                openDialog()
+            } else {
+                showToast("Your account is not verify by admin")
+            }
+        }
+        binding.tvBuyNow.setOnClickListener {
+            if (sharedPreference.userProfileStatus == 1) {
+                openDialog("buyNow")
+            } else {
+                showToast("Your account is not verify by admin")
+            }
+        }
+
+
         binding.productImage.setOnClickListener {
             startActivity(
                 Intent(
@@ -187,7 +216,7 @@ class ProductDetailsActivity : AppCompatActivity() {
                     binding.apply {
                         Glide.with(this@ProductDetailsActivity)
                             .load(it.data.data.singleProductDetails.image).into(productImage)
-                        productRemainingItem = it.data.data.singleProductDetails.qty.toString()
+                        productRemainingItem = it.data.data.singleProductDetails.warehouse_Stock_quantity.update_unit.toString()
                         tvProductName.text =
                             if (SharedPreference.get(this@ProductDetailsActivity).selectedLanguage == "ar") it.data.data.singleProductDetails.productName_ar else it.data.data.singleProductDetails.productName_en
                         tvProductAbout.text =
@@ -198,7 +227,7 @@ class ProductDetailsActivity : AppCompatActivity() {
                             it.data.data.singleProductDetails.direct_price + " د.ع"
                         tvReturnAvailable.text =
                             if (it.data.data.singleProductDetails.`return` == "0") it.data.data.singleProductDetails.days else it.data.data.singleProductDetails.days + " Days Return\nAvailable"
-                        quantityAvailability(it.data.data.singleProductDetails.qty)
+                        quantityAvailability(it.data.data.singleProductDetails.warehouse_Stock_quantity.update_unit)
                         tvPercentageOffer.text =
                             (it.data.data.singleProductDetails.discount ?: "0") + "% Off"
 //                      product description list

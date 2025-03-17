@@ -2,6 +2,7 @@ package com.qurtas.b2b.dataclass
 
 import java.io.Serializable
 import android.os.Parcelable
+import com.qurtas.b2b.dataclass.WishListDisplayResponse.Data.Product.WarehouseStockQuantity
 import kotlinx.parcelize.Parcelize
 
 data class ProductDetailsResponse(
@@ -13,7 +14,6 @@ data class ProductDetailsResponse(
         val similarproducts: List<Similarproduct>,
         val singleProductDetails: SingleProductDetails
     ) {
-
         @Parcelize
         data class Similarproduct(
             val about: String?,
@@ -25,10 +25,11 @@ data class ProductDetailsResponse(
             val created_at: String,
             val days: String,
             val deleted_at: String?,
+//            val description_en: String?,
             val description_ar: String,
-            val description_en: String,
+            val description_en: String?,
             val direct_price: String,
-            val discount: String?,
+            val discount: String,
             val id: Int,
             val image: String,
             val mrp: String,
@@ -42,16 +43,31 @@ data class ProductDetailsResponse(
             val status: String,
             val subcategory_id: Int,
             val updated_at: String,
+            val warehouse_Stock_quantity: WarehouseStockQuantity?,
             var wishListStatus: Int
-        ):Parcelable
+        ) : Parcelable {
+            @Parcelize
+            data class WarehouseStockQuantity(
+                val created_at: String?,
+                val id: Int?,
+                val next_stock: String?,
+                val product_id: Int?,
+                val qty: Int?,
+                val status: Int?,
+                val threshold: Int?,
+                val update_unit: String?,
+                val updated_at: String?,
+                val warehouse_id: Int?
+            ) : Parcelable
+        }
 
         data class SingleProductDetails(
             val about: String?,
             val aboutproducts: List<Aboutproduct>,
             val brand_id: Int,
             val cart_qty_limit: String,
-            val cartonmrp: String?,
-            val cartonsellingprice: String?,
+            val cartonmrp: String,
+            val cartonsellingprice: String,
             val category_id: Int,
             val created_at: String,
             val days: String,
@@ -68,12 +84,13 @@ data class ProductDetailsResponse(
             val product_id: String,
             val product_image: List<ProductImage>,
             val productdetails: List<Productdetail>,
-            val qty: String?,
+            val qty: String,
             val `return`: String,
             val selling_price: String,
             val status: String,
             val subcategory_id: Int,
-            val updated_at: String
+            val updated_at: String,
+            val warehouse_Stock_quantity: WarehouseStockQuantity
         ) {
             data class Aboutproduct(
                 val about_ar: String,
@@ -104,6 +121,19 @@ data class ProductDetailsResponse(
                 val type_ar: String,
                 val type_en: String,
                 val updated_at: String
+            )
+
+            data class WarehouseStockQuantity(
+                val created_at: String,
+                val id: Int,
+                val next_stock: String,
+                val product_id: Int,
+                val qty: Int,
+                val status: Int,
+                val threshold: Int,
+                val update_unit: String?,
+                val updated_at: String,
+                val warehouse_id: Int
             )
         }
     }

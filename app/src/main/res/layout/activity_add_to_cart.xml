@@ -71,18 +71,18 @@
             android:layout_height="1dp"
             android:background="#4DFFFFFF"
             app:layout_constraintBottom_toBottomOf="@id/tvAddress"
-            app:layout_constraintEnd_toStartOf="@id/tvAddresss"
+            app:layout_constraintEnd_toStartOf="@id/tvPayment"
             app:layout_constraintStart_toEndOf="@id/tvAddress"
             app:layout_constraintTop_toTopOf="@id/tvAddress" />
 
 
         <TextView
-            android:id="@+id/tvAddresss"
+            android:id="@+id/tvPayment"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:fontFamily="@font/outfit_regular"
             android:gravity="center"
-            android:text="Address"
+            android:text="Payment"
             android:textColor="#4DFFFFFF"
             android:textSize="17sp"
             app:layout_constraintBottom_toBottomOf="@id/tvAddress"
@@ -97,6 +97,7 @@
         android:id="@+id/nestedScrollView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:visibility="visible"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@id/clTop">
 
@@ -185,11 +186,12 @@
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="20dp"
                 android:background="@drawable/btn_bg"
+                android:drawableStart="@drawable/coupon_ic"
                 android:drawablePadding="14dp"
                 android:fontFamily="@font/outfit_regular"
                 android:gravity="center_vertical"
                 android:paddingHorizontal="20dp"
-                android:paddingVertical="18dp"
+                android:paddingVertical="14dp"
                 android:text="@string/apply_coupons"
                 android:textColor="#99000000"
                 android:textSize="16sp"
@@ -452,8 +454,10 @@
     </androidx.core.widget.NestedScrollView>
 
     <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cvButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:visibility="gone"
         app:cardBackgroundColor="@color/white"
         app:cardCornerRadius="0dp"
         app:layout_constraintBottom_toBottomOf="parent">
@@ -499,5 +503,19 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:id="@+id/tvNoItemFound"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/outfit_medium"
+        android:text="No item found in the cart"
+        android:textColor="#CC000000"
+        android:textSize="16sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/clTop" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

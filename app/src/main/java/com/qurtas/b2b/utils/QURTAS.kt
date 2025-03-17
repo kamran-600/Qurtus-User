@@ -62,6 +62,8 @@ object QurtasConstants {
     const val allPromoCodeShow = "api/user/All_promo_code_show"
     const val placeOrder = "api/user/place_order"
     const val completePayment = "api/user/complete_payment"
+    const val orderCompleteStatus = "api/user/order_complete_status"
+    const val creditPoint = "api/user/credit_point"
 
 
 }

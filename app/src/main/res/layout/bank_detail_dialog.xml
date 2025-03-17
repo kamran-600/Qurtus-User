@@ -169,7 +169,7 @@
             android:fontFamily="@font/outfit_medium"
             android:justificationMode="inter_word"
             android:lineSpacingMultiplier="1.1"
-            android:text="Norem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per odio mattis. Class aptent tacit conubia nostra"
+            android:text="Please transfer the payment to the following Mastercard using either your personal Mastercard or any available transfer service"
             android:textColor="#80000000"
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"

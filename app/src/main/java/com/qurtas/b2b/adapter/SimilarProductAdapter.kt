@@ -34,7 +34,7 @@ class SimilarProductAdapter(
         val item = similarProductList[position]
         holder.binding.apply {
 
-            if (SharedPreference.get(root.context).profileStatus == 1) {
+            if (SharedPreference.get(root.context).userProfileStatus == 1) {
                 tvPrice.isVisible = true
                 tvPriceStrikethrough.isVisible = true
                 tvPriceStrikethrough.isVisible = true
@@ -54,8 +54,7 @@ class SimilarProductAdapter(
             tvPrice.text = item.selling_price + " د.ع"
             tvPriceStrikethrough.text = item.mrp
             tvItemDiscount.text = (item.discount ?: "0") + "% OFF"
-            tvItemCount.text =
-                (item.qty ?: "0") + " " + root.context.getString(R.string.units_left_hurry)
+            tvItemCount.text = (item.warehouse_Stock_quantity?.update_unit ?: 0).toString() + " " + root.context.getString(R.string.units_left_hurry)
 
             root.setOnClickListener {
                 onClickItem(item.id.toString())

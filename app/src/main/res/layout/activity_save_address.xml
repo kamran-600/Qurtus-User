@@ -70,18 +70,18 @@
             android:layout_height="1dp"
             android:background="#4DFFFFFF"
             app:layout_constraintBottom_toBottomOf="@id/tvAddress"
-            app:layout_constraintEnd_toStartOf="@id/tvAddresss"
+            app:layout_constraintEnd_toStartOf="@id/tvPayment"
             app:layout_constraintStart_toEndOf="@id/tvAddress"
             app:layout_constraintTop_toTopOf="@id/tvAddress" />
 
 
         <TextView
-            android:id="@+id/tvAddresss"
+            android:id="@+id/tvPayment"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:fontFamily="@font/outfit_regular"
             android:gravity="center"
-            android:text="Address"
+            android:text="Payment"
             android:textColor="#4DFFFFFF"
             android:textSize="17sp"
             app:layout_constraintBottom_toBottomOf="@id/tvAddress"

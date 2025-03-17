@@ -18,12 +18,13 @@ import com.qurtas.b2b.dataclass.CartIncrementDecrementResponse
 import com.qurtas.b2b.dataclass.CategoryResponse
 import com.qurtas.b2b.dataclass.CompletePaymentRequest
 import com.qurtas.b2b.dataclass.CompletePaymentResponse
+import com.qurtas.b2b.dataclass.CreditPointResponse
 import com.qurtas.b2b.dataclass.DeleteAddressResponse
 import com.qurtas.b2b.dataclass.EditAddressResponse
 import com.qurtas.b2b.dataclass.GetAllAddressResponse
 import com.qurtas.b2b.dataclass.GetPromoCodeListResponse
-import com.qurtas.b2b.dataclass.LoyaltyPointRequest
 import com.qurtas.b2b.dataclass.LoyaltyPointResponse
+import com.qurtas.b2b.dataclass.OrderCompleteStatusResponse
 import com.qurtas.b2b.dataclass.PlacedOrderRequest
 import com.qurtas.b2b.dataclass.PlacedOrderResponse
 import com.qurtas.b2b.dataclass.ProductBrandListResponse
@@ -167,28 +168,24 @@ class CategorySubCategoryViewModel @Inject constructor(private val authRepositor
 
     private val _getAllAddressResponse: MutableLiveData<ApiResult<GetAllAddressResponse>> =
         MutableLiveData()
-    val getAllAddressResponse: LiveData<ApiResult<GetAllAddressResponse>> =
-        _getAllAddressResponse
+    val getAllAddressResponse: LiveData<ApiResult<GetAllAddressResponse>> = _getAllAddressResponse
 
     fun getAllAddressHitApi(accessToken: String) {
         viewModelScope.launch {
             _getAllAddressResponse.value = ApiResult.Loading
-            val response =
-                authRepository.getAllAddress(accessToken = accessToken)
+            val response = authRepository.getAllAddress(accessToken = accessToken)
             _getAllAddressResponse.value = response
         }
     }
 
     private val _addNewAddressResponse: MutableLiveData<ApiResult<AddNewAddressResponse>> =
         MutableLiveData()
-    val addNewAddressResponse: LiveData<ApiResult<AddNewAddressResponse>> =
-        _addNewAddressResponse
+    val addNewAddressResponse: LiveData<ApiResult<AddNewAddressResponse>> = _addNewAddressResponse
 
     fun addNewAddressHitApi(accessToken: String, request: AddNewAddressRequest) {
         viewModelScope.launch {
             _addNewAddressResponse.value = ApiResult.Loading
-            val response =
-                authRepository.addNewAddress(accessToken = accessToken, request)
+            val response = authRepository.addNewAddress(accessToken = accessToken, request)
             _addNewAddressResponse.value = response
         }
     }
@@ -202,8 +199,7 @@ class CategorySubCategoryViewModel @Inject constructor(private val authRepositor
     fun applyPromoCodeHitApi(accessToken: String, request: ApplyPromoCodeRequest) {
         viewModelScope.launch {
             _applyPromoCodeResponse.value = ApiResult.Loading
-            val response =
-                authRepository.applyPromoCode(accessToken = accessToken, request)
+            val response = authRepository.applyPromoCode(accessToken = accessToken, request)
             _applyPromoCodeResponse.value = response
         }
     }
@@ -211,14 +207,12 @@ class CategorySubCategoryViewModel @Inject constructor(private val authRepositor
 
     private val _showEditAddressResponse: MutableLiveData<ApiResult<EditAddressResponse>> =
         MutableLiveData()
-    val showEditAddressResponse: LiveData<ApiResult<EditAddressResponse>> =
-        _showEditAddressResponse
+    val showEditAddressResponse: LiveData<ApiResult<EditAddressResponse>> = _showEditAddressResponse
 
     fun showEditAddressHitApi(accessToken: String, id: Int) {
         viewModelScope.launch {
             _showEditAddressResponse.value = ApiResult.Loading
-            val response =
-                authRepository.showEditAddress(accessToken = accessToken, id)
+            val response = authRepository.showEditAddress(accessToken = accessToken, id)
             _showEditAddressResponse.value = response
         }
     }
@@ -247,8 +241,7 @@ class CategorySubCategoryViewModel @Inject constructor(private val authRepositor
     fun allPromoCodeShowHitApi(accessToken: String) {
         viewModelScope.launch {
             _allPromoCodeShowResponse.value = ApiResult.Loading
-            val response =
-                authRepository.allPromoCodeShow(accessToken = accessToken)
+            val response = authRepository.allPromoCodeShow(accessToken = accessToken)
             _allPromoCodeShowResponse.value = response
         }
     }
@@ -256,14 +249,12 @@ class CategorySubCategoryViewModel @Inject constructor(private val authRepositor
 
     private val _placeOrderResponse: MutableLiveData<ApiResult<PlacedOrderResponse>> =
         MutableLiveData()
-    val placeOrderResponse: LiveData<ApiResult<PlacedOrderResponse>> =
-        _placeOrderResponse
+    val placeOrderResponse: LiveData<ApiResult<PlacedOrderResponse>> = _placeOrderResponse
 
     fun placeOrderHitApi(accessToken: String, request: PlacedOrderRequest) {
         viewModelScope.launch {
             _placeOrderResponse.value = ApiResult.Loading
-            val response =
-                authRepository.placeOrder(accessToken = accessToken, request = request)
+            val response = authRepository.placeOrder(accessToken = accessToken, request = request)
             _placeOrderResponse.value = response
         }
     }
@@ -286,14 +277,12 @@ class CategorySubCategoryViewModel @Inject constructor(private val authRepositor
 
     private val _loyaltyPointResponse: MutableLiveData<ApiResult<LoyaltyPointResponse>> =
         MutableLiveData()
-    val loyaltyPointResponse: LiveData<ApiResult<LoyaltyPointResponse>> =
-        _loyaltyPointResponse
+    val loyaltyPointResponse: LiveData<ApiResult<LoyaltyPointResponse>> = _loyaltyPointResponse
 
     fun loyaltyPointHitApi(accessToken: String) {
         viewModelScope.launch {
             _loyaltyPointResponse.value = ApiResult.Loading
-            val response =
-                authRepository.loyaltyPoint(accessToken = accessToken)
+            val response = authRepository.loyaltyPoint(accessToken = accessToken)
             _loyaltyPointResponse.value = response
         }
     }
@@ -301,15 +290,41 @@ class CategorySubCategoryViewModel @Inject constructor(private val authRepositor
 
     private val _deleteAddressResponse: MutableLiveData<ApiResult<DeleteAddressResponse>> =
         MutableLiveData()
-    val deleteAddressResponse: LiveData<ApiResult<DeleteAddressResponse>> =
-        _deleteAddressResponse
+    val deleteAddressResponse: LiveData<ApiResult<DeleteAddressResponse>> = _deleteAddressResponse
 
     fun deleteAddressHitApi(accessToken: String, id: Int) {
         viewModelScope.launch {
             _deleteAddressResponse.value = ApiResult.Loading
-            val response =
-                authRepository.deleteAddress(accessToken = accessToken, id = id)
+            val response = authRepository.deleteAddress(accessToken = accessToken, id = id)
             _deleteAddressResponse.value = response
+        }
+    }
+
+
+    private val _orderCompleteStatusResponse: MutableLiveData<ApiResult<OrderCompleteStatusResponse>> =
+        MutableLiveData()
+    val orderCompleteStatusResponse: LiveData<ApiResult<OrderCompleteStatusResponse>> =
+        _orderCompleteStatusResponse
+
+    fun orderCompleteStatusHitApi(accessToken: String, orderId: String) {
+        viewModelScope.launch {
+            _orderCompleteStatusResponse.value = ApiResult.Loading
+            val response =
+                authRepository.orderCompleteStatus(accessToken = accessToken, orderId = orderId)
+            _orderCompleteStatusResponse.value = response
+        }
+    }
+
+
+    private val _creditPointResponse: MutableLiveData<ApiResult<CreditPointResponse>> =
+        MutableLiveData()
+    val creditPointResponse: LiveData<ApiResult<CreditPointResponse>> = _creditPointResponse
+
+    fun creditPointHitApi(accessToken: String) {
+        viewModelScope.launch {
+            _creditPointResponse.value = ApiResult.Loading
+            val response = authRepository.creditPoint(accessToken = accessToken)
+            _creditPointResponse.value = response
         }
     }
 

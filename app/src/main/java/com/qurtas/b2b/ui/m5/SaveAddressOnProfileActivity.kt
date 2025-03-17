@@ -12,6 +12,7 @@ import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
 import com.qurtas.b2b.utils.enableTranslateActivityAnimation
+import com.qurtas.b2b.utils.moveActivity
 import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.statusBarTransparent
 import dagger.hilt.android.AndroidEntryPoint
@@ -45,14 +46,12 @@ class SaveAddressOnProfileActivity : AppCompatActivity() {
 
     private fun initControl() {
         binding.ivBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
+
+
         binding.BtnAddNewAddress.setOnClickListener {
-            startActivity(
-                Intent(this, NewAddressActivity::class.java).putExtra(
-                    "key",
-                    "newAddress"
-                )
-            )
+            startActivity(Intent(this, MapActivity::class.java).putExtra("newAddressProfile", "newAddressProfile"))
         }
+
     }
 
     private fun observer() {

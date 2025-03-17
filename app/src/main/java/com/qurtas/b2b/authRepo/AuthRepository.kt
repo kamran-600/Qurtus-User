@@ -21,6 +21,7 @@ import com.qurtas.b2b.dataclass.CartIncrementDecrementResponse
 import com.qurtas.b2b.dataclass.CategoryResponse
 import com.qurtas.b2b.dataclass.CompletePaymentRequest
 import com.qurtas.b2b.dataclass.CompletePaymentResponse
+import com.qurtas.b2b.dataclass.CreditPointResponse
 import com.qurtas.b2b.dataclass.DeleteAddressResponse
 import com.qurtas.b2b.dataclass.EditAddressResponse
 import com.qurtas.b2b.dataclass.GeneratePdfResponse
@@ -29,8 +30,8 @@ import com.qurtas.b2b.dataclass.GetPromoCodeListResponse
 import com.qurtas.b2b.dataclass.LoginRequest
 import com.qurtas.b2b.dataclass.LoginResponseDataClass
 import com.qurtas.b2b.dataclass.LogoutResponseDataClass
-import com.qurtas.b2b.dataclass.LoyaltyPointRequest
 import com.qurtas.b2b.dataclass.LoyaltyPointResponse
+import com.qurtas.b2b.dataclass.OrderCompleteStatusResponse
 import com.qurtas.b2b.dataclass.PlacedOrderRequest
 import com.qurtas.b2b.dataclass.PlacedOrderResponse
 import com.qurtas.b2b.dataclass.ProductBrandListResponse
@@ -145,8 +146,7 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
 
 
     suspend fun getSubCategoryList(
-        accessToken: String,
-        request: SubCategoryRequest
+        accessToken: String, request: SubCategoryRequest
     ): ApiResult<SubCategoryResponse> {
         return safeApiCall({
             service.allSubCategory(accessToken, request)
@@ -155,8 +155,7 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
 
 
     suspend fun addMoneyWallet(
-        accessToken: String,
-        request: AddMoneyWalletRequest
+        accessToken: String, request: AddMoneyWalletRequest
     ): ApiResult<AddMoneyWalletResponse> {
         return safeApiCall({
             service.addMoneywallet(accessToken, request)
@@ -165,8 +164,7 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
 
 
     suspend fun addMoneyCompletePayment(
-        accessToken: String,
-        request: AddMoneyCompletePaymentRequest
+        accessToken: String, request: AddMoneyCompletePaymentRequest
     ): ApiResult<AddMoneyCompletePaymentResponse> {
         return safeApiCall({
             service.addMoneyCompletePayment(accessToken, request)
@@ -195,8 +193,7 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
 
 
     suspend fun addRemoveWishList(
-        accessToken: String,
-        request: AddOrRemoveWishlistRequest
+        accessToken: String, request: AddOrRemoveWishlistRequest
     ): ApiResult<AddOrRemoveWishlistResponse> {
         return safeApiCall({
             service.addRemoveWishList(accessToken, request)
@@ -204,8 +201,7 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
     }
 
     suspend fun SubCategoryProductAndSearch(
-        accessToken: String,
-        request: ProductBySubCategoryRequest
+        accessToken: String, request: ProductBySubCategoryRequest
     ): ApiResult<ProductBySubCategoryResponse> {
         return safeApiCall({
             service.SubCategoryProductAndSearch(accessToken, request)
@@ -222,8 +218,7 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
     }
 
     suspend fun searchProduct(
-        accessToken: String,
-        request: ProductSearchRequest
+        accessToken: String, request: ProductSearchRequest
     ): ApiResult<ProductSearchResponse> {
         return safeApiCall({
             service.searchProduct(accessToken, request)
@@ -274,8 +269,7 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
     }
 
     suspend fun hitAllProduct(
-        accessToken: String,
-        reqAllProduct: AllProduct? = null
+        accessToken: String, reqAllProduct: AllProduct? = null
     ): ApiResult<RecommendedResponse> {
         return safeApiCall({
             service.hitAllProduct(accessToken, reqAllProduct)
@@ -284,8 +278,7 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
 
 
     suspend fun productDetails(
-        accessToken: String,
-        request: ProductDetailsRequest
+        accessToken: String, request: ProductDetailsRequest
     ): ApiResult<ProductDetailsResponse> {
         return safeApiCall({
             service.productDetails(accessToken, request)
@@ -358,8 +351,7 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
 
 
     suspend fun showEditAddress(
-        accessToken: String,
-        id: Int
+        accessToken: String, id: Int
     ): ApiResult<EditAddressResponse> {
         return safeApiCall({
             service.showEditAddress(accessToken, id)
@@ -368,8 +360,7 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
 
 
     suspend fun userUpdateAddress(
-        accessToken: String,
-        request: UpdateAddressRequest
+        accessToken: String, request: UpdateAddressRequest
     ): ApiResult<UpdateAddressResponse> {
         return safeApiCall({
             service.userUpdateAddress(accessToken, request)
@@ -386,8 +377,7 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
     }
 
     suspend fun placeOrder(
-        accessToken: String,
-        request: PlacedOrderRequest
+        accessToken: String, request: PlacedOrderRequest
     ): ApiResult<PlacedOrderResponse> {
         return safeApiCall({
             service.placeOrder(accessToken, request)
@@ -396,8 +386,7 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
 
 
     suspend fun completePayment(
-        accessToken: String,
-        request: CompletePaymentRequest
+        accessToken: String, request: CompletePaymentRequest
     ): ApiResult<CompletePaymentResponse> {
         return safeApiCall({
             service.completePayment(accessToken, request)
@@ -415,11 +404,28 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
 
 
     suspend fun deleteAddress(
-        accessToken: String,
-        id: Int
+        accessToken: String, id: Int
     ): ApiResult<DeleteAddressResponse> {
         return safeApiCall({
             service.deleteAddress(accessToken, id)
+        }, "")
+    }
+
+
+    suspend fun orderCompleteStatus(
+        accessToken: String, orderId: String
+    ): ApiResult<OrderCompleteStatusResponse> {
+        return safeApiCall({
+            service.orderCompleteStatus(accessToken, orderId = orderId)
+        }, "")
+    }
+
+
+    suspend fun creditPoint(
+        accessToken: String
+    ): ApiResult<CreditPointResponse> {
+        return safeApiCall({
+            service.creditPoint(accessToken)
         }, "")
     }
 

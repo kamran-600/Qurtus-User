@@ -41,7 +41,21 @@ data class WishListDisplayResponse(
             val status: String,
             val subcategory_id: Int,
             val updated_at: String,
-            val wishListStatus: Int
-        )
+            val wishListStatus: Int,
+            val warehouse_Stock_quantity: WarehouseStockQuantity
+        ) {
+            data class WarehouseStockQuantity(
+                val created_at: String,
+                val id: Int,
+                val next_stock: String,
+                val product_id: Int,
+                val qty: Int,
+                val status: Int,
+                val threshold: Int,
+                val update_unit: String?,
+                val updated_at: String,
+                val warehouse_id: Int
+            )
+        }
     }
 }
