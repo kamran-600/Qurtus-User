@@ -29,7 +29,7 @@
             app:layout_constraintStart_toStartOf="parent" />
 
         <ImageView
-            android:id="@+id/ivNotification"
+            android:id="@+id/ivFilter"
             android:layout_width="@dimen/_20sdp"
             android:layout_height="@dimen/_22sdp"
             android:layout_marginEnd="@dimen/_20sdp"

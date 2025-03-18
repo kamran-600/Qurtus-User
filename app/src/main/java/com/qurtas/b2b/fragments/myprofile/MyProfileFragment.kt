@@ -15,8 +15,9 @@ import com.qurtas.b2b.adapter.MyProfileAdapter
 import com.qurtas.b2b.databinding.FragmentMyProfileBinding
 import com.qurtas.b2b.dataclass.MyProfileItemDataClass
 import com.qurtas.b2b.ui.m4.WishlistActivity
+import com.qurtas.b2b.ui.m4.wallet.WalletActivity
 import com.qurtas.b2b.ui.m5.SaveAddressOnProfileActivity
-import com.qurtas.b2b.ui.wallet.WalletActivity
+import com.qurtas.b2b.ui.m6.MyCreditsActivity
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.QurtasConstants
 import com.qurtas.b2b.utils.SharedPreference
@@ -107,6 +108,10 @@ class MyProfileFragment : Fragment() {
                     intent.putExtra("fromHome", "fromHome")
                     startActivity(intent)
                     requireActivity().finish()
+                }
+
+                getString(R.string.my_credits) -> {
+                    moveActivity(MyCreditsActivity())
                 }
 
                 else -> null

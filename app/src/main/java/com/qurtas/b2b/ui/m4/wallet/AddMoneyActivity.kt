@@ -1,4 +1,4 @@
-package com.qurtas.b2b.ui.wallet
+package com.qurtas.b2b.ui.m4.wallet
 
 import android.os.Bundle
 import android.os.Handler

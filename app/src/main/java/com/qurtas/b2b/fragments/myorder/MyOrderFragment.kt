@@ -40,7 +40,8 @@ class MyOrderFragment : Fragment() {
     }
 
     private fun initControl() {
-        binding.ivNotification.setOnClickListener {
+
+        binding.ivFilter.setOnClickListener {
             binding.clFilter.isVisible = !binding.clFilter.isVisible
         }
     }

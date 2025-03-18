@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".ui.m6.MyCreditsActivity">
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constTop"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:background="@color/black"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/backBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="50dp"
+            android:padding="5dp"
+            android:src="@drawable/back_ic"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvHeaderName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/outfit_medium"
+            android:text="My Credits"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            app:layout_constraintBottom_toBottomOf="@id/backBtn"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/backBtn" />
+
+        <TextView
+            android:id="@+id/tvCreditLimit"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="35dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/green_12_round"
+            android:fontFamily="@font/outfit_medium"
+            android:gravity="center"
+            android:paddingVertical="12dp"
+            android:text="Credit Limit\n90 د.ع "
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toStartOf="@id/tvUsedAmount"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/backBtn" />
+
+
+        <TextView
+            android:id="@+id/tvUsedAmount"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="35dp"
+            android:background="@drawable/orange_12_round"
+            android:fontFamily="@font/outfit_medium"
+            android:gravity="center"
+            android:paddingVertical="12dp"
+            android:text="Used Amount \n90 د.ع "
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            app:layout_constraintBottom_toBottomOf="@+id/tvCreditLimit"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/tvCreditLimit"
+            app:layout_constraintTop_toTopOf="@id/tvCreditLimit" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvOutstanding"
+        android:layout_width="0dp"
+        android:layout_height="42dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/bg_round_6"
+        android:fontFamily="@font/outfit_medium"
+        android:gravity="center_vertical"
+        android:includeFontPadding="false"
+        android:paddingHorizontal="14dp"
+        android:text="Outstanding Due"
+        android:textColor="#99000000"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toStartOf="@id/tvPay"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/constTop" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvOutstandingAmount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="12dp"
+        android:fontFamily="@font/outfit_regular"
+        android:text="1000"
+        android:textColor="#99000000"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="@id/tvOutstanding"
+        app:layout_constraintEnd_toEndOf="@id/tvOutstanding"
+        app:layout_constraintTop_toTopOf="@id/tvOutstanding" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/tvPay"
+        android:layout_width="71dp"
+        android:layout_height="41dp"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/apply_btn_bg_6"
+        android:fontFamily="@font/outfit_medium"
+        android:text="Pay"
+        android:textColor="@color/white"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="@id/tvOutstanding"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/tvOutstanding"
+        app:layout_constraintTop_toTopOf="@id/tvOutstanding" />
+
+    <TextView
+        android:id="@+id/tvHistory"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="35dp"
+        android:fontFamily="@font/outfit_medium"
+        android:text="History"
+        android:textColor="#000000"
+        android:textSize="16sp"
+        app:layout_constraintStart_toStartOf="@id/tvOutstanding"
+        app:layout_constraintTop_toBottomOf="@id/tvOutstanding" />
+
+    <ImageView
+        android:id="@+id/icDownload"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="15dp"
+        android:background="@null"
+        android:padding="8dp"
+        android:src="@drawable/download"
+        app:layout_constraintBottom_toBottomOf="@id/tvHistory"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tvHistory" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvMyCreditHistory"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        android:clipToPadding="false"
+        android:paddingTop="10dp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvHistory"
+        tools:listitem="@layout/wallet_history_item" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

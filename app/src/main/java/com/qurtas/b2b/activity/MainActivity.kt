@@ -28,23 +28,10 @@ class MainActivity : AppCompatActivity() {
 
         sharedPreference.isLoggedIn = "1"
 
-        onBackPress()
-
         initView()
     }
 
-    private fun onBackPress() {
-        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-            override fun handleOnBackPressed() {
-                val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNav)
-                if (bottomNav.selectedItemId != R.id.home) {
-                    bottomNav.selectedItemId = R.id.home
-                } else {
-                    finish()
-                }
-            }
-        })
-    }
+
 
     private fun initView() {
         val navHostFragment =
@@ -52,6 +39,8 @@ class MainActivity : AppCompatActivity() {
         navHostFragment?.let { navController ->
             binding.bottomNav.setupWithNavController(navController.navController)
         }
+
+        binding.bottomNav.selectedItemId = intent.getIntExtra("selectItemId", R.id.home)
 
 
     }

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".ui.m6.OutstandingPaymentActivity">
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clTop"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:background="@color/black"
+        app:layout_constraintTop_toTopOf="parent">
+
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="55dp"
+            android:padding="8dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/back_ic" />
+
+
+        <TextView
+            android:id="@+id/tvAddress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/outfit_medium"
+            android:gravity="center"
+            android:text="Outstanding"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            app:layout_constraintBottom_toBottomOf="@id/ivBack"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/ivBack"
+            tools:layout_editor_absoluteY="61dp" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvOutstanding"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="22dp"
+        android:background="@drawable/bg_round_6_yellow"
+        android:fontFamily="@font/outfit_regular"
+        android:gravity="center_vertical"
+        android:includeFontPadding="false"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="14dp"
+        android:text="Pay whole amount"
+        android:textColor="@color/project_color"
+        android:textSize="14sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/clTop" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvOutstandingAmount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="12dp"
+        android:fontFamily="@font/outfit_regular"
+        android:text="1000 د.ع"
+        android:textColor="@color/project_color"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="@id/tvOutstanding"
+        app:layout_constraintEnd_toEndOf="@id/tvOutstanding"
+        app:layout_constraintTop_toTopOf="@id/tvOutstanding" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvPayCustomAmount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="26dp"
+        android:fontFamily="@font/outfit_regular"
+        android:text="Pay custom amount"
+        android:textColor="#CC000000"
+        android:textSize="14sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvOutstanding" />
+
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/etPayCustomAmount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_round_6"
+        android:fontFamily="@font/outfit_regular"
+        android:gravity="center_vertical"
+        android:hint="Enter amount"
+        android:includeFontPadding="false"
+        android:inputType="number"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="14dp"
+        android:textColor="#CC000000"
+        android:textColorHint="#99000000"
+        android:textSize="14sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvPayCustomAmount" />
+
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnCProceedToAddMoney"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/round_btn_bg"
+        android:fontFamily="@font/outfit_medium"
+        android:includeFontPadding="false"
+        android:paddingVertical="11dp"
+        android:text="Proceed To Add Money"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_15ssp"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

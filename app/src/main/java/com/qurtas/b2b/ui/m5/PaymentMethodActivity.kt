@@ -27,7 +27,7 @@ import com.qurtas.b2b.databinding.UploadFileDialogLayoutBinding
 import com.qurtas.b2b.dataclass.CompletePaymentRequest
 import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
 import com.qurtas.b2b.fragments.signup.RegisterUserViewModel
-import com.qurtas.b2b.ui.wallet.WalletViewModel
+import com.qurtas.b2b.ui.m4.wallet.WalletViewModel
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference

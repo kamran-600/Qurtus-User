@@ -7,6 +7,7 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.qurtas.b2b.R
 import com.qurtas.b2b.activity.MainActivity
 import com.qurtas.b2b.databinding.ActivityOrderPlacedSuccessfulBinding
@@ -60,8 +61,12 @@ class OrderPlacedSuccessfulActivity : AppCompatActivity() {
 
     private fun initControl() {
         binding.trackOrderBtn.setOnClickListener {
-            showToast("Under Development...")
+            startActivity(Intent(this, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+                putExtra("selectItemId", R.id.myOrder)
+            })
         }
+
         binding.continueShoppingBtn.setOnClickListener {
             moveActivity(MainActivity())
             finishAffinity()
@@ -78,7 +83,7 @@ class OrderPlacedSuccessfulActivity : AppCompatActivity() {
 //                 showToast(it.data.message)
 
                     binding.itemCountAndTotalAmount.text =
-                        it.data.data.products_count.toString()+ " Items\n" + "\"Total Amount : " + it.data.data.grand_total + " د.ع "
+                        it.data.data.products_count.toString() + " Items\n" + "\"Total Amount : " + it.data.data.grand_total + " د.ع "
 
                     binding.tvAddress.text = it.data.data.address.address
                     binding.tvApartment.text = it.data.data.address.save_as_address
