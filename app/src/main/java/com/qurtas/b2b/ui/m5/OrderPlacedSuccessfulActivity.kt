@@ -2,34 +2,28 @@ package com.qurtas.b2b.ui.m5
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.faltenreich.skeletonlayout.Skeleton
+import com.faltenreich.skeletonlayout.createSkeleton
 import com.qurtas.b2b.R
 import com.qurtas.b2b.activity.MainActivity
 import com.qurtas.b2b.databinding.ActivityOrderPlacedSuccessfulBinding
-import com.qurtas.b2b.dataclass.CompletePaymentRequest
-import com.qurtas.b2b.dataclass.CompletePaymentResponse
 import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
 import com.qurtas.b2b.utils.ApiResult
-import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
 import com.qurtas.b2b.utils.enableTranslateActivityAnimation
-import com.qurtas.b2b.utils.getParcelableExtra
-import com.qurtas.b2b.utils.log
 import com.qurtas.b2b.utils.moveActivity
 import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.statusBarTransparentBlack
 import dagger.hilt.android.AndroidEntryPoint
-import kotlin.random.Random
 
 
 @AndroidEntryPoint
 class OrderPlacedSuccessfulActivity : AppCompatActivity() {
     private lateinit var binding: ActivityOrderPlacedSuccessfulBinding
+    private lateinit var skeleton: Skeleton
+
     private val categoryViewModel by viewModels<CategorySubCategoryViewModel>()
     private val sharedPreference by lazy {
         SharedPreference.get(this)
@@ -43,6 +37,7 @@ class OrderPlacedSuccessfulActivity : AppCompatActivity() {
         enableTranslateActivityAnimation()
 
 
+
         initView()
         initControl()
         observer()
@@ -50,6 +45,7 @@ class OrderPlacedSuccessfulActivity : AppCompatActivity() {
     }
 
     private fun initView() {
+        skeleton = binding.root.createSkeleton()
         val unique_transactionId = intent.getStringExtra("unique_transactionId")
 
         categoryViewModel.orderCompleteStatusHitApi(
@@ -77,14 +73,12 @@ class OrderPlacedSuccessfulActivity : AppCompatActivity() {
 
 
         categoryViewModel.orderCompleteStatusResponse.observe(this) {
-            ProgressDialogUtils.getInstance().hideProgress()
+//            ProgressDialogUtils.getInstance().hideProgress()
+            skeleton.showOriginal()
             when (it) {
                 is ApiResult.Success -> {
-//                 showToast(it.data.message)
-
                     binding.itemCountAndTotalAmount.text =
                         it.data.data.products_count.toString() + " Items\n" + "\"Total Amount : " + it.data.data.grand_total + " د.ع "
-
                     binding.tvAddress.text = it.data.data.address.address
                     binding.tvApartment.text = it.data.data.address.save_as_address
                 }
@@ -98,8 +92,8 @@ class OrderPlacedSuccessfulActivity : AppCompatActivity() {
                 }
 
                 is ApiResult.Loading -> {
-                    ProgressDialogUtils.getInstance()
-                        .showProgress(this@OrderPlacedSuccessfulActivity, false)
+                    skeleton.showSkeleton()
+//                    ProgressDialogUtils.getInstance().showProgress(this@OrderPlacedSuccessfulActivity, false)
                 }
             }
 

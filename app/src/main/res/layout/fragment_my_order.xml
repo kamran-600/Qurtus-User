@@ -68,10 +68,11 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/clFilter"
         android:layout_width="192dp"
-        android:layout_height="204dp"
+        android:layout_height="245dp"
         android:background="@drawable/bg_white_round"
         android:elevation="8dp"
-        android:padding="8dp"
+        android:paddingHorizontal="8dp"
+        android:paddingTop="10dp"
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/cl_top">
@@ -101,8 +102,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:padding="8dp"
+            android:layout_marginTop="8dp"
             android:text="All"
-            android:textColor="@android:color/black"
+            android:textColor="@android:color/darker_gray"
             android:textSize="16sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tv_filter_orders" />
@@ -114,9 +116,8 @@
             android:layout_height="wrap_content"
             android:padding="8dp"
             android:text="Ongoing"
-            android:textColor="@android:color/black"
+            android:textColor="@android:color/darker_gray"
             android:textSize="16sp"
-            android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tv_all" />
 
@@ -143,6 +144,17 @@
             android:textSize="16sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tv_delivered" />
+
+        <TextView
+            android:id="@+id/tvReturn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="8dp"
+            android:text="Returned"
+            android:textColor="@android:color/darker_gray"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_cancelled" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

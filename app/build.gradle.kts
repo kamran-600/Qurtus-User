@@ -109,6 +109,8 @@ dependencies {
     implementation("com.facebook.android:facebook-android-sdk:16.0.0")
 
 
+    implementation("com.faltenreich:skeletonlayout:6.0.0")
+
 }
 
 kapt {

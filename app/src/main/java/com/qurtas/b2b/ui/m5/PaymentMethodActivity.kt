@@ -1,7 +1,6 @@
 package com.qurtas.b2b.ui.m5
 
 import android.Manifest
-import android.app.TaskStackBuilder
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -12,15 +11,10 @@ import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.core.content.FileProvider
-import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
-import com.facebook.CallbackManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.qurtas.b2b.R
-import com.qurtas.b2b.activity.MainActivity
-import com.qurtas.b2b.adapter.WalletHistoryAdapter
 import com.qurtas.b2b.databinding.ActivityPaymentMethodBinding
 import com.qurtas.b2b.databinding.BankDetailDialogBinding
 import com.qurtas.b2b.databinding.UploadFileDialogLayoutBinding
@@ -35,7 +29,6 @@ import com.qurtas.b2b.utils.enableTranslateActivityAnimation
 import com.qurtas.b2b.utils.getFileMultiPart
 import com.qurtas.b2b.utils.hasPermissionInManifest
 import com.qurtas.b2b.utils.isPermissionGranted
-import com.qurtas.b2b.utils.moveActivity
 import com.qurtas.b2b.utils.openAppInfo
 import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.statusBarTransparent
@@ -117,7 +110,8 @@ class PaymentMethodActivity : AppCompatActivity() {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {
-                    binding.tvMyCreditsAmount.text = it.data.data.remaining_amount.toString()
+                    binding.tvMyCreditsAmount.text =
+                        it.data.data.remaining_amount.toString() + " د.ع"
                 }
 
                 is ApiResult.APIError -> {

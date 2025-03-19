@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/top_round_bg"
+    android:paddingBottom="30dp">
+
+    <View
+        android:id="@+id/toolbarBackground"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        android:elevation="4dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/backButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:src="@drawable/back_ic"
+        app:layout_constraintBottom_toBottomOf="@id/toolbarBackground"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/project_color" />
+
+    <TextView
+        android:id="@+id/toolbarTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/outfit_semi_bold"
+        android:text="Reason"
+        android:textColor="@color/black"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/toolbarBackground"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <View
+        android:id="@+id/vLine"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:alpha="0.5"
+        android:background="#BFBFBF"
+        app:layout_constraintTop_toBottomOf="@id/toolbarBackground" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/vLine">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <!-- Radio Group for Reasons -->
+            <RadioGroup
+                android:id="@+id/reasonsRadioGroup"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="10dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <com.google.android.material.radiobutton.MaterialRadioButton
+                    android:id="@+id/reason1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:fontFamily="@font/outfit_medium"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="8dp"
+                    android:text="I no longer need the service."
+                    android:textColor="#99000000"
+                    android:textSize="16sp"
+                    app:buttonTint="@color/text_color" />
+
+                <com.google.android.material.radiobutton.MaterialRadioButton
+                    android:id="@+id/reason2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:fontFamily="@font/outfit_medium"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="8dp"
+                    android:text="I am switching to another service provider."
+                    android:textColor="#99000000"
+                    android:textSize="16sp"
+                    app:buttonTint="@color/text_color" />
+
+                <com.google.android.material.radiobutton.MaterialRadioButton
+                    android:id="@+id/reason3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:fontFamily="@font/outfit_medium"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="8dp"
+                    android:text="I am not satisfied with the app’s performance."
+                    android:textColor="#99000000"
+                    android:textSize="16sp"
+                    app:buttonTint="@color/text_color" />
+
+                <com.google.android.material.radiobutton.MaterialRadioButton
+                    android:id="@+id/reason5"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:fontFamily="@font/outfit_medium"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="8dp"
+                    android:text="The price is too high / I found a more affordable option."
+                    android:textColor="#99000000"
+                    android:textSize="16sp"
+                    app:buttonTint="@color/text_color" />
+
+
+                <com.google.android.material.radiobutton.MaterialRadioButton
+                    android:id="@+id/reason6"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:fontFamily="@font/outfit_medium"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="8dp"
+                    android:text="I have privacy concerns."
+                    android:textColor="#99000000"
+                    android:textSize="16sp"
+                    app:buttonTint="@color/text_color" />
+
+                <com.google.android.material.radiobutton.MaterialRadioButton
+                    android:id="@+id/reason7"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:fontFamily="@font/outfit_medium"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="8dp"
+                    android:text="I don’t use frequently."
+                    android:textColor="#99000000"
+                    android:textSize="16sp"
+                    app:buttonTint="@color/text_color" />
+
+
+                <com.google.android.material.radiobutton.MaterialRadioButton
+                    android:id="@+id/reason12"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:fontFamily="@font/outfit_medium"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="8dp"
+                    android:text="Other (Please specify)"
+                    android:textColor="#99000000"
+                    android:textSize="16sp"
+                    app:buttonTint="@color/text_color" />
+            </RadioGroup>
+
+            <!-- Other Reason EditText -->
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/etOtherReason"
+                android:layout_width="0dp"
+                android:layout_height="100dp"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_outline_radius_30"
+                android:fontFamily="@font/outfit_regular"
+                android:gravity="top"
+                android:hint="Type your reason here"
+                android:padding="12dp"
+                android:textColor="@color/black"
+                android:textSize="16sp"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/reasonsRadioGroup" />
+
+
+            <Button
+                android:id="@+id/SubmitBtn"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="30dp"
+                android:background="@drawable/btn_bg"
+                android:fontFamily="@font/outfit_medium"
+                android:text="Submit"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                app:cornerRadius="8dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/etOtherReason" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
