@@ -17,8 +17,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/_10sdp"
-            android:background="@drawable/order_in_transit"
             android:contentDescription="@string/app_name"
+            android:src="@drawable/order_in_transit"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/vGrayLine" />
 
@@ -43,7 +43,7 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="20dp"
             android:fontFamily="@font/roboto_regular"
-            android:text="Arriving By tuesday , 31 dec"
+            android:text="Arriving By Thruday , 30 Dec"
             android:textColor="@color/heading_color"
             android:textFontWeight="400"
             android:textSize="@dimen/_8ssp"
@@ -55,18 +55,19 @@
             android:id="@+id/cl_item_desc"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="@dimen/_10sdp"
+            android:layout_marginHorizontal="@dimen/_10sdp"
+            android:layout_marginTop="12dp"
             android:background="@drawable/rounded_border_black"
-            android:paddingBottom="8dp"
+            android:paddingBottom="16dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tv_arrived_by">
+            app:layout_constraintTop_toBottomOf="@+id/iv_order_type">
 
             <FrameLayout
                 android:layout_width="130dp"
                 android:layout_height="110dp"
                 android:background="@drawable/image_stroke"
-                android:elevation="8dp"
+                android:elevation="5dp"
                 app:layout_constraintBottom_toBottomOf="@id/productImage"
                 app:layout_constraintEnd_toEndOf="@id/productImage"
                 app:layout_constraintStart_toStartOf="@id/productImage"
@@ -78,7 +79,7 @@
                 android:layout_height="110dp"
                 android:layout_marginStart="12dp"
                 android:layout_marginTop="10dp"
-                android:elevation="8dp"
+                android:elevation="5dp"
                 android:padding="3dp"
                 android:scaleType="centerCrop"
                 android:src="@drawable/placeholder_img"
@@ -88,7 +89,7 @@
 
 
             <TextView
-                android:id="@+id/tv_order_name"
+                android:id="@+id/tvProductName"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_10sdp"
@@ -103,7 +104,7 @@
                 app:layout_constraintTop_toTopOf="@id/productImage" />
 
             <TextView
-                android:id="@+id/tv_order_desc"
+                android:id="@+id/tvOrderDesc"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
@@ -113,13 +114,13 @@
                 android:textFontWeight="300"
                 android:textSize="@dimen/_9ssp"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="@id/tv_order_name"
-                app:layout_constraintTop_toBottomOf="@id/tv_order_name" />
+                app:layout_constraintStart_toStartOf="@id/tvProductName"
+                app:layout_constraintTop_toBottomOf="@id/tvProductName" />
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/tvCancelOrder"
                 android:layout_width="0dp"
-                android:layout_height="26dp"
+                android:layout_height="25dp"
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginVertical="15dp"
                 android:background="@drawable/background_cancel_order"
@@ -127,6 +128,7 @@
                 android:fontFamily="@font/outfit_regular"
                 android:gravity="center"
                 android:text="@string/cancel_order"
+                android:textAllCaps="false"
                 android:textColor="@color/project_color"
                 android:textSize="12sp"
                 android:visibility="visible"
@@ -137,13 +139,14 @@
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/tvTrackOrder"
                 android:layout_width="0dp"
-                android:layout_height="26dp"
+                android:layout_height="25dp"
                 android:layout_marginHorizontal="20dp"
                 android:background="@drawable/background_track_order"
                 android:elevation="8dp"
                 android:fontFamily="@font/outfit_regular"
                 android:gravity="center"
                 android:text="@string/track_order"
+                android:textAllCaps="false"
                 android:textColor="@color/green"
                 android:textSize="12sp"
                 android:visibility="visible"
@@ -169,13 +172,13 @@
                 android:id="@+id/ll_rating_bar"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="15dp"
                 android:orientation="horizontal"
                 android:visibility="gone"
-                app:layout_constraintBottom_toBottomOf="@id/rate_now"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/rate_now"
-                app:layout_constraintTop_toTopOf="@id/rate_now">
+                app:layout_constraintTop_toBottomOf="@id/tvCancelOrder">
 
                 <ImageView
                     android:id="@+id/iv_rating_one"
@@ -227,7 +230,7 @@
                 app:layout_constraintGuide_percent="0.5" />
 
             <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/tv_discounted_price"
+                android:id="@+id/tvPrice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="30dp"
@@ -235,11 +238,11 @@
                 android:text="800د.ع"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_11ssp"
-                app:layout_constraintStart_toStartOf="@id/tv_order_desc"
-                app:layout_constraintTop_toBottomOf="@+id/tv_order_desc" />
+                app:layout_constraintStart_toStartOf="@id/tvOrderDesc"
+                app:layout_constraintTop_toBottomOf="@+id/tvOrderDesc" />
 
             <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/tv_real_price"
+                android:id="@+id/tvPriceStrikethrough"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_8sdp"
@@ -247,9 +250,10 @@
                 android:text="1600د.ع"
                 android:textColor="@color/gray"
                 android:textSize="@dimen/_10ssp"
-                app:layout_constraintBottom_toBottomOf="@+id/tv_discounted_price"
-                app:layout_constraintStart_toEndOf="@+id/tv_discounted_price"
-                app:layout_constraintTop_toTopOf="@+id/tv_discounted_price" />
+                app:layout_constraintBottom_toBottomOf="@+id/tvPrice"
+                app:layout_constraintStart_toEndOf="@+id/tvPrice"
+                app:layout_constraintTop_toTopOf="@+id/tvPrice" />
+
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 

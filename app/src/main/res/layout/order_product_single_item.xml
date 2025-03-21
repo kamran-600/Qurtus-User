@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/white"
+    android:paddingBottom="7dp">
+
+    <View
+        android:id="@+id/vTopLine"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="7dp"
+        android:background="#26000000"
+        app:layout_constraintTop_toTopOf="parent" />
+
+
+    <FrameLayout
+        android:id="@+id/frameLayout"
+        android:layout_width="130dp"
+        android:layout_height="110dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/image_stroke"
+        android:elevation="8dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/vTopLine" />
+    <!-- Product Image -->
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/productImage"
+        android:layout_width="130dp"
+        android:layout_height="110dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="10dp"
+        android:elevation="8dp"
+        android:padding="5dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/placeholder_img"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/vTopLine"
+        app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Medium" />
+
+    <!-- Product Title -->
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvProductName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="8dp"
+        android:text="Zara"
+        android:textSize="17sp"
+        app:layout_constraintEnd_toStartOf="@id/productPrice"
+        app:layout_constraintStart_toEndOf="@id/productImage"
+        app:layout_constraintTop_toTopOf="@id/productImage" />
+
+
+    <!-- Price -->
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/productPrice"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="10dp"
+        android:fontFamily="@font/outfit_semi_bold"
+        android:text="800 د.ع"
+        android:textColor="@android:color/black"
+        android:textSize="18sp"
+        app:layout_constraintBottom_toBottomOf="@+id/tvProductName"
+        app:layout_constraintEnd_toStartOf="@id/tvPriceStrikethrough"
+        app:layout_constraintTop_toTopOf="@+id/tvProductName"
+        tools:layout_editor_absoluteX="248dp" />
+
+
+    <!-- Old Price (Strikethrough) -->
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvPriceStrikethrough"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        android:layout_marginEnd="15dp"
+        android:fontFamily="@font/outfit_regular"
+        android:text="800د.ع"
+        android:textColor="#9A000000"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toBottomOf="@+id/productPrice"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/productPrice" />
+
+
+    <!-- Delivery Date -->
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvProductQuantity"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="23dp"
+        android:fontFamily="@font/outfit_medium"
+        android:text="Quantity: 1"
+        android:textColor="#CC000000"
+        android:textSize="12sp"
+        app:layout_constraintStart_toStartOf="@+id/tvProductName"
+        app:layout_constraintTop_toBottomOf="@id/tvProductName"
+        app:layout_goneMarginTop="20dp" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/productReturnPolicy"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="13dp"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/outfit_regular"
+        android:text="14 Days return available"
+        android:textColor="#0873D5"
+        android:textSize="12sp"
+        app:layout_constraintStart_toEndOf="@id/productImage"
+        app:layout_constraintTop_toBottomOf="@id/tvProductQuantity" />
+
+
+    <View
+        android:id="@+id/vBottomLine"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="18dp"
+        android:background="#26000000"
+        app:layout_constraintTop_toBottomOf="@id/productImage" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

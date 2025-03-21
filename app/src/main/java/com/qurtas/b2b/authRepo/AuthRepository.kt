@@ -15,6 +15,9 @@ import com.qurtas.b2b.dataclass.AllProduct
 import com.qurtas.b2b.dataclass.ApplyPromoCodeRequest
 import com.qurtas.b2b.dataclass.ApplyPromoCodeResponse
 import com.qurtas.b2b.dataclass.BannerResponse
+import com.qurtas.b2b.dataclass.CancelOrderReasonListResponse
+import com.qurtas.b2b.dataclass.CancelOrderRequest
+import com.qurtas.b2b.dataclass.CancelOrderResponse
 import com.qurtas.b2b.dataclass.CartDetailsShowResponse
 import com.qurtas.b2b.dataclass.CartIncrementDecrementRequest
 import com.qurtas.b2b.dataclass.CartIncrementDecrementResponse
@@ -31,7 +34,13 @@ import com.qurtas.b2b.dataclass.LoginRequest
 import com.qurtas.b2b.dataclass.LoginResponseDataClass
 import com.qurtas.b2b.dataclass.LogoutResponseDataClass
 import com.qurtas.b2b.dataclass.LoyaltyPointResponse
+import com.qurtas.b2b.dataclass.MyOrderRequest
+import com.qurtas.b2b.dataclass.MyOrderResponse
 import com.qurtas.b2b.dataclass.OrderCompleteStatusResponse
+import com.qurtas.b2b.dataclass.OrderProductRatingRequest
+import com.qurtas.b2b.dataclass.OrderProductRatingResponse
+import com.qurtas.b2b.dataclass.PayCreditAmountRequest
+import com.qurtas.b2b.dataclass.PayCreditAmountResponse
 import com.qurtas.b2b.dataclass.PlacedOrderRequest
 import com.qurtas.b2b.dataclass.PlacedOrderResponse
 import com.qurtas.b2b.dataclass.ProductBrandListResponse
@@ -49,6 +58,10 @@ import com.qurtas.b2b.dataclass.RegisterUserRequest
 import com.qurtas.b2b.dataclass.RegisterUserResponseDataClass
 import com.qurtas.b2b.dataclass.ResendOtpRequest
 import com.qurtas.b2b.dataclass.ResendOtpResponseDataClass
+import com.qurtas.b2b.dataclass.ReturnOrderReasonListResponse
+import com.qurtas.b2b.dataclass.ReturnOrderRequest
+import com.qurtas.b2b.dataclass.ReturnOrderResponse
+import com.qurtas.b2b.dataclass.SingleOrderDetailsResponse
 import com.qurtas.b2b.dataclass.SocialSignUpRequest
 import com.qurtas.b2b.dataclass.SocialSignUpResponseDataClass
 import com.qurtas.b2b.dataclass.SubCategoryRequest
@@ -426,6 +439,80 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
     ): ApiResult<CreditPointResponse> {
         return safeApiCall({
             service.creditPoint(accessToken)
+        }, "")
+    }
+
+
+    //m6
+
+    suspend fun PayCreditAmount(
+        accessToken: String, request: PayCreditAmountRequest
+    ): ApiResult<PayCreditAmountResponse> {
+        return safeApiCall({
+            service.PayCreditAmount(accessToken, request)
+        }, "")
+    }
+
+
+    suspend fun myOrders(
+        accessToken: String
+    ): ApiResult<MyOrderResponse> {
+        return safeApiCall({
+            service.myOrders(accessToken)
+        }, "")
+    }
+
+
+    suspend fun cancelOrder(
+        accessToken: String, request: CancelOrderRequest
+    ): ApiResult<CancelOrderResponse> {
+        return safeApiCall({
+            service.cancelOrder(accessToken, request)
+        }, "")
+    }
+
+
+    suspend fun singleOrderdetails(
+        accessToken: String, orderId: String
+    ): ApiResult<SingleOrderDetailsResponse> {
+        return safeApiCall({
+            service.singleOrderdetails(accessToken, orderId)
+        }, "")
+    }
+
+
+    suspend fun returnOrder(
+        accessToken: String, request: ReturnOrderRequest
+    ): ApiResult<ReturnOrderResponse> {
+        return safeApiCall({
+            service.returnOrder(accessToken, request = request)
+        }, "")
+    }
+
+
+    suspend fun returnOrderReasonList(
+        accessToken: String
+    ): ApiResult<ReturnOrderReasonListResponse> {
+        return safeApiCall({
+            service.returnOrderReasonList(accessToken)
+        }, "")
+    }
+
+
+    suspend fun cancelOrderReasonList(
+        accessToken: String
+    ): ApiResult<CancelOrderReasonListResponse> {
+        return safeApiCall({
+            service.cancelOrderReasonList(accessToken)
+        }, "")
+    }
+
+
+    suspend fun addProductRatingAndReview(
+        accessToken: String,request: OrderProductRatingRequest
+    ): ApiResult<OrderProductRatingResponse> {
+        return safeApiCall({
+            service.addProductRatingAndReview(accessToken,request)
         }, "")
     }
 

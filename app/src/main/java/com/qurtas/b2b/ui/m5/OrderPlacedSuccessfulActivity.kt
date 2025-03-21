@@ -45,7 +45,7 @@ class OrderPlacedSuccessfulActivity : AppCompatActivity() {
     }
 
     private fun initView() {
-        skeleton = binding.root.createSkeleton()
+        skeleton = binding.main.createSkeleton()
         val unique_transactionId = intent.getStringExtra("unique_transactionId")
 
         categoryViewModel.orderCompleteStatusHitApi(

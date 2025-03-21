@@ -2,7 +2,6 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#E6F0EFEF"
@@ -47,12 +46,14 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedScrollView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@id/clTop">
 
         <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/main"
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
@@ -68,7 +69,7 @@
                 android:gravity="center_vertical|center"
                 android:includeFontPadding="false"
                 android:paddingVertical="12dp"
-                android:text="Order Id : 12715326217"
+                android:text=""
                 android:textColor="@color/white"
                 android:textSize="16sp"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -103,7 +104,7 @@
                     android:fontFamily="@font/outfit_medium"
                     android:text="12/12/2024 at 9:11 Pm"
                     android:textColor="#E6000000"
-                    android:textSize="12dp"
+                    android:textSize="12sp"
                     app:layout_constraintBottom_toBottomOf="@id/tvPlacedOnTxt"
                     app:layout_constraintStart_toEndOf="@id/tvPlacedOnTxt"
                     app:layout_constraintTop_toTopOf="@id/tvPlacedOnTxt" />
@@ -129,7 +130,7 @@
                     android:fontFamily="@font/outfit_medium"
                     android:text="Credit Card"
                     android:textColor="#E6000000"
-                    android:textSize="12dp"
+                    android:textSize="12sp"
                     app:layout_constraintBottom_toBottomOf="@id/tvPaymentMethodTxt"
                     app:layout_constraintStart_toEndOf="@id/tvPaymentMethodTxt"
                     app:layout_constraintTop_toTopOf="@id/tvPaymentMethodTxt" />
@@ -162,7 +163,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
                     android:fontFamily="@font/outfit_regular"
-                    android:text="Your Reward..."
                     android:textColor="#E6000000"
                     android:textSize="12dp"
                     app:layout_constraintBottom_toBottomOf="@id/ivDiamond"
@@ -212,6 +212,7 @@
 
 
                 <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvOrderProducts"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
@@ -438,7 +439,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:fontFamily="@font/outfit_regular"
-                    android:text="You will saveد.ع200 on this order.  "
+                    android:text=""
                     android:textColor="#08B80E"
                     android:textSize="15sp"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -559,7 +560,7 @@
 
 
                 <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btnCancelOrder"
+                    android:id="@+id/btnReturnOrder"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="20dp"
@@ -570,7 +571,7 @@
                     android:fontFamily="@font/outfit_medium"
                     android:includeFontPadding="false"
                     android:paddingVertical="11dp"
-                    android:text="Cancel Order"
+                    android:text="Return Order"
                     android:textAllCaps="false"
                     android:textColor="@color/white"
                     android:textSize="16dp"
@@ -585,7 +586,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:background="@color/white"
-                android:paddingBottom="10dp"
+                android:paddingBottom="18dp"
                 app:layout_constraintTop_toBottomOf="@id/clShippingAddress">
 
                 <TextView

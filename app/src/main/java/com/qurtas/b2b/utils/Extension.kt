@@ -26,6 +26,7 @@ import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
 import android.content.Context
+import android.graphics.Typeface
 import android.widget.Toast
 import java.io.File
 import android.location.Location
@@ -33,9 +34,14 @@ import android.location.LocationManager
 import android.os.Build
 import com.google.android.gms.location.LocationServices
 import android.os.Looper
+import android.text.Spannable
+import android.text.SpannableString
+import android.text.style.ForegroundColorSpan
+import android.text.style.StyleSpan
 import android.view.KeyEvent
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
+import android.widget.TextView
 import androidx.core.widget.addTextChangedListener
 import com.google.android.gms.location.*
 import java.util.Locale
@@ -453,3 +459,11 @@ val emailInputFilter = InputFilter { source, _, _, dest, _, _ ->
     ""
 }
 
+fun TextView.setSpannableText(text: String, target: String) {
+    val spannable = SpannableString(text)
+    text.indexOf(target).takeIf { it != -1 }?.let {
+        spannable.setSpan(StyleSpan(Typeface.BOLD), it, it + target.length, 0)
+        spannable.setSpan(ForegroundColorSpan(android.graphics.Color.BLACK), it, it + target.length, 0)
+    }
+    this.text = spannable
+}

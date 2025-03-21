@@ -12,6 +12,9 @@ import com.qurtas.b2b.dataclass.AddToCartRequest
 import com.qurtas.b2b.dataclass.AllProduct
 import com.qurtas.b2b.dataclass.ApplyPromoCodeRequest
 import com.qurtas.b2b.dataclass.ApplyPromoCodeResponse
+import com.qurtas.b2b.dataclass.CancelOrderReasonListResponse
+import com.qurtas.b2b.dataclass.CancelOrderRequest
+import com.qurtas.b2b.dataclass.CancelOrderResponse
 import com.qurtas.b2b.dataclass.CartDetailsShowResponse
 import com.qurtas.b2b.dataclass.CartIncrementDecrementRequest
 import com.qurtas.b2b.dataclass.CartIncrementDecrementResponse
@@ -24,14 +27,22 @@ import com.qurtas.b2b.dataclass.EditAddressResponse
 import com.qurtas.b2b.dataclass.GetAllAddressResponse
 import com.qurtas.b2b.dataclass.GetPromoCodeListResponse
 import com.qurtas.b2b.dataclass.LoyaltyPointResponse
+import com.qurtas.b2b.dataclass.MyOrderResponse
 import com.qurtas.b2b.dataclass.OrderCompleteStatusResponse
+import com.qurtas.b2b.dataclass.OrderProductRatingRequest
+import com.qurtas.b2b.dataclass.OrderProductRatingResponse
+import com.qurtas.b2b.dataclass.PayCreditAmountRequest
+import com.qurtas.b2b.dataclass.PayCreditAmountResponse
 import com.qurtas.b2b.dataclass.PlacedOrderRequest
 import com.qurtas.b2b.dataclass.PlacedOrderResponse
 import com.qurtas.b2b.dataclass.ProductBrandListResponse
 import com.qurtas.b2b.dataclass.ProductDetailsRequest
 import com.qurtas.b2b.dataclass.ProductDetailsResponse
-import com.qurtas.b2b.dataclass.ProductHistoryClearAllResponse
 import com.qurtas.b2b.dataclass.RecommendedResponse
+import com.qurtas.b2b.dataclass.ReturnOrderReasonListResponse
+import com.qurtas.b2b.dataclass.ReturnOrderRequest
+import com.qurtas.b2b.dataclass.ReturnOrderResponse
+import com.qurtas.b2b.dataclass.SingleOrderDetailsResponse
 import com.qurtas.b2b.dataclass.SubCategoryRequest
 import com.qurtas.b2b.dataclass.SubCategoryResponse
 import com.qurtas.b2b.dataclass.UpdateAddressRequest
@@ -325,6 +336,128 @@ class CategorySubCategoryViewModel @Inject constructor(private val authRepositor
             _creditPointResponse.value = ApiResult.Loading
             val response = authRepository.creditPoint(accessToken = accessToken)
             _creditPointResponse.value = response
+        }
+    }
+
+
+    private val _PayCreditAmountResponse: MutableLiveData<ApiResult<PayCreditAmountResponse>> =
+        MutableLiveData()
+    val PayCreditAmountResponse: LiveData<ApiResult<PayCreditAmountResponse>> =
+        _PayCreditAmountResponse
+
+    fun PayCreditAmountHitApi(accessToken: String, request: PayCreditAmountRequest) {
+        viewModelScope.launch {
+            _PayCreditAmountResponse.value = ApiResult.Loading
+            val response =
+                authRepository.PayCreditAmount(accessToken = accessToken, request = request)
+            _PayCreditAmountResponse.value = response
+        }
+    }
+
+
+    private val _myOrdersResponse: MutableLiveData<ApiResult<MyOrderResponse>> =
+        MutableLiveData()
+    val myOrdersResponse: LiveData<ApiResult<MyOrderResponse>> =
+        _myOrdersResponse
+
+    fun myOrdersHitApi(accessToken: String) {
+        viewModelScope.launch {
+            _myOrdersResponse.value = ApiResult.Loading
+            val response =
+                authRepository.myOrders(accessToken = accessToken)
+            _myOrdersResponse.value = response
+        }
+    }
+
+
+    private val _cancelOrderResponse: MutableLiveData<ApiResult<CancelOrderResponse>> =
+        MutableLiveData()
+    val cancelOrderResponse: LiveData<ApiResult<CancelOrderResponse>> =
+        _cancelOrderResponse
+
+    fun cancelOrderHitApi(accessToken: String, request: CancelOrderRequest) {
+        viewModelScope.launch {
+            _cancelOrderResponse.value = ApiResult.Loading
+            val response =
+                authRepository.cancelOrder(accessToken = accessToken, request = request)
+            _cancelOrderResponse.value = response
+        }
+    }
+
+
+    private val _singleOrderDetailsResponse: MutableLiveData<ApiResult<SingleOrderDetailsResponse>> =
+        MutableLiveData()
+    val singleOrderDetailsResponse: LiveData<ApiResult<SingleOrderDetailsResponse>> =
+        _singleOrderDetailsResponse
+
+    fun singleOrderDetailsHitApi(accessToken: String, orderId: String) {
+        viewModelScope.launch {
+            _singleOrderDetailsResponse.value = ApiResult.Loading
+            val response =
+                authRepository.singleOrderdetails(accessToken = accessToken, orderId = orderId)
+            _singleOrderDetailsResponse.value = response
+        }
+    }
+
+
+    private val _returnOrderResponse: MutableLiveData<ApiResult<ReturnOrderResponse>> =
+        MutableLiveData()
+    val returnOrderResponse: LiveData<ApiResult<ReturnOrderResponse>> =
+        _returnOrderResponse
+
+    fun returnOrderHitApi(accessToken: String, request: ReturnOrderRequest) {
+        viewModelScope.launch {
+            _returnOrderResponse.value = ApiResult.Loading
+            val response =
+                authRepository.returnOrder(accessToken = accessToken, request = request)
+            _returnOrderResponse.value = response
+        }
+    }
+
+
+    private val _cancelOrderReasonListResponse: MutableLiveData<ApiResult<CancelOrderReasonListResponse>> =
+        MutableLiveData()
+    val cancelOrderReasonListResponse: LiveData<ApiResult<CancelOrderReasonListResponse>> =
+        _cancelOrderReasonListResponse
+
+    fun cancelOrderReasonListHitApi(accessToken: String) {
+        viewModelScope.launch {
+            _cancelOrderReasonListResponse.value = ApiResult.Loading
+            val response =
+                authRepository.cancelOrderReasonList(accessToken = accessToken)
+            _cancelOrderReasonListResponse.value = response
+        }
+    }
+
+
+    private val _returnOrderReasonListResponse: MutableLiveData<ApiResult<ReturnOrderReasonListResponse>> =
+        MutableLiveData()
+    val returnOrderReasonListResponse: LiveData<ApiResult<ReturnOrderReasonListResponse>> =
+        _returnOrderReasonListResponse
+
+    fun returnOrderReasonListHitApi(accessToken: String) {
+        viewModelScope.launch {
+            _returnOrderReasonListResponse.value = ApiResult.Loading
+            val response =
+                authRepository.returnOrderReasonList(accessToken = accessToken)
+            _returnOrderReasonListResponse.value = response
+        }
+    }
+
+    private val _addProductRatingAndReviewResponse: MutableLiveData<ApiResult<OrderProductRatingResponse>> =
+        MutableLiveData()
+    val addProductRatingAndReviewResponse: LiveData<ApiResult<OrderProductRatingResponse>> =
+        _addProductRatingAndReviewResponse
+
+    fun addProductRatingAndReviewHitApi(accessToken: String, request: OrderProductRatingRequest) {
+        viewModelScope.launch {
+            _addProductRatingAndReviewResponse.value = ApiResult.Loading
+            val response =
+                authRepository.addProductRatingAndReview(
+                    accessToken = accessToken,
+                    request = request
+                )
+            _addProductRatingAndReviewResponse.value = response
         }
     }
 

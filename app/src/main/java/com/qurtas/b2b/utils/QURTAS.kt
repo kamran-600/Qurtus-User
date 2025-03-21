@@ -65,5 +65,15 @@ object QurtasConstants {
     const val orderCompleteStatus = "api/user/order_complete_status"
     const val creditPoint = "api/user/credit_point"
 
+    //M6
+    const val PayCreditAmount="api/user/Pay-credit-Amount"
+    const val myOrders="api/user/my-orders"
+    const val cancelOrder="api/user/Cancel-Order"
+    const val singleOrderdetails="api/user/single-orderdetails"
+    const val returnOrder="api/user/return-order"
+    const val returnOrderReasonlist="api/user/return-order-reasonlist"
+    const val cancelOrderReasonlist="api/user/cancel-order-reasonlist"
+    const val addProductReview="api/user/add-product-review"
+
 
 }

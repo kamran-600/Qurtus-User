@@ -2,51 +2,41 @@
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="280dp"
+    android:layout_height="240dp"
     app:cardCornerRadius="@dimen/_10sdp"
-    app:contentPaddingBottom="25dp">
+    app:contentPaddingBottom="25dp"
+    app:contentPaddingTop="15dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
-
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
         <ImageView
-            android:id="@+id/iv_location_icon"
+            android:id="@+id/ivLogo"
             android:layout_width="105dp"
             android:layout_height="105dp"
             android:layout_gravity="center"
-            android:layout_marginTop="50dp"
+            android:layout_marginTop="25dp"
             android:contentDescription="@string/app_name"
-            android:src="@drawable/yes_bg"
+            android:src="@drawable/sucess"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <androidx.appcompat.widget.AppCompatImageView
-            android:id="@+id/ivYes"
-            android:layout_width="75dp"
-            android:layout_height="75dp"
-            android:contentDescription="@string/app_name"
-            app:layout_constraintBottom_toBottomOf="@id/iv_location_icon"
-            app:layout_constraintEnd_toEndOf="@id/iv_location_icon"
-            app:layout_constraintStart_toStartOf="@id/iv_location_icon"
-            app:layout_constraintTop_toTopOf="@id/iv_location_icon"
-            app:srcCompat="@drawable/check_yes" />
 
         <TextView
             android:id="@+id/tvMsgName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="20dp"
             android:fontFamily="@font/roboto_bold"
             android:gravity="center"
             android:text="Money added to wallet\nsuccessfully"
             android:textColor="@color/signup_text_color"
             android:textSize="14sp"
-            app:layout_constraintEnd_toEndOf="@+id/iv_location_icon"
-            app:layout_constraintStart_toStartOf="@+id/iv_location_icon"
-            app:layout_constraintTop_toBottomOf="@id/iv_location_icon" />
+            app:layout_constraintEnd_toEndOf="@+id/ivLogo"
+            app:layout_constraintStart_toStartOf="@+id/ivLogo"
+            app:layout_constraintTop_toBottomOf="@id/ivLogo" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

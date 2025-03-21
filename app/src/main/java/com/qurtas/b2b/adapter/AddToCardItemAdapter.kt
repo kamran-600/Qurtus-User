@@ -47,8 +47,7 @@ class AddToCardItemAdapter(
             productVariant.text =
                 item.product_details.product_feature.joinToString(", ") { it.name_en + " " + it.type_en }
 
-            productReturnPolicy.text =
-                if (item.product_details.`return` == "0") item.product_details.days else item.product_details.days + " Days return available"
+            productReturnPolicy.text = if (item.product_details.`return` == "0") item.product_details.days else item.product_details.days + " Days return available"
 //            productDeliveryDate.text=item.product_details.
             tvPriceStrikethrough.text =
                 if (item.orderType == "carton") item.product_details.cartonmrp + " د.ع" else item.product_details.mrp + " د.ع"
