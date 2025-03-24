@@ -15,7 +15,7 @@ import com.qurtas.b2b.dataclass.AllProduct
 import com.qurtas.b2b.dataclass.ApplyPromoCodeRequest
 import com.qurtas.b2b.dataclass.ApplyPromoCodeResponse
 import com.qurtas.b2b.dataclass.BannerResponse
-import com.qurtas.b2b.dataclass.CancelOrderReasonListResponse
+import com.qurtas.b2b.dataclass.CancelOrReturnOrderReasonListResponse
 import com.qurtas.b2b.dataclass.CancelOrderRequest
 import com.qurtas.b2b.dataclass.CancelOrderResponse
 import com.qurtas.b2b.dataclass.CartDetailsShowResponse
@@ -34,7 +34,6 @@ import com.qurtas.b2b.dataclass.LoginRequest
 import com.qurtas.b2b.dataclass.LoginResponseDataClass
 import com.qurtas.b2b.dataclass.LogoutResponseDataClass
 import com.qurtas.b2b.dataclass.LoyaltyPointResponse
-import com.qurtas.b2b.dataclass.MyOrderRequest
 import com.qurtas.b2b.dataclass.MyOrderResponse
 import com.qurtas.b2b.dataclass.OrderCompleteStatusResponse
 import com.qurtas.b2b.dataclass.OrderProductRatingRequest
@@ -58,7 +57,6 @@ import com.qurtas.b2b.dataclass.RegisterUserRequest
 import com.qurtas.b2b.dataclass.RegisterUserResponseDataClass
 import com.qurtas.b2b.dataclass.ResendOtpRequest
 import com.qurtas.b2b.dataclass.ResendOtpResponseDataClass
-import com.qurtas.b2b.dataclass.ReturnOrderReasonListResponse
 import com.qurtas.b2b.dataclass.ReturnOrderRequest
 import com.qurtas.b2b.dataclass.ReturnOrderResponse
 import com.qurtas.b2b.dataclass.SingleOrderDetailsResponse
@@ -377,13 +375,13 @@ interface ApiService {
     @GET(QurtasConstants.returnOrderReasonlist)
     suspend fun returnOrderReasonList(
         @Header("Authorization") token: String,
-    ): Response<ReturnOrderReasonListResponse>
+    ): Response<CancelOrReturnOrderReasonListResponse>
 
 
     @GET(QurtasConstants.cancelOrderReasonlist)
     suspend fun cancelOrderReasonList(
         @Header("Authorization") token: String,
-    ): Response<CancelOrderReasonListResponse>
+    ): Response<CancelOrReturnOrderReasonListResponse>
 
     @POST(QurtasConstants.addProductReview)
     suspend fun addProductRatingAndReview(

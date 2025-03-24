@@ -4,11 +4,11 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.qurtas.b2b.databinding.CancelOrderReasonItemBinding
-import com.qurtas.b2b.dataclass.CancelOrderReasonListResponse
+import com.qurtas.b2b.dataclass.CancelOrReturnOrderReasonListResponse
 import com.qurtas.b2b.utils.SharedPreference
 
 class CancelOrderReasonAdapter(
-    private val cancelOrderReasonList: List<CancelOrderReasonListResponse.Data>,
+    private val cancelOrderReasonList: List<CancelOrReturnOrderReasonListResponse.Data>,
     private val onReasonSelection: (reasonId: Int, reasonName: String) -> Unit
 ) : RecyclerView.Adapter<CancelOrderReasonAdapter.ViewHolder>() {
 

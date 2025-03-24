@@ -22,9 +22,8 @@ import com.qurtas.b2b.adapter.MyOrderDetailsAdapter
 import com.qurtas.b2b.databinding.CancelOrderBottomSheetBinding
 import com.qurtas.b2b.databinding.DialogLayoutBinding
 import com.qurtas.b2b.databinding.FragmentMyOrderBinding
-import com.qurtas.b2b.dataclass.CancelOrderReasonListResponse
+import com.qurtas.b2b.dataclass.CancelOrReturnOrderReasonListResponse
 import com.qurtas.b2b.dataclass.CancelOrderRequest
-import com.qurtas.b2b.dataclass.MyOrderRequest
 import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
 import com.qurtas.b2b.ui.m6.OrderDetailActivity
 import com.qurtas.b2b.utils.ApiResult
@@ -46,7 +45,7 @@ class MyOrderFragment : Fragment() {
     private var deleteAccoutReasion: String? = null
     private lateinit var bottomsheetDialog: BottomSheetDialog
 
-    private lateinit var cancelOrderReasonList: List<CancelOrderReasonListResponse.Data>
+    private lateinit var cancelOrderReasonList: List<CancelOrReturnOrderReasonListResponse.Data>
 
 
     override fun onCreateView(
@@ -92,16 +91,27 @@ class MyOrderFragment : Fragment() {
                 is ApiResult.Success -> {
 
                     binding.rvMyOrders.adapter =
-                        MyOrderDetailsAdapter(it.data.data, clickOnTrackOrder = { orderId ->
-                            filterDialogHide()
-                            startActivity(
-                                Intent(
-                                    requireContext(), OrderDetailActivity::class.java
-                                ).putExtra("orderId", orderId.toString())
-                            )
-                        }, clickOnCancelOrder = { orderId ->
-                            cancelOrderBottomSheet(orderId)
-                        })
+                        MyOrderDetailsAdapter(
+                            it.data.data,
+                            clickOnTrackOrder = { orderId ->
+                                filterDialogHide()
+                                startActivity(
+                                    Intent(
+                                        requireContext(), OrderDetailActivity::class.java
+                                    ).putExtra("orderId", orderId.toString())
+                                )
+                            },
+                            clickOnCancelOrder = { orderId ->
+                                cancelOrderBottomSheet(orderId)
+                            },
+                            onItemCLick = { orderId ->
+                                filterDialogHide()
+                                startActivity(
+                                    Intent(
+                                        requireContext(), OrderDetailActivity::class.java
+                                    ).putExtra("orderId", orderId.toString())
+                                )
+                            })
                 }
 
                 is ApiResult.APIError -> {
@@ -271,16 +281,16 @@ class MyOrderFragment : Fragment() {
 
     private fun cancelOrderSuccessFullDialog() {
         val dialogBinding = DialogLayoutBinding.inflate(layoutInflater)
-        val suceddDialog = MaterialAlertDialogBuilder(requireContext()).create()
-        suceddDialog.setView(dialogBinding.root)
-        suceddDialog.setCanceledOnTouchOutside(false)
-        suceddDialog.show()
+        val sucessDialog = MaterialAlertDialogBuilder(requireContext()).create()
+        sucessDialog.setView(dialogBinding.root)
+        sucessDialog.setCanceledOnTouchOutside(false)
+        sucessDialog.show()
 
         dialogBinding.ivLogo.setImageResource(R.drawable.cancel_order_successful)
         dialogBinding.tvMsgName.text = "Order Cancelled Successfully"
         lifecycleScope.launch {
             delay(1500)
-            suceddDialog.dismiss()
+            sucessDialog.dismiss()
         }
 
     }

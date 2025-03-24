@@ -39,7 +39,7 @@
         android:src="@drawable/placeholder_img"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/vTopLine"
-        app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Medium" />
+        app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Small" />
 
     <!-- Product Title -->
 
@@ -98,7 +98,7 @@
         android:fontFamily="@font/outfit_medium"
         android:text="Quantity: 1"
         android:textColor="#CC000000"
-        android:textSize="12sp"
+        android:textSize="14sp"
         app:layout_constraintStart_toStartOf="@+id/tvProductName"
         app:layout_constraintTop_toBottomOf="@id/tvProductName"
         app:layout_goneMarginTop="20dp" />
@@ -113,6 +113,7 @@
         android:text="14 Days return available"
         android:textColor="#0873D5"
         android:textSize="12sp"
+        app:layout_constraintBottom_toBottomOf="@+id/frameLayout"
         app:layout_constraintStart_toEndOf="@id/productImage"
         app:layout_constraintTop_toBottomOf="@id/tvProductQuantity" />
 

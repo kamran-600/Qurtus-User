@@ -161,20 +161,21 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/productReturnPolicy" />
 
-
-    <RatingBar
+    <com.fuzzproductions.ratingbar.RatingBar
         android:id="@+id/ratingBar"
-        style="@style/Widget.AppCompat.RatingBar"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
         android:layout_marginTop="10dp"
-        android:isIndicator="false"
-        android:numStars="5"
-        android:progressDrawable="@drawable/custom_rating"
-        android:stepSize="1.2"
+        app:emptyDrawable="@drawable/rating_bar"
+        app:filledDrawable="@drawable/star_filled"
+        app:isIndicator="false"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/RateYourProduct" />
+        app:layout_constraintTop_toBottomOf="@+id/RateYourProduct"
+        app:numStars="5"
+        app:starMargin="10dp"
+        app:starSize="32dp" />
 
 
     <View

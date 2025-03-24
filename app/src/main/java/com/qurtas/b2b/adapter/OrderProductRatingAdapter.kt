@@ -46,6 +46,7 @@ class OrderProductRatingAdapter(private val orderProductForRaringList: ArrayList
                     tvPriceStrikethrough.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
 
 
+
             }
         }
     }

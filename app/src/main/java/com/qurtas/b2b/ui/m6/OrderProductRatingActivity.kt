@@ -1,16 +1,23 @@
 package com.qurtas.b2b.ui.m6
 
+import android.graphics.Color
+import android.graphics.Rect
 import android.os.Bundle
+import android.view.View
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import com.qurtas.b2b.adapter.OrderProductRatingAdapter
 import com.qurtas.b2b.databinding.ActivityOrderProductRatingBinding
-import com.qurtas.b2b.dataclass.OrderProductRatingRequest
 import com.qurtas.b2b.dataclass.SingleOrderDetailsResponse
 import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
 import com.qurtas.b2b.utils.SharedPreference
 import com.qurtas.b2b.utils.statusBarTransparent
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class OrderProductRatingActivity : AppCompatActivity() {
     private lateinit var binding: ActivityOrderProductRatingBinding
 
@@ -33,6 +40,7 @@ class OrderProductRatingActivity : AppCompatActivity() {
 
     private fun initView() {
 
+
         orderProductListForRaring =
             intent.getSerializableExtra("orderProductListForRaring") as? ArrayList<SingleOrderDetailsResponse.Data.OrderDetail>
 
@@ -49,12 +57,16 @@ class OrderProductRatingActivity : AppCompatActivity() {
 //                accessToken = "Bearer " + sharedPreference.accessToken,
 //                request = OrderProductRatingRequest(
 //                    orderid = orderProductListForRaring?.get(0)?.order_id.toString(),
-//                    rating =,
-//                    review_message = binding.etRatAndReview.text.toString(),
-//                    sub_orderid = orderProductListForRaring?.get(0)?.order_product?.get(0)?.id ?: 0
+//                    rating = 0,
+//                    review_message = "",
+//                    sub_orderid = orderProductListForRaring?.get(0)?.order_product?.get(0)?.id!!
 //                )
 //            )
 //        }
+
+
+//
+
     }
 
     private fun observer() {

@@ -78,7 +78,7 @@
                 android:layout_width="130dp"
                 android:layout_height="110dp"
                 android:layout_marginStart="12dp"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="14dp"
                 android:elevation="5dp"
                 android:padding="3dp"
                 android:scaleType="centerCrop"
@@ -107,11 +107,11 @@
                 android:id="@+id/tvOrderDesc"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
                 android:layout_marginEnd="8dp"
                 android:fontFamily="@font/roboto_light"
                 android:text="Gorem ipsum dolor sit amet, consecr \nadipiscing elit. Nunc "
                 android:textColor="@color/heading_color"
-                android:textFontWeight="300"
                 android:textSize="@dimen/_9ssp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="@id/tvProductName"
@@ -122,7 +122,7 @@
                 android:layout_width="0dp"
                 android:layout_height="25dp"
                 android:layout_marginHorizontal="20dp"
-                android:layout_marginVertical="15dp"
+                android:layout_marginTop="15dp"
                 android:background="@drawable/background_cancel_order"
                 android:elevation="8dp"
                 android:fontFamily="@font/outfit_regular"
@@ -159,7 +159,7 @@
                 android:id="@+id/rate_now"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginVertical="@dimen/_15sdp"
+                android:layout_marginTop="@dimen/_15sdp"
                 android:fontFamily="@font/roboto_regular"
                 android:text="@string/rate_now"
                 android:textColor="@color/black"
@@ -168,58 +168,25 @@
                 app:layout_constraintStart_toStartOf="@id/productImage"
                 app:layout_constraintTop_toBottomOf="@id/productImage" />
 
-            <LinearLayout
-                android:id="@+id/ll_rating_bar"
-                android:layout_width="0dp"
+
+            <com.fuzzproductions.ratingbar.RatingBar
+                android:id="@+id/ratingBar"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_marginTop="15dp"
-                android:orientation="horizontal"
+                android:layout_centerInParent="true"
+                android:layout_marginStart="8dp"
                 android:visibility="gone"
-                app:layout_constraintEnd_toEndOf="parent"
+                app:emptyDrawable="@drawable/rating_bar"
+                app:filledDrawable="@drawable/star_filled"
+                app:isIndicator="true"
+                app:layout_constraintBottom_toBottomOf="@id/rate_now"
                 app:layout_constraintStart_toEndOf="@id/rate_now"
-                app:layout_constraintTop_toBottomOf="@id/tvCancelOrder">
+                app:layout_constraintTop_toTopOf="@+id/rate_now"
+                app:numStars="5"
+                app:rating="3"
+                app:starMargin="10dp"
+                app:starSize="22dp" />
 
-                <ImageView
-                    android:id="@+id/iv_rating_one"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/rating_bar"
-                    android:contentDescription="@string/app_name" />
-
-                <ImageView
-                    android:id="@+id/iv_rating_twoAddmoN"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_2sdp"
-                    android:background="@drawable/rating_bar"
-                    android:contentDescription="@string/app_name" />
-
-                <ImageView
-                    android:id="@+id/iv_rating_three"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_2sdp"
-                    android:background="@drawable/rating_bar"
-                    android:contentDescription="@string/app_name" />
-
-                <ImageView
-                    android:id="@+id/iv_rating_four"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_2sdp"
-                    android:background="@drawable/rating_bar"
-                    android:contentDescription="@string/app_name" />
-
-                <ImageView
-                    android:id="@+id/iv_rating_five"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_2sdp"
-                    android:background="@drawable/rating_bar"
-                    android:contentDescription="@string/app_name" />
-
-            </LinearLayout>
 
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline"
@@ -233,7 +200,7 @@
                 android:id="@+id/tvPrice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="30dp"
+                android:layout_marginTop="20dp"
                 android:fontFamily="@font/roboto_semi_bold"
                 android:text="800د.ع"
                 android:textColor="@color/black"
@@ -255,6 +222,14 @@
                 app:layout_constraintTop_toTopOf="@+id/tvPrice" />
 
 
+            <View
+                android:id="@+id/lineVisible"
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_marginTop="2dp"
+                android:background="@color/white"
+                android:visibility="gone"
+                app:layout_constraintTop_toBottomOf="@id/productImage" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 

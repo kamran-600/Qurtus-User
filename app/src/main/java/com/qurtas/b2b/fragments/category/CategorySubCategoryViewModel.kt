@@ -12,7 +12,7 @@ import com.qurtas.b2b.dataclass.AddToCartRequest
 import com.qurtas.b2b.dataclass.AllProduct
 import com.qurtas.b2b.dataclass.ApplyPromoCodeRequest
 import com.qurtas.b2b.dataclass.ApplyPromoCodeResponse
-import com.qurtas.b2b.dataclass.CancelOrderReasonListResponse
+import com.qurtas.b2b.dataclass.CancelOrReturnOrderReasonListResponse
 import com.qurtas.b2b.dataclass.CancelOrderRequest
 import com.qurtas.b2b.dataclass.CancelOrderResponse
 import com.qurtas.b2b.dataclass.CartDetailsShowResponse
@@ -39,7 +39,6 @@ import com.qurtas.b2b.dataclass.ProductBrandListResponse
 import com.qurtas.b2b.dataclass.ProductDetailsRequest
 import com.qurtas.b2b.dataclass.ProductDetailsResponse
 import com.qurtas.b2b.dataclass.RecommendedResponse
-import com.qurtas.b2b.dataclass.ReturnOrderReasonListResponse
 import com.qurtas.b2b.dataclass.ReturnOrderRequest
 import com.qurtas.b2b.dataclass.ReturnOrderResponse
 import com.qurtas.b2b.dataclass.SingleOrderDetailsResponse
@@ -415,9 +414,9 @@ class CategorySubCategoryViewModel @Inject constructor(private val authRepositor
     }
 
 
-    private val _cancelOrderReasonListResponse: MutableLiveData<ApiResult<CancelOrderReasonListResponse>> =
+    private val _cancelOrderReasonListResponse: MutableLiveData<ApiResult<CancelOrReturnOrderReasonListResponse>> =
         MutableLiveData()
-    val cancelOrderReasonListResponse: LiveData<ApiResult<CancelOrderReasonListResponse>> =
+    val cancelOrderReasonListResponse: LiveData<ApiResult<CancelOrReturnOrderReasonListResponse>> =
         _cancelOrderReasonListResponse
 
     fun cancelOrderReasonListHitApi(accessToken: String) {
@@ -430,9 +429,9 @@ class CategorySubCategoryViewModel @Inject constructor(private val authRepositor
     }
 
 
-    private val _returnOrderReasonListResponse: MutableLiveData<ApiResult<ReturnOrderReasonListResponse>> =
+    private val _returnOrderReasonListResponse: MutableLiveData<ApiResult<CancelOrReturnOrderReasonListResponse>> =
         MutableLiveData()
-    val returnOrderReasonListResponse: LiveData<ApiResult<ReturnOrderReasonListResponse>> =
+    val returnOrderReasonListResponse: LiveData<ApiResult<CancelOrReturnOrderReasonListResponse>> =
         _returnOrderReasonListResponse
 
     fun returnOrderReasonListHitApi(accessToken: String) {

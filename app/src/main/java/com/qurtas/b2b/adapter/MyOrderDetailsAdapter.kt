@@ -16,8 +16,9 @@ import java.util.TimeZone
 
 class MyOrderDetailsAdapter(
     private val myOrderList: List<MyOrderResponse.Data>,
-    val clickOnTrackOrder: (position: Int) -> Unit,
-    val clickOnCancelOrder: (position: Int) -> Unit,
+    val clickOnTrackOrder: (orderId: Int) -> Unit,
+    val clickOnCancelOrder: (orderId: Int) -> Unit,
+    val onItemCLick: (orderId: Int) -> Unit,
 ) :
     RecyclerView.Adapter<MyOrderDetailsAdapter.MyOrderDetailsViewHolder>() {
 
@@ -55,9 +56,11 @@ class MyOrderDetailsAdapter(
                         tvOrderType.text = "Order Delivered"
                         tvArrivedBy.text =
                             "Arriving By " + formatDate(item.order_details[0].updated_at)
-                        llRatingBar.isVisible = true
+                        rateNow.isVisible = true
+                        ratingBar.isVisible = true
                         tvTrackOrder.isVisible = false
                         tvCancelOrder.isVisible = false
+                        root.setOnClickListener { onItemCLick(item.order_details[0].order_id) }
                     }
 
                     "cancelled" -> {
@@ -65,8 +68,10 @@ class MyOrderDetailsAdapter(
                         tvOrderType.text = "Order cancelled"
                         tvArrivedBy.text =
                             "delivered on " + formatDate(item.order_details[0].updated_at)
+                        lineVisible.isVisible = true
                         tvTrackOrder.isVisible = false
                         tvCancelOrder.isVisible = false
+                        root.setOnClickListener { onItemCLick(item.order_details[0].order_id) }
                     }
 
                     "return" -> {
@@ -96,6 +101,7 @@ class MyOrderDetailsAdapter(
 
                 tvTrackOrder.setOnClickListener { clickOnTrackOrder(item.order_details[0].order_id) }
                 tvCancelOrder.setOnClickListener { clickOnCancelOrder(item.order_details[0].order_id) }
+
             }
 
         }

@@ -1,6 +1,6 @@
 package com.qurtas.b2b.dataclass
 
-data class CancelOrderReasonListResponse(
+data class CancelOrReturnOrderReasonListResponse(
     val `data`: List<Data>,
     val message: String,
     val status: String
@@ -15,3 +15,4 @@ data class CancelOrderReasonListResponse(
         val updated_at: String?
     )
 }
+

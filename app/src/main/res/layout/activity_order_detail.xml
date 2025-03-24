@@ -206,6 +206,7 @@
                     android:text="Order Return"
                     android:textColor="#F93B29"
                     android:textSize="16sp"
+                    android:visibility="gone"
                     app:layout_constraintBottom_toBottomOf="@id/tvOrderedProducts"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="@id/tvOrderedProducts" />
@@ -220,7 +221,7 @@
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                     app:layout_constraintTop_toBottomOf="@id/tvOrderedProducts"
                     tools:itemCount="2"
-                    tools:listitem="@layout/add_to_card_item" />
+                    tools:listitem="@layout/order_product_single_item" />
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -233,15 +234,38 @@
                 android:layout_marginTop="10dp"
                 android:background="@color/white"
                 android:paddingHorizontal="20dp"
-                android:paddingBottom="10dp"
+                android:paddingBottom="18dp"
                 app:layout_constraintTop_toBottomOf="@id/clOrderProduct">
+
+                <!-- Total MRP -->
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/labelBillingDetail"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="13dp"
+                    android:layout_marginEnd="10dp"
+                    android:fontFamily="@font/outfit_medium"
+                    android:text="Billing Details"
+                    android:textColor="#CC000000"
+                    android:textSize="14sp"
+                    app:layout_constraintEnd_toStartOf="@+id/tvTotalMRP"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <View
+                    android:id="@+id/vLineBillingDetail"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="13dp"
+                    android:background="#CCCCCC"
+                    app:layout_constraintTop_toBottomOf="@id/labelBillingDetail" />
 
                 <!-- Total MRP -->
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/labelTotalMRP"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="18dp"
                     android:layout_marginEnd="10dp"
                     android:fontFamily="@font/outfit_regular"
                     android:text="Total MRP"
@@ -249,7 +273,7 @@
                     android:textSize="16sp"
                     app:layout_constraintEnd_toStartOf="@+id/tvTotalMRP"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toBottomOf="@id/vLineBillingDetail" />
 
                 <TextView
                     android:id="@+id/tvTotalMRP"
@@ -269,7 +293,7 @@
                     android:id="@+id/labelDiscountMRP"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="18dp"
                     android:layout_marginEnd="10dp"
                     android:fontFamily="@font/outfit_regular"
                     android:text="Discount on MRP"
@@ -297,7 +321,7 @@
                     android:id="@+id/labelCouponDiscount"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="18dp"
                     android:layout_marginEnd="10dp"
                     android:fontFamily="@font/outfit_regular"
                     android:text="Coupon Discount"
@@ -327,7 +351,7 @@
                     android:id="@+id/labelShipping"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="18dp"
                     android:layout_marginEnd="10dp"
                     android:fontFamily="@font/outfit_regular"
                     android:text="Shipping Charges"
@@ -355,7 +379,7 @@
                     android:id="@+id/labelTax"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="18dp"
                     android:layout_marginEnd="10dp"
                     android:fontFamily="@font/outfit_regular"
                     android:text="Tax (If Any)"
@@ -384,7 +408,7 @@
                     android:id="@+id/divider"
                     android:layout_width="0dp"
                     android:layout_height="1dp"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="12dp"
                     android:layout_marginBottom="8dp"
                     android:background="#CCCCCC"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -458,7 +482,6 @@
                     android:fontFamily="@font/outfit_regular"
                     android:gravity="center|center_vertical"
                     android:paddingHorizontal="90dp"
-                    android:paddingVertical="11dp"
                     android:text="Download Invoice"
                     android:textAllCaps="false"
                     android:textColor="#0873D5"
@@ -475,18 +498,285 @@
                 android:id="@+id/clOrderStatus"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="7dp"
                 android:background="@color/white"
+                android:paddingBottom="20dp"
                 app:layout_constraintTop_toBottomOf="@id/clPaymentsAmount">
 
+                <TextView
+                    android:id="@+id/tvOrderStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/outfit_medium"
+                    android:text="Order Status"
+                    android:textColor="#CC000000"
+                    android:textSize="15sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
 
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/ivOrderStatus"
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/clMainStatus"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:scaleType="centerCrop"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:srcCompat="@drawable/order_confirmed" />
+                    android:layout_marginTop="10dp"
+                    android:visibility="visible"
+                    app:layout_constraintTop_toBottomOf="@id/tvOrderStatus">
+
+
+                    <ImageView
+                        android:id="@+id/ivOrderStatusLine"
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_marginHorizontal="45dp"
+                        android:layout_marginTop="20dp"
+                        android:src="@drawable/order_status_line_dot_dot"
+                        app:layout_constraintEnd_toEndOf="@id/ivDelivered"
+                        app:layout_constraintStart_toStartOf="@id/ivConfirmed"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <ImageView
+                        android:id="@+id/ivConfirmed"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="20dp"
+                        android:src="@drawable/order_status_check_box_selector"
+                        app:layout_constraintBottom_toBottomOf="@id/ivOrderStatusLine"
+                        app:layout_constraintEnd_toStartOf="@id/ivInProcess"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/ivOrderStatusLine" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="@font/outfit_regular"
+                        android:text="Confirmed"
+                        android:textColor="@color/black"
+                        android:textSize="12sp"
+                        app:layout_constraintEnd_toEndOf="@id/ivConfirmed"
+                        app:layout_constraintStart_toStartOf="@id/ivConfirmed"
+                        app:layout_constraintTop_toBottomOf="@id/ivConfirmed" />
+
+
+                    <ImageView
+                        android:id="@+id/ivInProcess"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:src="@drawable/order_status_check_box_selector"
+                        app:layout_constraintBottom_toBottomOf="@id/ivOrderStatusLine"
+                        app:layout_constraintEnd_toStartOf="@id/ivOnItsWay"
+                        app:layout_constraintStart_toEndOf="@id/ivConfirmed"
+                        app:layout_constraintTop_toTopOf="@id/ivOrderStatusLine" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="@font/outfit_regular"
+                        android:text="In Process"
+                        android:textColor="@color/black"
+                        android:textSize="12sp"
+                        app:layout_constraintEnd_toEndOf="@id/ivInProcess"
+                        app:layout_constraintStart_toStartOf="@id/ivInProcess"
+                        app:layout_constraintTop_toBottomOf="@id/ivInProcess" />
+
+
+                    <ImageView
+                        android:id="@+id/ivOnItsWay"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:src="@drawable/order_status_check_box_selector"
+                        app:layout_constraintBottom_toBottomOf="@id/ivOrderStatusLine"
+                        app:layout_constraintEnd_toStartOf="@id/ivDelivered"
+                        app:layout_constraintStart_toEndOf="@id/ivInProcess"
+                        app:layout_constraintTop_toTopOf="@id/ivOrderStatusLine" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="@font/outfit_regular"
+                        android:text="On its way"
+                        android:textColor="@color/black"
+                        android:textSize="12sp"
+                        app:layout_constraintEnd_toEndOf="@id/ivOnItsWay"
+                        app:layout_constraintStart_toStartOf="@id/ivOnItsWay"
+                        app:layout_constraintTop_toBottomOf="@id/ivOnItsWay" />
+
+
+                    <ImageView
+                        android:id="@+id/ivDelivered"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="20dp"
+                        android:src="@drawable/order_status_check_box_selector"
+                        app:layout_constraintBottom_toBottomOf="@id/ivOrderStatusLine"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/ivOnItsWay"
+                        app:layout_constraintTop_toTopOf="@id/ivOrderStatusLine" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="@font/outfit_regular"
+                        android:text="Delivered"
+                        android:textColor="@color/black"
+                        android:textSize="12sp"
+                        app:layout_constraintEnd_toEndOf="@id/ivDelivered"
+                        app:layout_constraintStart_toStartOf="@id/ivDelivered"
+                        app:layout_constraintTop_toBottomOf="@id/ivDelivered" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/clReturnStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:visibility="gone"
+                    app:layout_constraintTop_toBottomOf="@id/clMainStatus">
+
+
+                    <ImageView
+                        android:id="@+id/ivReturnOrderStatusLine"
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_marginHorizontal="45dp"
+                        android:layout_marginTop="20dp"
+                        android:src="@drawable/order_status_line_dot_dot"
+                        app:layout_constraintEnd_toEndOf="@id/ivReturnPaymentInitiated"
+                        app:layout_constraintStart_toStartOf="@id/ivReturnConfirmed"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <ImageView
+                        android:id="@+id/ivReturnConfirmed"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="20dp"
+                        android:src="@drawable/order_status_check_box_selector"
+                        app:layout_constraintBottom_toBottomOf="@id/ivReturnOrderStatusLine"
+                        app:layout_constraintEnd_toStartOf="@id/ivReturnInProcess"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/ivReturnOrderStatusLine" />
+
+                    <TextView
+                        android:id="@+id/tvReturnConfirmed"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="@font/outfit_regular"
+                        android:gravity="center"
+                        android:text="Return \nConfirmed"
+                        android:textColor="@color/black"
+                        android:textSize="12sp"
+                        app:layout_constraintEnd_toEndOf="@id/ivReturnConfirmed"
+                        app:layout_constraintStart_toStartOf="@id/ivReturnConfirmed"
+                        app:layout_constraintTop_toBottomOf="@id/ivReturnConfirmed" />
+
+
+                    <ImageView
+                        android:id="@+id/ivReturnInProcess"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:src="@drawable/order_status_check_box_selector"
+                        app:layout_constraintBottom_toBottomOf="@id/ivReturnOrderStatusLine"
+                        app:layout_constraintEnd_toStartOf="@id/ivReturnOnItsWay"
+                        app:layout_constraintStart_toEndOf="@id/ivReturnConfirmed"
+                        app:layout_constraintTop_toTopOf="@id/ivReturnOrderStatusLine" />
+
+                    <TextView
+                        android:id="@+id/tvInProcess"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="@font/outfit_regular"
+                        android:text="In Process"
+                        android:textColor="@color/black"
+                        android:textSize="12sp"
+                        app:layout_constraintEnd_toEndOf="@id/ivReturnInProcess"
+                        app:layout_constraintStart_toStartOf="@id/ivReturnInProcess"
+                        app:layout_constraintTop_toBottomOf="@id/ivReturnInProcess" />
+
+
+                    <ImageView
+                        android:id="@+id/ivReturnOnItsWay"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:src="@drawable/order_status_check_box_selector"
+                        app:layout_constraintBottom_toBottomOf="@id/ivReturnOrderStatusLine"
+                        app:layout_constraintEnd_toStartOf="@id/ivReturnDelivered"
+                        app:layout_constraintStart_toEndOf="@id/ivReturnInProcess"
+                        app:layout_constraintTop_toTopOf="@id/ivReturnOrderStatusLine" />
+
+                    <TextView
+                        android:id="@+id/tvPickedUp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="@font/outfit_regular"
+                        android:text="Picked up"
+                        android:textColor="@color/black"
+                        android:textSize="12sp"
+                        app:layout_constraintEnd_toEndOf="@id/ivReturnOnItsWay"
+                        app:layout_constraintStart_toStartOf="@id/ivReturnOnItsWay"
+                        app:layout_constraintTop_toBottomOf="@id/ivReturnOnItsWay" />
+
+
+                    <ImageView
+                        android:id="@+id/ivReturnDelivered"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:src="@drawable/order_status_check_box_selector"
+                        app:layout_constraintBottom_toBottomOf="@id/ivReturnOrderStatusLine"
+                        app:layout_constraintEnd_toStartOf="@id/ivReturnPaymentInitiated"
+                        app:layout_constraintStart_toEndOf="@id/ivReturnOnItsWay"
+                        app:layout_constraintTop_toTopOf="@id/ivReturnOrderStatusLine" />
+
+                    <TextView
+                        android:id="@+id/tvReturnCompleted"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="@font/outfit_regular"
+                        android:text="Completed"
+                        android:textColor="@color/black"
+                        android:textSize="12sp"
+                        app:layout_constraintEnd_toEndOf="@id/ivReturnDelivered"
+                        app:layout_constraintStart_toStartOf="@id/ivReturnDelivered"
+                        app:layout_constraintTop_toBottomOf="@id/ivReturnDelivered" />
+
+
+                    <ImageView
+                        android:id="@+id/ivReturnPaymentInitiated"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="20dp"
+                        android:src="@drawable/order_status_check_box_selector"
+                        app:layout_constraintBottom_toBottomOf="@id/ivReturnOrderStatusLine"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/ivReturnDelivered"
+                        app:layout_constraintTop_toTopOf="@id/ivReturnOrderStatusLine" />
+
+
+                    <TextView
+                        android:id="@+id/tvReturnPaymentInitiated"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="@font/outfit_regular"
+                        android:gravity="center"
+                        android:text="Payment\nInitiated"
+                        android:textColor="@color/black"
+                        android:textSize="12sp"
+                        app:layout_constraintEnd_toEndOf="@id/ivReturnPaymentInitiated"
+                        app:layout_constraintStart_toStartOf="@id/ivReturnPaymentInitiated"
+                        app:layout_constraintTop_toBottomOf="@id/ivReturnPaymentInitiated" />
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -527,21 +817,35 @@
                     app:tint="#938F9C" />
 
 
+                <TextView
+                    android:id="@+id/tvAddressType"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="@font/roboto_bold"
+                    android:text="Apartment"
+                    android:textColor="#323135"
+                    android:textSize="14sp"
+                    app:layout_constraintStart_toEndOf="@id/ivLocation"
+                    app:layout_constraintTop_toBottomOf="@id/tvShippingAddressTxt" />
+
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/tvShippingAddress"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
+                    android:layout_marginTop="5dp"
                     android:layout_marginEnd="20dp"
                     android:fontFamily="@font/outfit_regular"
                     android:includeFontPadding="false"
+                    android:paddingBottom="10dp"
                     android:text="925 S Chugach St #APT 10, Chugach AP,  Chugach the to Chugach St APT 10,  Chugach St APT 10, "
                     android:textColor="#99000000"
                     android:textSize="14sp"
-                    app:layout_constraintBottom_toBottomOf="@id/ivLocation"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/ivLocation"
-                    app:layout_constraintTop_toTopOf="@id/ivLocation" />
+                    app:layout_constraintTop_toBottomOf="@id/tvAddressType" />
 
 
                 <!--tvReturnWindowWillClose-->
@@ -555,6 +859,7 @@
                     android:text="*Return window will close on 20/12/2024"
                     android:textColor="#0873D5"
                     android:textSize="12sp"
+                    android:visibility="gone"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tvShippingAddress" />
 
@@ -567,7 +872,7 @@
                     android:layout_marginTop="15dp"
                     android:layout_marginBottom="10dp"
                     android:background="@drawable/round_btn_bg"
-                    android:backgroundTint="#F93B29"
+                    android:backgroundTint="#E6F93B29"
                     android:fontFamily="@font/outfit_medium"
                     android:includeFontPadding="false"
                     android:paddingVertical="11dp"
@@ -582,11 +887,13 @@
 
             <!--clRating-->
             <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/clRating"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:background="@color/white"
                 android:paddingBottom="18dp"
+                android:visibility="gone"
                 app:layout_constraintTop_toBottomOf="@id/clShippingAddress">
 
                 <TextView
@@ -602,62 +909,20 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
-                <LinearLayout
-                    android:id="@+id/ll_rating_bar"
+                <com.fuzzproductions.ratingbar.RatingBar
+                    android:id="@+id/ratingBar"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
+                    android:layout_centerInParent="true"
                     android:layout_marginTop="10dp"
-                    android:orientation="horizontal"
-                    android:visibility="visible"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/tvRateProduct">
-
-                    <ImageView
-                        android:id="@+id/iv_rating_one"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:contentDescription="@string/app_name"
-                        android:padding="4dp"
-                        android:src="@drawable/rating_bar" />
-
-                    <ImageView
-                        android:id="@+id/iv_rating_twoAddmoN"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:layout_marginStart="@dimen/_2sdp"
-                        android:contentDescription="@string/app_name"
-                        android:padding="4dp"
-                        android:src="@drawable/rating_bar" />
-
-                    <ImageView
-                        android:id="@+id/iv_rating_three"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:layout_marginStart="@dimen/_2sdp"
-                        android:contentDescription="@string/app_name"
-                        android:padding="4dp"
-                        android:src="@drawable/rating_bar" />
-
-                    <ImageView
-                        android:id="@+id/iv_rating_four"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:layout_marginStart="@dimen/_2sdp"
-                        android:contentDescription="@string/app_name"
-                        android:padding="4dp"
-                        android:src="@drawable/rating_bar" />
-
-                    <ImageView
-                        android:id="@+id/iv_rating_five"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:layout_marginStart="@dimen/_2sdp"
-                        android:contentDescription="@string/app_name"
-                        android:padding="4dp"
-                        android:src="@drawable/rating_bar" />
-
-                </LinearLayout>
+                    app:emptyDrawable="@drawable/rating_bar"
+                    app:filledDrawable="@drawable/star_filled"
+                    app:isIndicator="true"
+                    app:layout_constraintStart_toStartOf="@id/tvRateProduct"
+                    app:layout_constraintTop_toBottomOf="@+id/tvRateProduct"
+                    app:numStars="5"
+                    app:starMargin="10dp"
+                    app:starSize="32dp" />
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>

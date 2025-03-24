@@ -111,6 +111,9 @@ dependencies {
 
     implementation("com.faltenreich:skeletonlayout:6.0.0")
 
+    //raing bar
+    implementation("com.github.fuzz-productions:RatingBar:1.0.6")
+
 }
 
 kapt {
