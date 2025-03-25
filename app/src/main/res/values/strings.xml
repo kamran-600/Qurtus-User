@@ -128,6 +128,7 @@
     <string name="name">Name</string>
     <string name="enter_name_here">Enter name here</string>
     <string name="new_address">New Address</string>
+    <string name="shipping_address">Shipping Address</string>
 
 
     <array name="default_values">

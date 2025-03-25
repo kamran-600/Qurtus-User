@@ -2,6 +2,7 @@ package com.qurtas.b2b.ui.m6
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.ProgressBar
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
@@ -23,6 +24,7 @@ import com.qurtas.b2b.fragments.category.CategorySubCategoryViewModel
 import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.SharedPreference
+import com.qurtas.b2b.utils.downloadPdf
 import com.qurtas.b2b.utils.setSpannableText
 import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.statusBarTransparent
@@ -41,6 +43,7 @@ class OrderDetailActivity : AppCompatActivity() {
     private lateinit var returnOderReasonList: List<CancelOrReturnOrderReasonListResponse.Data>
     private lateinit var cancelOderReasonList: List<CancelOrReturnOrderReasonListResponse.Data>
     private lateinit var bottomsheetDialog: BottomSheetDialog
+    private lateinit var orderId: String
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -56,10 +59,10 @@ class OrderDetailActivity : AppCompatActivity() {
 
     private fun initView() {
 
+        orderId = intent.getStringExtra("orderId") ?: ""
 
         categoryViewModel.singleOrderDetailsHitApi(
-            accessToken = "Bearer " + sharedPreference.accessToken,
-            orderId = intent.getStringExtra("orderId") ?: ""
+            accessToken = "Bearer " + sharedPreference.accessToken, orderId = orderId
         )
         // cancel order reason list api
         categoryViewModel.returnOrderReasonListHitApi(accessToken = "Bearer " + sharedPreference.accessToken)
@@ -71,7 +74,6 @@ class OrderDetailActivity : AppCompatActivity() {
     private fun initControl() {
         binding.ivBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
-
         binding.ratingBar.setOnClickListener {
             startActivity(
                 Intent(
@@ -80,10 +82,17 @@ class OrderDetailActivity : AppCompatActivity() {
             )
         }
 
+        binding.btnDownloadInvoice.setOnClickListener {
+            categoryViewModel.orderInvoiceLinkHitApi(
+                accessToken = "Bearer " + sharedPreference.accessToken, orderId = orderId
+            )
+        }
     }
 
 
     private fun observer() {
+
+
         val skeleton = binding.main.createSkeleton()
         categoryViewModel.singleOrderDetailsResponse.observe(this) {
             skeleton.showOriginal()
@@ -231,6 +240,31 @@ class OrderDetailActivity : AppCompatActivity() {
         }
 
 
+
+
+
+        categoryViewModel.orderInvoiceLinkResponse.observe(this) {
+            ProgressDialogUtils.getInstance().hideProgress()
+            when (it) {
+                is ApiResult.Success -> {
+                    downloadPdf(it.data.data.Path, "Order Invoice", progressBar = ProgressBar(this))
+                }
+
+                is ApiResult.APIError -> {
+                    showToast(it.string)
+                }
+
+                is ApiResult.Error -> {
+                    showToast(it.exception.message.toString())
+                }
+
+                is ApiResult.Loading -> {
+                    ProgressDialogUtils.getInstance().showProgress(this, false)
+                }
+            }
+        }
+
+
     }
 
 
@@ -273,18 +307,14 @@ class OrderDetailActivity : AppCompatActivity() {
                         categoryViewModel.cancelOrderHitApi(
                             accessToken = "Bearer ${sharedPreference.accessToken}",
                             request = CancelOrderRequest(
-                                orderid = intent.getStringExtra("orderId"),
-                                reason_id = reasonId,
-                                reason_text = reasonName
+                                orderid = orderId, reason_id = reasonId, reason_text = reasonName
                             )
                         )
                     } else if (orderStatus == "complete") {
                         categoryViewModel.returnOrderHitApi(
                             accessToken = "Bearer " + sharedPreference.accessToken,
                             request = ReturnOrderRequest(
-                                orderid = intent.getStringExtra("orderId"),
-                                reason_id = reasonId,
-                                reason_text = reasonName
+                                orderid = orderId, reason_id = reasonId, reason_text = reasonName
                             )
                         )
                     }
@@ -303,9 +333,7 @@ class OrderDetailActivity : AppCompatActivity() {
                     btnReturnOrder.text = "Cancel Order"
                     binding.btnReturnOrder.setOnClickListener {
                         cancelOrReturnOderBottomSheet(
-                            cancelOderReasonList,
-                            emptyList(),
-                            orderDeliveredStatus
+                            cancelOderReasonList, emptyList(), orderDeliveredStatus
                         )
                     }
                     //status manage
@@ -324,9 +352,7 @@ class OrderDetailActivity : AppCompatActivity() {
                     btnReturnOrder.text = "Return Order"
                     binding.btnReturnOrder.setOnClickListener {
                         cancelOrReturnOderBottomSheet(
-                            emptyList(),
-                            returnOderReasonList,
-                            orderDeliveredStatus
+                            emptyList(), returnOderReasonList, orderDeliveredStatus
                         )
                     }
                     //status manage

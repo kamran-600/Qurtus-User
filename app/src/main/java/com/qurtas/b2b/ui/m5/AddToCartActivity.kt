@@ -35,12 +35,11 @@ class AddToCartActivity : AppCompatActivity() {
 
     var totalAmount = 0
     var addressId: Int? = -1
-
     private var couponCodeName = ""
-
-
     private lateinit var notifyDataAdapter: () -> Unit
 
+    private lateinit var loyaltyValue: String
+//    private lateinit var totalGrant: String
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -93,11 +92,19 @@ class AddToCartActivity : AppCompatActivity() {
             )
         }
         binding.ivEditAddress.setOnClickListener {
-            startActivity(
-                Intent(this, NewAddressActivity::class.java)
-                    .putExtra("key", "editAddress")
-                    .putExtra("addressId", addressId)
-            )
+            if (binding.tvShippingAddress.text.isNullOrEmpty()) {
+                startActivity(
+                    Intent(this, MapActivity::class.java)
+                        .putExtra("key", "editAddress")
+                        .putExtra("addressId", addressId)
+                )
+            } else {
+                startActivity(
+                    Intent(this, NewAddressActivity::class.java)
+                        .putExtra("key", "editAddress")
+                        .putExtra("addressId", addressId)
+                )
+            }
         }
 
 
@@ -140,6 +147,7 @@ class AddToCartActivity : AppCompatActivity() {
                         binding.valueDiscountMRP.text = data.total_discount.toString() + " د.ع"
                         binding.valueTax.text = data.tax.toString() + " د.ع"
 
+//                        totalGrant = (data.Total_Amount - binding.valueCouponDiscount.text.getAmountFromDirhamTxt()).toString()
                         binding.valueTotalAmount.text =
                             (data.Total_Amount - binding.valueCouponDiscount.text.getAmountFromDirhamTxt()).toString() + " د.ع"
 
@@ -148,11 +156,15 @@ class AddToCartActivity : AppCompatActivity() {
                             ivCloseCouponCode.setOnClickListener {
                                 labelCouponDiscount.isVisible = false
                                 valueCouponDiscount.isVisible = false
-                                valueCouponDiscount.text = "0"
                                 binding.ivCloseCouponCode.setImageResource(R.drawable.arrow_forward)
+
+//                                valueTotalAmount.text = (data.Total_Amount - binding.valueCouponDiscount.text.getAmountFromDirhamTxt()).toString() + " د.ع"
                                 valueTotalAmount.text =
-                                    (data.Total_Amount - binding.valueCouponDiscount.text.getAmountFromDirhamTxt()).toString() + " د.ع"
+                                    (binding.valueTotalAmount.text.getAmountFromDirhamTxt() + binding.valueCouponDiscount.text.getAmountFromDirhamTxt()).toString() + " د.ع"
                                 tvApplyCoupons.text = getString(R.string.apply_coupons)
+
+                                valueCouponDiscount.text = "0"
+
 
                                 val saveAmount =
                                     binding.valueDiscountMRP.text.getAmountFromDirhamTxt() + binding.valueCouponDiscount.text.getAmountFromDirhamTxt()
@@ -212,12 +224,23 @@ class AddToCartActivity : AppCompatActivity() {
             when (it) {
                 is ApiResult.Success -> {
                     val data = it.data.data
+                    loyaltyValue =
+                        ((data.User_loyality_points * (it.data.data.loyalty_table.one_loyalty_point.toDouble()))).toString()
+                    binding.valueLoyaltyPoint.text = loyaltyValue + " د.ع "
                     binding.cbUseLoyaltyPoint.text =
-                        "Use Loyalty Points (" + data.loyalty_table.redeem_max_coin_points.toString() + ")"
-
+                        "Use Loyalty Points (" + data.User_loyality_points.toString() + ")"
                     binding.cbUseLoyaltyPoint.setOnClickListener {
                         if (data.loyalty_status == "Active") {
+
+                            binding.valueTotalAmount.text =
+                                if (binding.cbUseLoyaltyPoint.isChecked) "${(binding.valueTotalAmount.text.getAmountFromDirhamTxt() - loyaltyValue.toDouble())} د.ع" else binding.valueTotalAmount.text.getAmountFromDirhamTxt()
+                                    .toString() + " د.ع"
+
                             binding.cbUseLoyaltyPoint.isChecked == binding.cbUseLoyaltyPoint.isChecked.not()
+                            binding.labelLoyaltyPoint.isVisible =
+                                binding.cbUseLoyaltyPoint.isChecked
+                            binding.valueLoyaltyPoint.isVisible =
+                                binding.cbUseLoyaltyPoint.isChecked
                         } else {
                             binding.cbUseLoyaltyPoint.isChecked = false
                             showToast("Loyalty points are temporarily disabled. Please try again later")
@@ -339,14 +362,16 @@ class AddToCartActivity : AppCompatActivity() {
             Coupon_use = isCouponUse,
             address_id = addressId ?: 0,
             grand_total = binding.valueTotalAmount.text.getAmountFromDirhamTxt().toString(),
-            loyalty_amount = "0",
-            loyalty_point = "0",
+            loyalty_amount = if (binding.cbUseLoyaltyPoint.isChecked) binding.valueLoyaltyPoint.text.getAmountFromDirhamTxt()
+                .toString() else "0",
+            loyalty_point = if (binding.cbUseLoyaltyPoint.isChecked) binding.cbUseLoyaltyPoint.text.getAmountFromDirhamTxt()
+                .toString() else "0",
             mrp_discount = binding.valueDiscountMRP.text.getAmountFromDirhamTxt().toString(),
             shipping_charge = if (binding.valueShipping.text.toString() == "free") "0" else binding.valueShipping.text.getAmountFromDirhamTxt()
                 .toString(),
             tax = binding.valueTax.text.getAmountFromDirhamTxt().toString(),
             total_mrp = binding.tvTotalMRP.text.getAmountFromDirhamTxt().toString(),
-            use_loyality = "no"
+            use_loyality = if (binding.cbUseLoyaltyPoint.isChecked) "yes" else "no"
         )
     }
 

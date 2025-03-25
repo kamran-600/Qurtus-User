@@ -74,6 +74,7 @@ object QurtasConstants {
     const val returnOrderReasonlist="api/user/return-order-reasonlist"
     const val cancelOrderReasonlist="api/user/cancel-order-reasonlist"
     const val addProductReview="api/user/add-product-review"
+    const val orderInvoiceLink="api/user/order-invoice"
 
 
 }

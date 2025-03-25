@@ -200,11 +200,13 @@ class NewAddressActivity : AppCompatActivity() {
                             flags =
                                 Intent.FLAG_ACTIVITY_CLEAR_TOP
                         })
+                        finish()
                     } else {
                         startActivity(Intent(this, AddToCartActivity::class.java).apply {
                             flags =
                                 Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
                         })
+                        finish()
                     }
                 }
 

@@ -2,9 +2,13 @@ package com.qurtas.b2b.utils
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.DownloadManager
+import android.content.BroadcastReceiver
 import android.content.ContentResolver
 import android.content.Context
+import android.content.Context.RECEIVER_NOT_EXPORTED
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.Typeface
@@ -12,6 +16,7 @@ import android.location.Location
 import android.location.LocationManager
 import android.net.Uri
 import android.os.Build
+import android.os.Environment
 import android.os.Looper
 import android.provider.OpenableColumns
 import android.provider.Settings
@@ -25,11 +30,13 @@ import android.view.View
 import android.view.WindowManager
 import android.webkit.MimeTypeMap
 import android.widget.EditText
+import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat.getString
+import androidx.core.view.isVisible
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
@@ -45,6 +52,85 @@ import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
 import java.io.File
 import java.util.Locale
+
+//fun Context.downloadPdf(pdfUrl: String,fileName:String) {
+//    val request = DownloadManager.Request(Uri.parse(pdfUrl)).apply {
+//        setTitle("Qurtas File Downloading....")
+//        setDescription("Downloading....")
+//        setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+//        setDestinationInExternalPublicDir(
+//            Environment.DIRECTORY_DOWNLOADS,
+//            "Qurtas $fileName${System.currentTimeMillis()}.pdf"
+//        )
+//    }
+//
+//    val downloadManager = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+//    downloadManager.enqueue(request)
+//
+//    val downloadReceiver = object : BroadcastReceiver() {
+//        override fun onReceive(context: Context?, intent: Intent?) {
+//            val action = intent?.action
+//            if (DownloadManager.ACTION_DOWNLOAD_COMPLETE == action) {
+//                Toast.makeText(context, "Download Successful!", Toast.LENGTH_SHORT).show()
+//            }
+//        }
+//    }
+//
+//    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+//        registerReceiver(
+//            downloadReceiver,
+//            IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE),
+//            RECEIVER_NOT_EXPORTED
+//        )
+//    }
+//}
+
+
+fun Context.downloadPdf(pdfUrl: String, fileName: String, progressBar: ProgressBar) {
+    val request = DownloadManager.Request(Uri.parse(pdfUrl)).apply {
+        setTitle("Qurtas $fileName")
+        setDescription("Downloading PDF file")
+        setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+        setDestinationInExternalPublicDir(
+            Environment.DIRECTORY_DOWNLOADS,
+            "Qurtas_Wallet_transaction${System.currentTimeMillis()}.pdf"
+        )
+    }
+
+    val downloadManager = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+    val downloadId = downloadManager.enqueue(request)
+
+    progressBar.isVisible = true
+
+    val downloadReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            val action = intent?.action
+            if (DownloadManager.ACTION_DOWNLOAD_COMPLETE == action) {
+                val query = DownloadManager.Query()
+                query.setFilterById(downloadId)
+                val cursor = downloadManager.query(query)
+                if (cursor.moveToFirst()) {
+                    val status =
+                        cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS))
+                    if (status == DownloadManager.STATUS_SUCCESSFUL) {
+                        Toast.makeText(context, "Download Successful!", Toast.LENGTH_SHORT).show()
+                    }
+                }
+                cursor.close()
+                progressBar.isVisible = false
+            }
+        }
+    }
+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        registerReceiver(
+            downloadReceiver,
+            IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE),
+            RECEIVER_NOT_EXPORTED
+        )
+    }
+}
+
 
 fun Context.isDeveloperModeEnabled(): Boolean {
     return try {

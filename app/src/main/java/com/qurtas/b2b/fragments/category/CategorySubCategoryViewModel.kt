@@ -29,6 +29,7 @@ import com.qurtas.b2b.dataclass.GetPromoCodeListResponse
 import com.qurtas.b2b.dataclass.LoyaltyPointResponse
 import com.qurtas.b2b.dataclass.MyOrderResponse
 import com.qurtas.b2b.dataclass.OrderCompleteStatusResponse
+import com.qurtas.b2b.dataclass.OrderInvoiceLinkResponse
 import com.qurtas.b2b.dataclass.OrderProductRatingRequest
 import com.qurtas.b2b.dataclass.OrderProductRatingResponse
 import com.qurtas.b2b.dataclass.PayCreditAmountRequest
@@ -457,6 +458,24 @@ class CategorySubCategoryViewModel @Inject constructor(private val authRepositor
                     request = request
                 )
             _addProductRatingAndReviewResponse.value = response
+        }
+    }
+
+
+    private val _orderInvoiceLinkResponse: MutableLiveData<ApiResult<OrderInvoiceLinkResponse>> =
+        MutableLiveData()
+    val orderInvoiceLinkResponse: LiveData<ApiResult<OrderInvoiceLinkResponse>> =
+        _orderInvoiceLinkResponse
+
+    fun orderInvoiceLinkHitApi(accessToken: String, orderId: String) {
+        viewModelScope.launch {
+            _orderInvoiceLinkResponse.value = ApiResult.Loading
+            val response =
+                authRepository.orderInvoiceLink(
+                    accessToken = accessToken,
+                    orderId = orderId
+                )
+            _orderInvoiceLinkResponse.value = response
         }
     }
 

@@ -29,8 +29,6 @@ import com.google.android.libraries.places.api.Places
 import com.google.android.libraries.places.api.model.Place
 import com.google.android.libraries.places.widget.Autocomplete
 import com.google.android.libraries.places.widget.model.AutocompleteActivityMode
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
-
 import com.qurtas.b2b.R
 import com.qurtas.b2b.databinding.ActivityMapBinding
 import com.qurtas.b2b.utils.isGpsEnabled
@@ -117,7 +115,7 @@ class MapActivity : AppCompatActivity(), OnMapReadyCallback {
             intent.putExtra("fullAddress", fullAddress)
             intent.putExtra("lat", latitude)
             intent.putExtra("long", longitude)
-            intent.putExtra("newAddressProfile","newAddressProfile")
+            intent.putExtra("newAddressProfile", "newAddressProfile")
             startActivity(intent)
             finish()
         }

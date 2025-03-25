@@ -9,6 +9,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
+import android.widget.ProgressBar
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
@@ -18,6 +19,7 @@ import com.qurtas.b2b.utils.ApiResult
 import com.qurtas.b2b.utils.ProgressDialogUtils
 import com.qurtas.b2b.utils.QurtasConstants
 import com.qurtas.b2b.utils.SharedPreference
+import com.qurtas.b2b.utils.downloadPdf
 import com.qurtas.b2b.utils.showToast
 import com.qurtas.b2b.utils.statusBarTransparent
 import dagger.hilt.android.AndroidEntryPoint
@@ -75,7 +77,7 @@ class WalletActivity : AppCompatActivity() {
             ProgressDialogUtils.getInstance().hideProgress()
             when (it) {
                 is ApiResult.Success -> {
-                    downloadPdf(it.data.data.Path)
+                    downloadPdf(it.data.data.Path, "Wallet History", progressBar = ProgressBar(this))
                 }
 
                 is ApiResult.APIError -> {
@@ -129,7 +131,7 @@ class WalletActivity : AppCompatActivity() {
     }
 
 
-    private fun downloadPdf(pdfUrl: String) {
+    /*private fun downloadPdf(pdfUrl: String) {
         val request = DownloadManager.Request(Uri.parse(pdfUrl))
         request.setTitle("Qurtas Wallet History")
         request.setDescription("Downloading PDF file")
@@ -157,6 +159,6 @@ class WalletActivity : AppCompatActivity() {
             )
         }
 
-    }
+    }*/
 
 }

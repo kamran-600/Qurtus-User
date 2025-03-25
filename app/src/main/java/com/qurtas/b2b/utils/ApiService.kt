@@ -36,6 +36,7 @@ import com.qurtas.b2b.dataclass.LogoutResponseDataClass
 import com.qurtas.b2b.dataclass.LoyaltyPointResponse
 import com.qurtas.b2b.dataclass.MyOrderResponse
 import com.qurtas.b2b.dataclass.OrderCompleteStatusResponse
+import com.qurtas.b2b.dataclass.OrderInvoiceLinkResponse
 import com.qurtas.b2b.dataclass.OrderProductRatingRequest
 import com.qurtas.b2b.dataclass.OrderProductRatingResponse
 import com.qurtas.b2b.dataclass.PayCreditAmountRequest
@@ -383,13 +384,18 @@ interface ApiService {
         @Header("Authorization") token: String,
     ): Response<CancelOrReturnOrderReasonListResponse>
 
-    @POST(QurtasConstants.addProductReview)
+    @POST(QurtasConstants.orderInvoiceLink)
     suspend fun addProductRatingAndReview(
         @Header("Authorization") token: String,
         @Body request: OrderProductRatingRequest
     ): Response<OrderProductRatingResponse>
 
 
+    @GET(QurtasConstants.orderInvoiceLink + "/{orderId}")
+    suspend fun orderInvoiceLink(
+        @Header("Authorization") token: String,
+        @Path("orderId") orderId: String,
+    ): Response<OrderInvoiceLinkResponse>
 
 
 }

@@ -36,6 +36,7 @@ import com.qurtas.b2b.dataclass.LogoutResponseDataClass
 import com.qurtas.b2b.dataclass.LoyaltyPointResponse
 import com.qurtas.b2b.dataclass.MyOrderResponse
 import com.qurtas.b2b.dataclass.OrderCompleteStatusResponse
+import com.qurtas.b2b.dataclass.OrderInvoiceLinkResponse
 import com.qurtas.b2b.dataclass.OrderProductRatingRequest
 import com.qurtas.b2b.dataclass.OrderProductRatingResponse
 import com.qurtas.b2b.dataclass.PayCreditAmountRequest
@@ -507,10 +508,19 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
 
 
     suspend fun addProductRatingAndReview(
-        accessToken: String,request: OrderProductRatingRequest
+        accessToken: String, request: OrderProductRatingRequest
     ): ApiResult<OrderProductRatingResponse> {
         return safeApiCall({
-            service.addProductRatingAndReview(accessToken,request)
+            service.addProductRatingAndReview(accessToken, request)
+        }, "")
+    }
+
+
+    suspend fun orderInvoiceLink(
+        accessToken: String, orderId: String
+    ): ApiResult<OrderInvoiceLinkResponse> {
+        return safeApiCall({
+            service.orderInvoiceLink(accessToken,orderId)
         }, "")
     }
 
