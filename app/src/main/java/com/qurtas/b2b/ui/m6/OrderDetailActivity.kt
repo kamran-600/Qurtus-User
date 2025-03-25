@@ -255,6 +255,7 @@ class OrderDetailActivity : AppCompatActivity() {
                 bottomSheet.etOtherReason.isVisible = Name == "Other"
             }
 
+        bottomSheet.ivClose.setOnClickListener { bottomSheetDialog.dismiss() }
 
 
         bottomSheet.SubmitBtn.setOnClickListener {

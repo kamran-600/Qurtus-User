@@ -60,7 +60,6 @@ class MyOrderDetailsAdapter(
                         ratingBar.isVisible = true
                         tvTrackOrder.isVisible = false
                         tvCancelOrder.isVisible = false
-                        root.setOnClickListener { onItemCLick(item.order_details[0].order_id) }
                     }
 
                     "cancelled" -> {
@@ -71,7 +70,6 @@ class MyOrderDetailsAdapter(
                         lineVisible.isVisible = true
                         tvTrackOrder.isVisible = false
                         tvCancelOrder.isVisible = false
-                        root.setOnClickListener { onItemCLick(item.order_details[0].order_id) }
                     }
 
                     "return" -> {
@@ -101,6 +99,8 @@ class MyOrderDetailsAdapter(
 
                 tvTrackOrder.setOnClickListener { clickOnTrackOrder(item.order_details[0].order_id) }
                 tvCancelOrder.setOnClickListener { clickOnCancelOrder(item.order_details[0].order_id) }
+                root.setOnClickListener { onItemCLick(item.order_details[0].order_id) }
+
 
             }
 

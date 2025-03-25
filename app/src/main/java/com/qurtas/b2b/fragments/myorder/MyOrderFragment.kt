@@ -1,5 +1,6 @@
 package com.qurtas.b2b.fragments.myorder
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -33,6 +34,7 @@ import com.qurtas.b2b.utils.showToast
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import okhttp3.internal.http2.Settings
 
 
 @AndroidEntryPoint
@@ -66,6 +68,9 @@ class MyOrderFragment : Fragment() {
 
 
     private fun initView() {
+
+
+
 
         //my order list api
         categoryViewModel.myOrdersHitApi(accessToken = "Bearer " + sharedPreference.accessToken)
@@ -251,6 +256,7 @@ class MyOrderFragment : Fragment() {
         bottomSheet.etOtherReason.addTextChangedListener {
             deleteAccoutReasion = it.toString()
         }
+        bottomSheet.ivClose.setOnClickListener { bottomsheetDialog.dismiss() }
 
         bottomSheet.SubmitBtn.setOnClickListener {
             when {
@@ -294,6 +300,7 @@ class MyOrderFragment : Fragment() {
         }
 
     }
+
 
 
     override fun onDestroy() {

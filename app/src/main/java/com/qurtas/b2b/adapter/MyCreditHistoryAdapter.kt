@@ -37,12 +37,12 @@ class MyCreditHistoryAdapter(private val allTransactionList: List<CreditPointRes
         val transactionItem = allTransactionList[position]
         holder.binding.apply {
             if (transactionItem.credit != "0") {
-                tvDebit.text = "CREDIT"
+                tvDebit.text = "Credit"
                 tvAmount.text = transactionItem.credit + " د.ع"
                 tvDebit.setTextColor(android.graphics.Color.parseColor("#11A709"))
                 tvDebit.setCompoundDrawablesWithIntrinsicBounds(R.drawable.credit_ic, 0, 0, 0)
             } else if ((transactionItem.debit != "0")) {
-                tvDebit.text = "DEBIT"
+                tvDebit.text = "Debit"
                 tvAmount.text = transactionItem.debit + " د.ع"
                 tvDebit.setTextColor(android.graphics.Color.parseColor("#F93B29"))
                 tvDebit.setCompoundDrawablesWithIntrinsicBounds(R.drawable.debit_ic, 0, 0, 0)

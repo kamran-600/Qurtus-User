@@ -3,8 +3,13 @@ package com.qurtas.b2b.ui.m6
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
+import android.view.ViewGroup.MarginLayoutParams
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.marginBottom
+import androidx.core.view.updateLayoutParams
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.qurtas.b2b.databinding.ActivityOutstandingPaymentBinding
 import com.qurtas.b2b.databinding.DialogLayoutBinding
@@ -28,6 +33,27 @@ class OutstandingPaymentActivity : AppCompatActivity() {
         binding = ActivityOutstandingPaymentBinding.inflate(layoutInflater)
         setContentView(binding.root)
         statusBarTransparent()
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
+            // Get the height of the IME (keyboard)
+            val imeHeight = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom
+            if (imeHeight > 0) {
+                // Keyboard is visible, adjust padding or layout
+
+                binding.btnCProceedToAddMoney.updateLayoutParams<MarginLayoutParams> {
+                    bottomMargin = binding.btnCProceedToAddMoney.marginBottom + imeHeight
+                }
+            } else {
+                // Keyboard is hidden, reset padding
+                binding.btnCProceedToAddMoney.updateLayoutParams<MarginLayoutParams> {
+                    bottomMargin = 50
+                }
+            }
+            WindowInsetsCompat.CONSUMED // To make sure the system gestures aren't blocked
+        }
+
+
+
         initView()
         initControl()
         observer()

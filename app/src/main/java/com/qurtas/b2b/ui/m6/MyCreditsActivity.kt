@@ -62,7 +62,8 @@ class MyCreditsActivity : AppCompatActivity() {
                     outstandingDue = it.data.data.used_amount.toString()
                     binding.tvCreditLimit.text = "Credit Limit \n${it.data.data.credit_limit}  د.ع "
                     binding.tvUsedAmount.text = "Used Amount \n${it.data.data.used_amount}  د.ع "
-                    binding.tvOutstandingAmount.text = it.data.data.used_amount.toString()
+                    binding.tvOutstandingAmount.text =
+                        it.data.data.used_amount.toString() + " د.ع "
 
                     binding.rvMyCreditHistory.adapter =
                         MyCreditHistoryAdapter(it.data.data.all_transaction)

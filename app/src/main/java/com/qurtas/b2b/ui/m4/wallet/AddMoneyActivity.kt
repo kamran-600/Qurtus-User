@@ -3,6 +3,7 @@ package com.qurtas.b2b.ui.m4.wallet
 import android.os.Bundle
 import android.os.Handler
 import android.util.Log
+import android.view.ViewGroup.MarginLayoutParams
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -10,6 +11,8 @@ import androidx.core.os.postDelayed
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import androidx.core.view.marginBottom
+import androidx.core.view.updateLayoutParams
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.qurtas.b2b.R
 import com.qurtas.b2b.databinding.ActivityAddMoneyBinding
@@ -42,6 +45,25 @@ class AddMoneyActivity : AppCompatActivity() {
     }
 
     private fun initView() {
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
+            // Get the height of the IME (keyboard)
+            val imeHeight = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom
+            if (imeHeight > 0) {
+                // Keyboard is visible, adjust padding or layout
+
+                binding.proceedBtn.updateLayoutParams<MarginLayoutParams> {
+                    bottomMargin = binding.proceedBtn.marginBottom + imeHeight
+                }
+            } else {
+                // Keyboard is hidden, reset padding
+                binding.proceedBtn.updateLayoutParams<MarginLayoutParams> {
+                    bottomMargin = 70
+                }
+            }
+            WindowInsetsCompat.CONSUMED // To make sure the system gestures aren't blocked
+        }
+
 
 
         binding.tvWalletBalance.text = SharedPreference.get(this).amount + " د.ع"

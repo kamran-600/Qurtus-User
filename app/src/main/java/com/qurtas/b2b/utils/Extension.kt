@@ -3,48 +3,65 @@ package com.qurtas.b2b.utils
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.ContentResolver
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
+import android.graphics.Typeface
+import android.location.Location
+import android.location.LocationManager
 import android.net.Uri
+import android.os.Build
+import android.os.Looper
 import android.provider.OpenableColumns
 import android.provider.Settings
 import android.text.InputFilter
+import android.text.SpannableString
+import android.text.style.ForegroundColorSpan
+import android.text.style.StyleSpan
 import android.util.Log
 import android.util.Patterns
 import android.view.View
 import android.view.WindowManager
 import android.webkit.MimeTypeMap
+import android.widget.EditText
+import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat.getString
+import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentTransaction
+import com.google.android.gms.location.LocationCallback
+import com.google.android.gms.location.LocationRequest
+import com.google.android.gms.location.LocationResult
+import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.Priority
 import com.qurtas.b2b.R
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
-import android.content.Context
-import android.graphics.Typeface
-import android.widget.Toast
 import java.io.File
-import android.location.Location
-import android.location.LocationManager
-import android.os.Build
-import com.google.android.gms.location.LocationServices
-import android.os.Looper
-import android.text.Spannable
-import android.text.SpannableString
-import android.text.style.ForegroundColorSpan
-import android.text.style.StyleSpan
-import android.view.KeyEvent
-import android.view.inputmethod.EditorInfo
-import android.widget.EditText
-import android.widget.TextView
-import androidx.core.widget.addTextChangedListener
-import com.google.android.gms.location.*
 import java.util.Locale
+
+fun Context.isDeveloperModeEnabled(): Boolean {
+    return try {
+        Settings.Global.getInt(
+            this.contentResolver,
+            Settings.Global.DEVELOPMENT_SETTINGS_ENABLED
+        ) == 1
+    } catch (e: Settings.SettingNotFoundException) {
+        false
+    }
+}
+
+fun Context.openDeveloperSettings() {
+    val intent = Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)
+    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    startActivity(intent)
+}
 
 @SuppressLint("MissingPermission")
 fun Context.getLatLong(callback: (Double?, Double?) -> Unit) {
@@ -463,7 +480,12 @@ fun TextView.setSpannableText(text: String, target: String) {
     val spannable = SpannableString(text)
     text.indexOf(target).takeIf { it != -1 }?.let {
         spannable.setSpan(StyleSpan(Typeface.BOLD), it, it + target.length, 0)
-        spannable.setSpan(ForegroundColorSpan(android.graphics.Color.BLACK), it, it + target.length, 0)
+        spannable.setSpan(
+            ForegroundColorSpan(android.graphics.Color.BLACK),
+            it,
+            it + target.length,
+            0
+        )
     }
     this.text = spannable
 }

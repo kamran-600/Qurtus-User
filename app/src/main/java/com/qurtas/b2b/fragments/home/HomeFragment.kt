@@ -61,6 +61,7 @@ class HomeFragment : Fragment() {
 
     private fun initView() {
 
+
         binding.tvFeaturedCategories.isVisible = false
         binding.tvSeeMore.isVisible = false
         binding.viewPager2.isVisible = false

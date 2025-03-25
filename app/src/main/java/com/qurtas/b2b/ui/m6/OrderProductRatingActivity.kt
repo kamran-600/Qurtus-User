@@ -1,14 +1,13 @@
 package com.qurtas.b2b.ui.m6
 
-import android.graphics.Color
-import android.graphics.Rect
 import android.os.Bundle
-import android.view.View
-import androidx.activity.enableEdgeToEdge
+import android.view.ViewGroup.MarginLayoutParams
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.marginBottom
+import androidx.core.view.updateLayoutParams
 import com.qurtas.b2b.adapter.OrderProductRatingAdapter
 import com.qurtas.b2b.databinding.ActivityOrderProductRatingBinding
 import com.qurtas.b2b.dataclass.SingleOrderDetailsResponse
@@ -31,6 +30,24 @@ class OrderProductRatingActivity : AppCompatActivity() {
         binding = ActivityOrderProductRatingBinding.inflate(layoutInflater)
         setContentView(binding.root)
         statusBarTransparent()
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
+            // Get the height of the IME (keyboard)
+            val imeHeight = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom
+            if (imeHeight > 0) {
+                // Keyboard is visible, adjust padding or layout
+
+                binding.nestedScrollView.updateLayoutParams<MarginLayoutParams> {
+                    bottomMargin = binding.nestedScrollView.marginBottom + imeHeight
+                }
+            } else {
+                // Keyboard is hidden, reset padding
+                binding.nestedScrollView.updateLayoutParams<MarginLayoutParams> {
+                    bottomMargin = 50
+                }
+            }
+            WindowInsetsCompat.CONSUMED // To make sure the system gestures aren't blocked
+        }
 
         initView()
         initControl()
