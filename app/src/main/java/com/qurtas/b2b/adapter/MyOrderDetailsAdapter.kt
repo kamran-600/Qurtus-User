@@ -41,10 +41,23 @@ class MyOrderDetailsAdapter(
         holder.binding.apply {
             if (item.order_details.isNotEmpty()) {
 
-//                'pending','process','packed','shipped','out_for_delivery','failed_delivery','complete','cancelled','rejected','return'
+//     order_delivered_status enum           'pending','process','packed','shipped','out_for_delivery','failed_delivery','complete','cancelled','rejected','return'
+//                'pending','process','packed  // show cancel order btn else hide
+
+//        order_status enum        'pending','accepted','complete','cancelled','rejected','return'
+
 
                 when (item.order_delivered_status) {
-                    "process" -> {
+                    "pending", "process", "packed" -> {
+                        tvCancelOrder.isVisible = true
+                    }
+
+                    else -> tvCancelOrder.isVisible = false
+                }
+
+//                when (item.order_delivered_status) {
+                when (item.order_status) {
+                   "pending", "accepted" /*"process"*/ -> {
                         ivOrderType.setImageResource(R.drawable.order_in_transit)
                         tvOrderType.text = "Order In Transit"
                         tvArrivedBy.text =
@@ -59,17 +72,17 @@ class MyOrderDetailsAdapter(
                         rateNow.isVisible = true
                         ratingBar.isVisible = true
                         tvTrackOrder.isVisible = false
-                        tvCancelOrder.isVisible = false
+//                        tvCancelOrder.isVisible = false
                     }
 
-                    "cancelled" -> {
+                    "cancelled", "rejected" -> {
                         ivOrderType.setImageResource(R.drawable.cancelled)
                         tvOrderType.text = "Order cancelled"
                         tvArrivedBy.text =
                             "delivered on " + formatDate(item.order_details[0].updated_at)
                         lineVisible.isVisible = true
                         tvTrackOrder.isVisible = false
-                        tvCancelOrder.isVisible = false
+//                        tvCancelOrder.isVisible = false
                     }
 
                     "return" -> {
@@ -100,6 +113,9 @@ class MyOrderDetailsAdapter(
                 tvTrackOrder.setOnClickListener { clickOnTrackOrder(item.order_details[0].order_id) }
                 tvCancelOrder.setOnClickListener { clickOnCancelOrder(item.order_details[0].order_id) }
                 root.setOnClickListener { onItemCLick(item.order_details[0].order_id) }
+
+
+
 
 
             }

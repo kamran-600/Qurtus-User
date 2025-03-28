@@ -327,8 +327,60 @@ class OrderDetailActivity : AppCompatActivity() {
 
     private fun orderStatusManage(orderDeliveredStatus: String) {
         binding.apply {
+
+//     order_delivered_status enum           'pending','process','packed','shipped','out_for_delivery','failed_delivery','complete','cancelled','rejected','return'
+                                                                            //     3                                               4
+
             when (orderDeliveredStatus) {
-                "process" -> {
+               "pending" -> {
+                    tvOrderType.isVisible = false
+                    btnReturnOrder.text = "Cancel Order"
+                    binding.btnReturnOrder.setOnClickListener {
+                        cancelOrReturnOderBottomSheet(
+                            cancelOderReasonList, emptyList(), orderDeliveredStatus
+                        )
+                    }
+                    //status manage
+                    //status manage
+                    ivConfirmed.isSelected = false
+                    ivInProcess.isSelected = false
+                    ivOnItsWay.isSelected = false
+                    ivDelivered.isSelected = false
+                }
+
+               "process" -> {
+                    tvOrderType.isVisible = false
+                    btnReturnOrder.text = "Cancel Order"
+                    binding.btnReturnOrder.setOnClickListener {
+                        cancelOrReturnOderBottomSheet(
+                            cancelOderReasonList, emptyList(), orderDeliveredStatus
+                        )
+                    }
+                    //status manage
+                    //status manage
+                    ivConfirmed.isSelected = true
+                    ivInProcess.isSelected = false
+                    ivOnItsWay.isSelected = false
+                    ivDelivered.isSelected = false
+                }
+
+               "packed" -> {
+                    tvOrderType.isVisible = false
+                    btnReturnOrder.text = "Cancel Order"
+                    binding.btnReturnOrder.setOnClickListener {
+                        cancelOrReturnOderBottomSheet(
+                            cancelOderReasonList, emptyList(), orderDeliveredStatus
+                        )
+                    }
+                    //status manage
+                    //status manage
+                    ivConfirmed.isSelected = true
+                    ivInProcess.isSelected = true
+                    ivOnItsWay.isSelected = false
+                    ivDelivered.isSelected = false
+                }
+
+               "shipped", "out_for_delivery" -> {
                     tvOrderType.isVisible = false
                     btnReturnOrder.text = "Cancel Order"
                     binding.btnReturnOrder.setOnClickListener {
@@ -341,7 +393,7 @@ class OrderDetailActivity : AppCompatActivity() {
                     ivConfirmed.isSelected = true
                     ivInProcess.isSelected = true
                     ivOnItsWay.isSelected = true
-                    ivDelivered.isSelected = true
+                    ivDelivered.isSelected = false
                 }
 
                 "complete" -> {
@@ -369,10 +421,10 @@ class OrderDetailActivity : AppCompatActivity() {
                     tvSaveAmount.isVisible = false
 
                     //status manage
-                    ivConfirmed.isSelected = true
-                    ivInProcess.isSelected = true
-                    ivOnItsWay.isSelected = true
-                    ivDelivered.isSelected = true
+                    ivConfirmed.isSelected = false
+                    ivInProcess.isSelected = false
+                    ivOnItsWay.isSelected = false
+                    ivDelivered.isSelected = false
                 }
 
                 "return" -> {

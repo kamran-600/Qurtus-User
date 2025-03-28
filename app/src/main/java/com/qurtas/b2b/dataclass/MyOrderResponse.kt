@@ -20,6 +20,7 @@ data class MyOrderResponse(
         val mrp_discount: String,
         val online_payment_response: String?,
         val order_delivered_status: String,
+        val order_status: String,
         val order_details: List<OrderDetail>,
         val payment_Method: String,
         val payment_status: String,

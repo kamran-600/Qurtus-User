@@ -1,7 +1,6 @@
 [versions]
 agp = "8.5.1"
 desugar_jdk_libs = "2.1.4"
-facebookLogin = "18.0.0"
 firebaseBom = "33.8.0"
 glide = "4.16.0"
 kotlin = "2.0.0"
@@ -22,7 +21,6 @@ ssp-android = "1.1.0"
 ccp = "2.6.0"
 prefs = "1.10.0"
 otp-view = "3.1.0"
-dagger-hilt = "2.55"
 retrofit = "2.9.0"
 hiltVersion = "2.55"
 converter-gson = "2.9.0"
@@ -38,12 +36,14 @@ playServicesLocation = "21.3.0"
 smartReplyCommon = "16.1.0"
 playServicesMaps = "19.1.0"
 places = "4.1.0"
+hiltPluginVersion = "2.55"
+kotlinParcelize = "2.0.0"
+kspVersion = "2.0.0-1.0.24"
 
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 desugar_jdk_libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar_jdk_libs" }
-facebook-login = { module = "com.facebook.android:facebook-login", version.ref = "facebookLogin" }
 firebase-auth = { module = "com.google.firebase:firebase-auth" }
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
 glide = { module = "com.github.bumptech.glide:glide", version.ref = "glide" }
@@ -83,7 +83,9 @@ places = { group = "com.google.android.libraries.places", name = "places", versi
 
 
 [plugins]
-dagger-hilt = { id = "com.google.dagger.hilt.android", version.ref = "dagger-hilt" }
 android-application = { id = "com.android.application", version.ref = "agp" }
 jetbrains-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+dagger-hilt = { id = "com.google.dagger.hilt.android", version.ref = "hiltPluginVersion" }
+kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlinParcelize" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "kspVersion" }
 

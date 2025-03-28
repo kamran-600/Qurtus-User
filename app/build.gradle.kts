@@ -3,10 +3,12 @@ import java.util.regex.Pattern.compile
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.jetbrains.kotlin.android)
-//    id("kotlin-kapt")
-    id("kotlin-parcelize")
-    kotlin("kapt")
     alias(libs.plugins.dagger.hilt)
+    alias(libs.plugins.kotlin.parcelize)
+    alias(libs.plugins.ksp)
+//    id("kotlin-parcelize")
+//    id("kotlin-kapt")
+
 }
 
 android {
@@ -77,7 +79,7 @@ dependencies {
     implementation(libs.converter.gson)
 
     implementation(libs.hilt.android)
-    kapt(libs.hilt.compiler)
+    ksp(libs.hilt.compiler)
 
 
     // lifecycle
@@ -91,7 +93,7 @@ dependencies {
     // Google Sign-In dependency
     implementation(libs.play.services.auth)
     // Facebook Sign-In dependency
-    implementation(libs.facebook.login)
+//    implementation(libs.facebook.login)
     // Firebase
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
@@ -111,11 +113,7 @@ dependencies {
 
     implementation("com.faltenreich:skeletonlayout:6.0.0")
 
-    //raing bar
+    //rating bar
     implementation("com.github.fuzz-productions:RatingBar:1.0.6")
 
-}
-
-kapt {
-    correctErrorTypes = true
 }

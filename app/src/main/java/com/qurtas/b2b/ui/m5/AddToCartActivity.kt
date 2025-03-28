@@ -149,7 +149,7 @@ class AddToCartActivity : AppCompatActivity() {
 
 //                        totalGrant = (data.Total_Amount - binding.valueCouponDiscount.text.getAmountFromDirhamTxt()).toString()
                         binding.valueTotalAmount.text =
-                            (data.Total_Amount - binding.valueCouponDiscount.text.getAmountFromDirhamTxt()).toString() + " د.ع"
+                            (data.Total_Amount - binding.valueCouponDiscount.text.getAmountFromDirhamTxt() - binding.valueLoyaltyPoint.text.getAmountFromDirhamTxt()).toString() + " د.ع"
 
 
                         binding.apply {
@@ -167,14 +167,14 @@ class AddToCartActivity : AppCompatActivity() {
 
 
                                 val saveAmount =
-                                    binding.valueDiscountMRP.text.getAmountFromDirhamTxt() + binding.valueCouponDiscount.text.getAmountFromDirhamTxt()
+                                    binding.valueDiscountMRP.text.getAmountFromDirhamTxt() + binding.valueCouponDiscount.text.getAmountFromDirhamTxt() + binding.valueLoyaltyPoint.text.getAmountFromDirhamTxt()
                                 binding.tvSaveAmount.text =
                                     "You will save " + (saveAmount.toString()) + " د.ع on this order"
                             }
                         }
 
                         val saveAmount =
-                            data.total_discount + binding.valueCouponDiscount.text.getAmountFromDirhamTxt()
+                            data.total_discount + binding.valueCouponDiscount.text.getAmountFromDirhamTxt() + binding.valueLoyaltyPoint.text.getAmountFromDirhamTxt()
                         binding.tvSaveAmount.text =
                             "You will save " + (saveAmount.toString()) + " د.ع on this order"
 
@@ -224,29 +224,84 @@ class AddToCartActivity : AppCompatActivity() {
             when (it) {
                 is ApiResult.Success -> {
                     val data = it.data.data
+
+                    val usableLoyalityPoints =
+                        if (data.User_loyality_points < data.loyalty_table.redeem_min_coin_points) {
+//                            showToast("You should have a minimum of ${data.loyalty_table.redeem_min_coin_points} points to use loyalty points")
+                            0
+                        } else if (data.User_loyality_points >= data.loyalty_table.redeem_min_coin_points && data.User_loyality_points <= data.loyalty_table.redeem_max_coin_points) {
+                            data.User_loyality_points
+                        } else {
+                            data.loyalty_table.redeem_max_coin_points
+                        }
+
                     loyaltyValue =
-                        ((data.User_loyality_points * (it.data.data.loyalty_table.one_loyalty_point.toDouble()))).toString()
-                    binding.valueLoyaltyPoint.text = loyaltyValue + " د.ع "
+                        (usableLoyalityPoints.toDouble() * (data.loyalty_table.one_loyalty_point.toDouble())).toString()
                     binding.cbUseLoyaltyPoint.text =
                         "Use Loyalty Points (" + data.User_loyality_points.toString() + ")"
-                    binding.cbUseLoyaltyPoint.setOnClickListener {
+
+                    binding.cbUseLoyaltyPoint.setOnCheckedChangeListener { _, isChecked ->
                         if (data.loyalty_status == "Active") {
 
-                            binding.valueTotalAmount.text =
-                                if (binding.cbUseLoyaltyPoint.isChecked) "${(binding.valueTotalAmount.text.getAmountFromDirhamTxt() - loyaltyValue.toDouble())} د.ع" else binding.valueTotalAmount.text.getAmountFromDirhamTxt()
-                                    .toString() + " د.ع"
+                            if (data.User_loyality_points < data.loyalty_table.redeem_min_coin_points) {
+                                showToast("You should have a minimum of ${data.loyalty_table.redeem_min_coin_points} points to use loyalty points")
+                                binding.cbUseLoyaltyPoint.isChecked = false
+                                return@setOnCheckedChangeListener
+                            }
 
-                            binding.cbUseLoyaltyPoint.isChecked == binding.cbUseLoyaltyPoint.isChecked.not()
-                            binding.labelLoyaltyPoint.isVisible =
-                                binding.cbUseLoyaltyPoint.isChecked
-                            binding.valueLoyaltyPoint.isVisible =
-                                binding.cbUseLoyaltyPoint.isChecked
+                            if (isChecked) {
+                                binding.valueLoyaltyPoint.text = loyaltyValue + " د.ع "
+                                binding.valueTotalAmount.text =
+                                    "${(binding.valueTotalAmount.text.getAmountFromDirhamTxt() - binding.valueLoyaltyPoint.text.getAmountFromDirhamTxt())} د.ع"
+
+                                val saveAmount =
+                                    binding.valueDiscountMRP.text.getAmountFromDirhamTxt() + binding.valueCouponDiscount.text.getAmountFromDirhamTxt() + binding.valueLoyaltyPoint.text.getAmountFromDirhamTxt()
+                                binding.tvSaveAmount.text =
+                                    "You will save " + (saveAmount.toString()) + " د.ع on this order"
+
+                            } else {
+
+                                binding.valueTotalAmount.text =
+                                    "${(binding.valueTotalAmount.text.getAmountFromDirhamTxt() + binding.valueLoyaltyPoint.text.getAmountFromDirhamTxt())} د.ع"
+
+                                binding.valueLoyaltyPoint.text = "0"
+
+                                val saveAmount =
+                                    binding.valueDiscountMRP.text.getAmountFromDirhamTxt() + binding.valueCouponDiscount.text.getAmountFromDirhamTxt() + binding.valueLoyaltyPoint.text.getAmountFromDirhamTxt()
+                                binding.tvSaveAmount.text =
+                                    "You will save " + (saveAmount.toString()) + " د.ع on this order"
+
+                            }
+
+                            binding.labelLoyaltyPoint.isVisible = isChecked
+                            binding.valueLoyaltyPoint.isVisible = isChecked
                         } else {
                             binding.cbUseLoyaltyPoint.isChecked = false
                             showToast("Loyalty points are temporarily disabled. Please try again later")
 
                         }
                     }
+
+                    /*
+                                        binding.cbUseLoyaltyPoint.setOnClickListener {
+                                            if (data.loyalty_status == "Active") {
+
+                    //                            binding.cbUseLoyaltyPoint.isChecked = binding.cbUseLoyaltyPoint.isChecked.not()
+
+                                                binding.valueTotalAmount.text =
+                                                    if (binding.cbUseLoyaltyPoint.isChecked) "${(binding.valueTotalAmount.text.getAmountFromDirhamTxt() - loyaltyValue.toDouble())} د.ع" else "${(binding.valueTotalAmount.text.getAmountFromDirhamTxt() + loyaltyValue.toDouble())} د.ع"
+
+                                                binding.labelLoyaltyPoint.isVisible =
+                                                    binding.cbUseLoyaltyPoint.isChecked
+                                                binding.valueLoyaltyPoint.isVisible =
+                                                    binding.cbUseLoyaltyPoint.isChecked
+                                            } else {
+                                                binding.cbUseLoyaltyPoint.isChecked = false
+                                                showToast("Loyalty points are temporarily disabled. Please try again later")
+
+                                            }
+                                        }
+                    */
 
                 }
 
@@ -342,7 +397,7 @@ class AddToCartActivity : AppCompatActivity() {
             binding.valueCouponDiscount.text = "$discountValue د.ع"
 
             val saveAmount =
-                binding.valueDiscountMRP.text.getAmountFromDirhamTxt() + binding.valueCouponDiscount.text.getAmountFromDirhamTxt()
+                binding.valueDiscountMRP.text.getAmountFromDirhamTxt() + binding.valueCouponDiscount.text.getAmountFromDirhamTxt() + binding.valueLoyaltyPoint.text.getAmountFromDirhamTxt()
             binding.tvSaveAmount.text =
                 "You will save " + (saveAmount.toString()) + " د.ع on this order"
 
