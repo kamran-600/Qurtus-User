@@ -1,5 +1,6 @@
 package com.qurtas.b2b.authRepo
 
+import android.content.Context
 import com.qurtas.b2b.adapter.AddToCartResponse
 import com.qurtas.b2b.adapter.ProductHistorySingleClearResponse
 import com.qurtas.b2b.dataclass.AddMoneyCompletePaymentRequest
@@ -77,7 +78,9 @@ import com.qurtas.b2b.utils.ApiService
 import com.qurtas.b2b.utils.NetworkConnectionInterceptor
 import com.qurtas.b2b.utils.RetrofitInstance
 import com.qurtas.b2b.utils.SafeApiCall
+import com.qurtas.b2b.utils.SharedPreference
 import com.qurtas.b2b.utils.URLs
+import dagger.hilt.android.qualifiers.ApplicationContext
 import okhttp3.MultipartBody
 import javax.inject.Inject
 
@@ -90,7 +93,7 @@ class AuthRepository @Inject constructor(networkConnectionInterceptor: NetworkCo
 
     suspend fun login(loginRequest: LoginRequest): ApiResult<LoginResponseDataClass> {
         return safeApiCall({
-            service.login(loginRequest)
+            service.login( loginRequest)
         }, "")
     }
 

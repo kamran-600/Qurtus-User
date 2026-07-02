@@ -19,8 +19,12 @@ class NetworkConnectionInterceptor(context: Context) : Interceptor {
         Log.e("Request", chain.request().url.toString())
         val response: Response?
 
+        val request = chain.request().newBuilder()
+        request.addHeader("language", SharedPreference.get(applicationContext).selectedLanguage)
+
         try {
-            response = chain.proceed(chain.request())
+
+            response = chain.proceed(request.build())
         } catch (e: Exception) {
             throw NoInternetException(applicationContext.getString(R.string.s_make_sure_you_have_an_active_data_connection))
         }
